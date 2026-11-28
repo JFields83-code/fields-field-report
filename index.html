@@ -4,20 +4,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fields' Field Report — NFL Anytime TD Projections</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #07111f;
-      --surface: #0e1e34;
-      --surface-2: #142947;
-      --border: rgba(148, 197, 255, 0.16);
-      --text: #f2f7ff;
-      --muted: #9ab0cc;
-      --accent: #38bdf8;
-      --accent-2: #22c55e;
-      --gold: #fbbf24;
-      --rb: #38bdf8;
-      --wr: #a78bfa;
-      --te: #f59e0b;
+      --bg: #0c0a0d;
+      --surface: #171319;
+      --surface-2: #221c25;
+      --scarlet: #aa0000;
+      --scarlet-bright: #d41c1c;
+      --gold: #b3995d;
+      --gold-light: #d6be86;
+      --border: rgba(179, 153, 93, 0.22);
+      --text: #faf8f5;
+      --muted: #b5aba0;
+      --hit: #22c55e;
+      --warn: #f59e0b;
+      --rb: #d6be86;
+      --wr: #f87171;
+      --te: #fbbf24;
       --qb: #34d399;
     }
 
@@ -28,8 +34,11 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: radial-gradient(circle at top right, #102a4c 0%, var(--bg) 55%);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(170, 0, 0, 0.22) 0%, transparent 48%),
+        radial-gradient(circle at top left, rgba(179, 153, 93, 0.12) 0%, transparent 42%),
+        var(--bg);
       color: var(--text);
       line-height: 1.5;
       min-height: 100vh;
@@ -42,61 +51,129 @@
     }
 
     header {
-      background: linear-gradient(135deg, rgba(20, 41, 71, 0.92), rgba(11, 24, 43, 0.95));
-      border: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(34, 16, 20, 0.96), rgba(20, 17, 22, 0.98));
+      border: 1px solid rgba(179, 153, 93, 0.35);
+      border-top: 4px solid var(--scarlet);
       border-radius: 18px;
-      padding: 28px;
-      margin-bottom: 28px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      padding: 26px 28px;
+      margin-bottom: 22px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.48);
+    }
+
+    .header-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
     }
 
     .eyebrow {
       display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
+      font-size: 0.74rem;
+      font-weight: 800;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--accent);
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      padding: 4px 10px;
+      color: var(--gold-light);
+      background: rgba(170, 0, 0, 0.32);
+      border: 1px solid rgba(179, 153, 93, 0.4);
+      padding: 4px 11px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     h1 {
-      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-family: "Barlow Condensed", "Inter", sans-serif;
+      font-size: clamp(2.1rem, 4.5vw, 3rem);
       font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 6px;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      line-height: 1.05;
+      margin-bottom: 8px;
+      background: linear-gradient(90deg, #ffffff 0%, var(--gold-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .subtitle {
       color: var(--muted);
-      font-size: 0.98rem;
-      max-width: 740px;
+      font-size: 0.95rem;
+      max-width: 720px;
+    }
+
+    .share-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--scarlet), #7d0000);
+      color: #ffffff;
+      border: 1px solid var(--gold);
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(170, 0, 0, 0.35);
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+
+    .share-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.1);
+    }
+
+    .share-btn.copied {
+      background: linear-gradient(135deg, #15803d, #166534);
+      border-color: #86efac;
     }
 
     .meta-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       margin-top: 18px;
       padding-top: 16px;
       border-top: 1px solid var(--border);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--muted);
     }
 
     .meta-pill {
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border);
       padding: 5px 12px;
       border-radius: 8px;
     }
 
     .meta-pill strong {
+      color: var(--gold-light);
+    }
+
+    /* Main View Switcher Tabs */
+    .view-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .view-tab {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .view-tab.active {
+      background: linear-gradient(135deg, rgba(170, 0, 0, 0.45), rgba(34, 28, 37, 0.95));
+      border-color: var(--gold);
       color: var(--text);
+      box-shadow: 0 6px 18px rgba(170, 0, 0, 0.25);
     }
 
     .section-header {
@@ -105,13 +182,16 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
-      margin: 28px 0 14px;
+      margin: 26px 0 14px;
     }
 
     .section-title {
-      font-size: 1.3rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
+      font-family: "Barlow Condensed", "Inter", sans-serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: var(--text);
     }
 
     .section-note {
@@ -121,7 +201,7 @@
 
     .top10-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
       gap: 16px;
     }
 
@@ -135,12 +215,13 @@
 
     .card:hover {
       transform: translateY(-2px);
-      border-color: rgba(56, 189, 248, 0.45);
+      border-color: var(--gold);
     }
 
     .card.rank-1 {
-      border-color: rgba(251, 191, 36, 0.55);
-      box-shadow: 0 10px 28px rgba(251, 191, 36, 0.08);
+      border: 1.5px solid var(--gold);
+      background: linear-gradient(160deg, rgba(170, 0, 0, 0.16) 0%, var(--surface) 55%);
+      box-shadow: 0 12px 30px rgba(179, 153, 93, 0.14);
     }
 
     .card-top {
@@ -148,7 +229,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 6px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .badge-group {
@@ -159,16 +240,16 @@
 
     .rank-badge {
       font-weight: 800;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       padding: 3px 9px;
       border-radius: 8px;
-      background: var(--surface-2);
-      color: var(--gold);
-      border: 1px solid rgba(251, 191, 36, 0.25);
+      background: var(--scarlet);
+      color: #ffffff;
+      border: 1px solid rgba(179, 153, 93, 0.55);
     }
 
     .pos-badge {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 6px;
@@ -182,12 +263,12 @@
 
     .team-tag {
       display: inline-block;
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 700;
       letter-spacing: 0.04em;
-      color: #cbd5e1;
-      background: rgba(148, 163, 184, 0.14);
-      border: 1px solid rgba(148, 163, 184, 0.24);
+      color: var(--gold-light);
+      background: rgba(179, 153, 93, 0.14);
+      border: 1px solid rgba(179, 153, 93, 0.32);
       padding: 1px 6px;
       border-radius: 5px;
       margin-left: 6px;
@@ -195,7 +276,7 @@
     }
 
     .status-pill {
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       font-weight: 700;
       letter-spacing: 0.05em;
       text-transform: uppercase;
@@ -204,22 +285,68 @@
     }
 
     .status-final {
-      background: rgba(148, 163, 184, 0.18);
-      color: #e2e8f0;
-      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(179, 153, 93, 0.16);
+      color: var(--gold-light);
+      border: 1px solid rgba(179, 153, 93, 0.34);
     }
 
     .status-upcoming {
-      background: rgba(56, 189, 248, 0.12);
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.28);
+      background: rgba(170, 0, 0, 0.25);
+      color: #fca5a5;
+      border: 1px solid rgba(248, 113, 113, 0.35);
+    }
+
+    .player-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .headshot-wrap {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--surface-2);
+      border: 2px solid var(--gold);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--gold-light);
+    }
+
+    .headshot-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .player-info {
+      min-width: 0;
+    }
+
+    .player-name {
+      font-size: 1.06rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 2px;
+    }
+
+    .matchup-line {
+      font-size: 0.83rem;
+      color: var(--muted);
     }
 
     .td-result-banner {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       padding: 7px 10px;
       border-radius: 10px;
       margin-bottom: 12px;
@@ -228,33 +355,21 @@
 
     .td-scored {
       background: rgba(34, 197, 94, 0.16);
-      border: 1px solid rgba(34, 197, 94, 0.4);
+      border: 1px solid rgba(34, 197, 94, 0.45);
       color: #86efac;
     }
 
     .td-none {
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border);
       color: var(--muted);
-    }
-
-    .player-name {
-      font-size: 1.1rem;
-      font-weight: 700;
-      margin-bottom: 2px;
-    }
-
-    .matchup-line {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 12px;
     }
 
     .prob-row {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      background: rgba(7, 17, 31, 0.55);
+      background: rgba(12, 10, 13, 0.65);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 10px 12px;
@@ -264,7 +379,7 @@
     .prob-main {
       font-size: 1.55rem;
       font-weight: 800;
-      color: var(--accent-2);
+      color: var(--gold-light);
     }
 
     .prob-sub {
@@ -306,7 +421,7 @@
 
     .bar-fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      background: linear-gradient(90deg, var(--scarlet-bright), var(--gold));
       border-radius: 999px;
     }
 
@@ -333,7 +448,7 @@
     }
 
     input[type="search"]:focus, select:focus {
-      border-color: var(--accent);
+      border-color: var(--gold);
     }
 
     .filter-btn {
@@ -348,8 +463,8 @@
     }
 
     .filter-btn.active {
-      background: rgba(56, 189, 248, 0.16);
-      border-color: var(--accent);
+      background: rgba(170, 0, 0, 0.35);
+      border-color: var(--gold);
       color: var(--text);
     }
 
@@ -386,15 +501,15 @@
     }
 
     th {
-      color: var(--muted);
+      color: var(--gold-light);
       font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      background: rgba(255, 255, 255, 0.02);
+      background: rgba(170, 0, 0, 0.14);
     }
 
     tbody tr:hover {
-      background: rgba(255, 255, 255, 0.03);
+      background: rgba(179, 153, 93, 0.06);
     }
 
     .num-col {
@@ -407,7 +522,7 @@
 
     .prob-cell {
       font-weight: 700;
-      color: var(--accent-2);
+      color: var(--gold-light);
       text-align: right;
     }
 
@@ -435,85 +550,293 @@
     .td-badge-pending {
       color: var(--muted);
     }
+
+    /* Accuracy & Calibration Tracker Styles */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-family: "Barlow Condensed", "Inter", sans-serif;
+      font-size: 2.15rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      line-height: 1.1;
+    }
+
+    .kpi-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .panel h3 {
+      font-family: "Barlow Condensed", "Inter", sans-serif;
+      font-size: 1.25rem;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+    }
+
+    .panel-desc {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .cal-row {
+      margin-bottom: 14px;
+    }
+
+    .cal-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.83rem;
+      margin-bottom: 5px;
+    }
+
+    .dual-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .bar-pred {
+      height: 6px;
+      background: var(--gold);
+      border-radius: 999px;
+    }
+
+    .bar-actual {
+      height: 6px;
+      background: var(--hit);
+      border-radius: 999px;
+    }
+
+    .legend {
+      display: flex;
+      gap: 16px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+
+    .week-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .player-chip {
+      font-size: 0.76rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .chip-hit {
+      background: rgba(34, 197, 94, 0.16);
+      border-color: rgba(34, 197, 94, 0.45);
+      color: #86efac;
+    }
+
+    .chip-miss {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <div class="eyebrow">NFL Anytime TD Projection Model</div>
-      <h1 id="report-title">Fields' Field Report</h1>
-      <p class="subtitle">
-        Pre-game Anytime Touchdown probabilities modeled from rolling red-zone &amp; goal-line opportunity shares, implied team scoring, and Poisson touchdown math.
-      </p>
+      <div class="header-top-row">
+        <div>
+          <div class="eyebrow">NFL Anytime TD Projection Model</div>
+          <h1 id="report-title">Fields' Field Report</h1>
+          <p class="subtitle">
+            Pre-game Anytime Touchdown probabilities modeled from rolling red-zone &amp; goal-line opportunity shares, implied team scoring, and Poisson touchdown math.
+          </p>
+        </div>
+        <button class="share-btn" id="copy-picks-btn" type="button">
+          📋 Copy Top 10 Picks
+        </button>
+      </div>
       <div class="meta-bar" id="meta-bar">
         <div class="meta-pill">Loading report metadata...</div>
       </div>
     </header>
 
-    <div class="section-header">
-      <h2 class="section-title">Top 10 Anytime TD Plays</h2>
-      <span class="section-note">Shows played vs. upcoming status &amp; actual TDs scored</span>
-    </div>
-    <div class="top10-grid" id="top10-grid"></div>
-
-    <div class="section-header">
-      <h2 class="section-title">Full Player Projection Board</h2>
-      <span class="section-note" id="player-count">Showing 0 players</span>
+    <div class="view-tabs">
+      <button class="view-tab active" data-view="board-view">🏈 Weekly Projection Board</button>
+      <button class="view-tab" data-view="accuracy-view">🎯 Model Accuracy &amp; Tuning Lab</button>
     </div>
 
-    <div class="controls">
-      <input type="search" id="search-input" placeholder="Search player, team (e.g. DET, SF), or opponent..." />
-      <button class="filter-btn active" data-pos="ALL">All</button>
-      <button class="filter-btn" data-pos="RB">RB</button>
-      <button class="filter-btn" data-pos="WR">WR</button>
-      <button class="filter-btn" data-pos="TE">TE</button>
-      <button class="filter-btn" data-pos="QB">QB</button>
-      <button class="filter-btn" id="scored-toggle" data-scored="false">Scored TD Only</button>
-      <select id="sort-select" title="Sort projections">
-        <option value="attd_probability">Sort: TD Probability (High → Low)</option>
-        <option value="actual_tds">Sort: Actual TDs Scored (High → Low)</option>
-        <option value="expected_tds">Sort: Expected TDs / λ (High → Low)</option>
-        <option value="i5_share">Sort: Inside-5 Share %</option>
-        <option value="rz_share">Sort: Red-Zone Share %</option>
-        <option value="implied_team_pts">Sort: Implied Team Pts</option>
-      </select>
+    <!-- VIEW 1: WEEKLY BOARD -->
+    <div id="board-view">
+      <div class="section-header">
+        <h2 class="section-title">Top 10 Anytime TD Plays</h2>
+        <span class="section-note">Shows played vs. upcoming status &amp; actual TDs scored</span>
+      </div>
+      <div class="top10-grid" id="top10-grid"></div>
+
+      <div class="section-header">
+        <h2 class="section-title">Full Player Projection Board</h2>
+        <span class="section-note" id="player-count">Showing 0 players</span>
+      </div>
+
+      <div class="controls">
+        <input type="search" id="search-input" placeholder="Search player, team (e.g. SF, DET), or opponent..." />
+        <button class="filter-btn active" data-pos="ALL">All</button>
+        <button class="filter-btn" data-pos="RB">RB</button>
+        <button class="filter-btn" data-pos="WR">WR</button>
+        <button class="filter-btn" data-pos="TE">TE</button>
+        <button class="filter-btn" data-pos="QB">QB</button>
+        <button class="filter-btn" id="scored-toggle" data-scored="false">Scored TD Only</button>
+        <select id="sort-select" title="Sort projections">
+          <option value="attd_probability">Sort: TD Probability (High → Low)</option>
+          <option value="actual_tds">Sort: Actual TDs Scored (High → Low)</option>
+          <option value="expected_tds">Sort: Expected TDs / λ (High → Low)</option>
+          <option value="i5_share">Sort: Inside-5 Share %</option>
+          <option value="rz_share">Sort: Red-Zone Share %</option>
+          <option value="implied_team_pts">Sort: Implied Team Pts</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Player</th>
+              <th>Pos</th>
+              <th>Matchup</th>
+              <th>Game Status</th>
+              <th class="center-col">TDs Scored</th>
+              <th class="num-col">ATTD Prob</th>
+              <th class="num-col">Fair Odds</th>
+              <th class="num-col">xTD (λ)</th>
+              <th class="num-col">Inside-5 %</th>
+              <th class="num-col">RZ Share %</th>
+              <th class="num-col">Imp. Pts</th>
+            </tr>
+          </thead>
+          <tbody id="players-tbody"></tbody>
+        </table>
+      </div>
     </div>
 
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Player</th>
-            <th>Pos</th>
-            <th>Matchup</th>
-            <th>Game Status</th>
-            <th class="center-col">TDs Scored</th>
-            <th class="num-col">ATTD Prob</th>
-            <th class="num-col">Fair Odds</th>
-            <th class="num-col">xTD (λ)</th>
-            <th class="num-col">Inside-5 %</th>
-            <th class="num-col">RZ Share %</th>
-            <th class="num-col">Imp. Pts</th>
-          </tr>
-        </thead>
-        <tbody id="players-tbody"></tbody>
-      </table>
+    <!-- VIEW 2: ACCURACY & CALIBRATION TRACKER -->
+    <div id="accuracy-view" style="display: none;">
+      <div class="section-header">
+        <h2 class="section-title">Walk-Forward Model Accuracy &amp; Calibration</h2>
+        <span class="section-note">Out-of-sample backtest across completed weeks to guide weight tuning</span>
+      </div>
+
+      <div class="kpi-grid" id="accuracy-kpis"></div>
+
+      <div class="two-col-grid">
+        <div class="panel">
+          <h3>Probability Calibration Curve</h3>
+          <p class="panel-desc">Compares model predicted % against actual TD hit rate. If Predicted &gt; Actual, dial back xTD scaling.</p>
+          <div class="legend">
+            <span><i class="dot" style="background:var(--gold)"></i>Model Predicted %</span>
+            <span><i class="dot" style="background:var(--hit)"></i>Actual TD Hit %</span>
+          </div>
+          <div id="calibration-bars"></div>
+        </div>
+
+        <div class="panel">
+          <h3>Positional Bias Check</h3>
+          <p class="panel-desc">Identifies whether feature weights over-project RBs vs. WRs/TEs/QBs.</p>
+          <div id="position-bias-table"></div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h2 class="section-title">Week-by-Week Top 10 Scorecard</h2>
+        <span class="section-note">Historical Top 10 hits &amp; misses per completed week</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Week</th>
+              <th>Games Final</th>
+              <th class="center-col">Top 10 Hits</th>
+              <th class="num-col">Hit Rate</th>
+              <th>Top 10 Results</th>
+            </tr>
+          </thead>
+          <tbody id="weekly-log-tbody"></tbody>
+        </table>
+      </div>
     </div>
   </div>
 
   <script>
+    let reportData = null;
     let allPlayers = [];
     let selectedPos = "ALL";
     let onlyScoredTd = false;
 
+    function getInitials(name) {
+      return (name || "NFL")
+        .split(" ")
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((part) => part[0].toUpperCase())
+        .join("");
+    }
+
     function renderMeta(data) {
       const metaBar = document.getElementById("meta-bar");
+      const acc = data.accuracy || {};
       metaBar.innerHTML = `
         <div class="meta-pill">Season: <strong>${data.season}</strong></div>
         <div class="meta-pill">Slate: <strong>Week ${data.week}</strong></div>
         <div class="meta-pill">Games Final: <strong>${data.games_final ?? 0} / ${data.games_total ?? 0}</strong></div>
-        <div class="meta-pill">Rolling Window: <strong>Last ${data.rolling_window_games} Games</strong></div>
+        <div class="meta-pill">Top 10 Season Hit Rate: <strong>${acc.top10_hits ?? 0}/${acc.top10_evaluated ?? 0} (${acc.top10_hit_rate_pct ?? 0}%)</strong></div>
         <div class="meta-pill">Updated: <strong>${data.generated_at}</strong></div>
       `;
     }
@@ -527,6 +850,11 @@
         const statusClass = isFinal ? "status-final" : "status-upcoming";
         const statusText = isFinal ? "Played · Final" : "Upcoming";
         const tds = Number(p.actual_tds ?? 0);
+        const initials = getInitials(p.name);
+
+        const avatarHtml = p.headshot
+          ? `<img src="${p.headshot}" alt="${p.name}" loading="lazy" onerror="this.parentElement.textContent='${initials}'" />`
+          : initials;
 
         let tdBanner = "";
         if (isFinal) {
@@ -549,8 +877,13 @@
               </div>
               <span class="status-pill ${statusClass}">${statusText}</span>
             </div>
-            <div class="player-name">${p.name}<span class="team-tag">${p.team}</span></div>
-            <div class="matchup-line">${p.opponent} · ${p.implied_team_pts} imp. pts</div>
+            <div class="player-header">
+              <div class="headshot-wrap">${avatarHtml}</div>
+              <div class="player-info">
+                <div class="player-name">${p.name}<span class="team-tag">${p.team}</span></div>
+                <div class="matchup-line">${p.opponent} · ${p.implied_team_pts} imp. pts</div>
+              </div>
+            </div>
             ${tdBanner}
             <div class="prob-row">
               <div class="prob-main">${p.attd_probability.toFixed(1)}%</div>
@@ -634,20 +967,146 @@
       }).join("");
     }
 
+    function renderAccuracy(acc) {
+      if (!acc) return;
+      const weeksRange = acc.evaluated_weeks?.length
+        ? `Weeks ${acc.evaluated_weeks[0]}–${acc.evaluated_weeks[acc.evaluated_weeks.length - 1]}`
+        : "No completed weeks";
+
+      document.getElementById("accuracy-kpis").innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">Top 10 Hit Rate</div>
+          <div class="kpi-value">${acc.top10_hit_rate_pct}%</div>
+          <div class="kpi-sub">${acc.top10_hits} hits out of ${acc.top10_evaluated} completed Top 10 plays</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Brier Calibration Score</div>
+          <div class="kpi-value">${acc.brier_score}</div>
+          <div class="kpi-sub">Lower is better (0.25 = coin flip, &lt;0.20 = sharp)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Graded Player Games</div>
+          <div class="kpi-value">${acc.total_predictions_graded}</div>
+          <div class="kpi-sub">Out-of-sample sample across ${weeksRange}</div>
+        </div>
+      `;
+
+      document.getElementById("calibration-bars").innerHTML = (acc.calibration_tiers || []).map((t) => {
+        const diffSign = t.edge_diff_pct >= 0 ? "+" : "";
+        return `
+          <div class="cal-row">
+            <div class="cal-header">
+              <span><strong>${t.tier}</strong> (${t.samples} plays)</span>
+              <span>Pred: <strong>${t.predicted_pct}%</strong> · Actual: <strong style="color:var(--hit)">${t.actual_pct}%</strong> (${diffSign}${t.edge_diff_pct}%)</span>
+            </div>
+            <div class="dual-bar">
+              <div class="bar-track"><div class="bar-pred" style="width:${Math.min(100, t.predicted_pct)}%"></div></div>
+              <div class="bar-track"><div class="bar-actual" style="width:${Math.min(100, t.actual_pct)}%"></div></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("position-bias-table").innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Pos</th>
+              <th class="num-col">Plays</th>
+              <th class="num-col">Pred %</th>
+              <th class="num-col">Actual %</th>
+              <th class="num-col">Gap</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${(acc.by_position || []).map((row) => {
+              const sign = row.diff_pct >= 0 ? "+" : "";
+              return `
+                <tr>
+                  <td><span class="pos-badge pos-${row.position}">${row.position}</span></td>
+                  <td class="num-col">${row.samples}</td>
+                  <td class="num-col">${row.predicted_pct.toFixed(1)}%</td>
+                  <td class="num-col" style="color:var(--hit);font-weight:700;">${row.actual_pct.toFixed(1)}%</td>
+                  <td class="num-col">${sign}${row.diff_pct.toFixed(1)}%</td>
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
+      `;
+
+      document.getElementById("weekly-log-tbody").innerHTML = (acc.weekly_log || []).map((w) => {
+        const chips = (w.top10_players || []).map((p) => {
+          const cls = p.scored_td ? "chip-hit" : "chip-miss";
+          const mark = p.scored_td ? `✅ ${p.actual_tds} TD` : "0";
+          return `<span class="player-chip ${cls}">#${p.rank} ${p.name} (${p.team}) · ${mark}</span>`;
+        }).join("");
+
+        return `
+          <tr>
+            <td><strong>Week ${w.week}</strong></td>
+            <td>${w.games_final} / ${w.games_total}</td>
+            <td class="center-col"><span class="td-badge td-badge-hit">${w.top10_hits} / ${w.top10_evaluated}</span></td>
+            <td class="prob-cell">${w.top10_hit_rate_pct.toFixed(1)}%</td>
+            <td style="white-space:normal;min-width:340px;"><div class="week-chips">${chips}</div></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function copyTop10ToClipboard() {
+      if (!reportData || !reportData.top_10) return;
+      const lines = [
+        `🏈 Fields' Field Report — Week ${reportData.week} Top 10 Anytime TD`,
+        ...reportData.top_10.map((p) => {
+          const hitTag = p.game_status === "Final"
+            ? (Number(p.actual_tds) > 0 ? ` ✅ (${p.actual_tds} TD)` : " (0 TD)")
+            : "";
+          return `#${p.rank} ${p.name} (${p.team} ${p.opponent}) — ${p.attd_probability.toFixed(1)}% [${p.fair_odds}]${hitTag}`;
+        }),
+        `Full board: ${window.location.href}`
+      ];
+
+      try {
+        await navigator.clipboard.writeText(lines.join("\n"));
+        const btn = document.getElementById("copy-picks-btn");
+        btn.textContent = "✅ Copied for Group Chat!";
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.textContent = "📋 Copy Top 10 Picks";
+          btn.classList.remove("copied");
+        }, 2500);
+      } catch (err) {
+        console.error("Clipboard copy failed:", err);
+      }
+    }
+
     async function init() {
       try {
         const res = await fetch("./predictions.json", { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        allPlayers = data.all_players || [];
-        renderMeta(data);
-        renderTop10(data.top_10 || []);
+        reportData = await res.json();
+        allPlayers = reportData.all_players || [];
+        renderMeta(reportData);
+        renderTop10(reportData.top_10 || []);
         renderTable();
+        renderAccuracy(reportData.accuracy);
       } catch (err) {
         console.error(err);
       }
     }
 
+    document.querySelectorAll(".view-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".view-tab").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        const target = tab.dataset.view;
+        document.getElementById("board-view").style.display = target === "board-view" ? "block" : "none";
+        document.getElementById("accuracy-view").style.display = target === "accuracy-view" ? "block" : "none";
+      });
+    });
+
+    document.getElementById("copy-picks-btn").addEventListener("click", copyTop10ToClipboard);
     document.getElementById("search-input").addEventListener("input", renderTable);
     document.getElementById("sort-select").addEventListener("change", renderTable);
     document.querySelectorAll(".filter-btn[data-pos]").forEach((btn) => {
