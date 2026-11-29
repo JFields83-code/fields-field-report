@@ -794,6 +794,12 @@
       </div>
 
       <div class="section-header">
+        <h2 class="section-title">Posted Odds &amp; ROI Tracker</h2>
+        <span class="section-note">Bets logged at the price actually available, settled after games go Final</span>
+      </div>
+      <div id="roi-section"></div>
+
+      <div class="section-header">
         <h2 class="section-title">Week-by-Week Top 10 Scorecard</h2>
         <span class="section-note">Historical Top 10 hits &amp; misses per completed week</span>
       </div>
@@ -1054,6 +1060,91 @@
       }).join("");
     }
 
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function fmtOdds(o) { return o > 0 ? `+${o}` : `${o}`; }
+    function fmtUnits(v) { return `${v >= 0 ? "+" : ""}${v.toFixed(2)}u`; }
+
+    function renderRoi(roi) {
+      const el = document.getElementById("roi-section");
+      const o = roi && roi.summary && roi.summary.overall;
+      const bets = (roi && roi.bets) || [];
+      if (!bets.length) {
+        el.innerHTML = `<div class="panel"><p class="panel-desc" style="margin:0;">No priced bets logged yet. Add the posted American odds to <code>odds_log.csv</code> before kickoff, then run <code>python track_roi.py</code> after games finish.</p></div>`;
+        return;
+      }
+
+      const s = roi.summary;
+      const kpis = o ? `
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">ROI</div>
+            <div class="kpi-value" style="color:${o.profit >= 0 ? "var(--hit)" : "var(--wr)"}">${o.roi_pct >= 0 ? "+" : ""}${o.roi_pct}%</div>
+            <div class="kpi-sub">${fmtUnits(o.profit)} on ${o.staked.toFixed(2)}u staked across ${o.bets} settled bets</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Hit Rate vs Break-Even</div>
+            <div class="kpi-value">${o.hit_rate_pct}%</div>
+            <div class="kpi-sub">Needed ${o.avg_implied_pct}% at the posted prices${o.avg_model_pct != null ? ` · model averaged ${o.avg_model_pct}%` : ""}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Model-Expected ROI</div>
+            <div class="kpi-value">${o.model_expected_roi_pct != null ? (o.model_expected_roi_pct >= 0 ? "+" : "") + o.model_expected_roi_pct + "%" : "—"}</div>
+            <div class="kpi-sub">What the model's own probabilities predicted for these bets</div>
+          </div>
+        </div>` : `<div class="panel"><p class="panel-desc" style="margin:0;">${s.pending} bet(s) pending. ROI appears once a priced bet goes Final.</p></div>`;
+
+      const small = o && o.bets < 100
+        ? `<p class="panel-desc" style="margin:10px 2px;">Small sample (${o.bets} bets): treat ROI as noise until you have a few hundred settled bets.</p>` : "";
+
+      const rows = bets.map((b) => {
+        const statusLabel = { won: "✅ Won", lost: "❌ Lost", void: "Void", pending: "Pending" }[b.status];
+        const profit = b.profit == null ? "—" : fmtUnits(b.profit);
+        const edge = b.edge_pct == null ? "—" : `${b.edge_pct > 0 ? "+" : ""}${b.edge_pct}%`;
+        return `
+          <tr>
+            <td><strong>Wk ${b.week}</strong></td>
+            <td>${esc(b.name)} <span style="color:var(--muted)">${esc(b.team)}</span></td>
+            <td class="num-col">${fmtOdds(b.posted_odds)}</td>
+            <td class="num-col">${(b.implied_prob * 100).toFixed(1)}%</td>
+            <td class="num-col">${b.model_prob == null ? "—" : (b.model_prob * 100).toFixed(1) + "%"}</td>
+            <td class="num-col">${edge}</td>
+            <td>${statusLabel}</td>
+            <td class="num-col">${profit}</td>
+          </tr>`;
+      }).join("");
+
+      el.innerHTML = `${kpis}${small}
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Week</th><th>Player</th>
+                <th class="num-col">Posted</th>
+                <th class="num-col">Break-Even</th>
+                <th class="num-col">Model</th>
+                <th class="num-col">Edge</th>
+                <th>Result</th>
+                <th class="num-col">Units</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>`;
+    }
+
+    async function loadRoi() {
+      try {
+        const res = await fetch("./roi.json", { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        renderRoi(await res.json());
+      } catch (err) {
+        renderRoi(null);
+      }
+    }
+
     async function copyTop10ToClipboard() {
       if (!reportData || !reportData.top_10) return;
       const lines = [
@@ -1094,6 +1185,7 @@
       } catch (err) {
         console.error(err);
       }
+      loadRoi();
     }
 
     document.querySelectorAll(".view-tab").forEach((tab) => {
