@@ -1,0 +1,53 @@
+name: Update report
+
+on:
+  # Re-settle bets as soon as you commit new odds
+  push:
+    branches: [main]
+    paths: [odds_log.csv]
+  # Refresh results on game days (UTC; the late-night runs cover Sun/Mon/Thu night games)
+  schedule:
+    - cron: "15 */3 * * 0,1,2,5,6"
+  # "Run workflow" button in the Actions tab
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Never run two updates at once; queue instead of cancelling
+concurrency:
+  group: update-report
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install polars nflreadpy
+
+      - name: Rebuild predictions
+        run: python build_predictions.py
+
+      - name: Settle bets and compute ROI
+        run: python track_roi.py
+
+      - name: Commit updated data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add predictions.json roi.json odds_log.csv
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Update report data [skip ci]"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
