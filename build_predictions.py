@@ -1,3 +1,4 @@
+import csv
 import json
 from datetime import datetime, timezone
 import polars as pl
@@ -10,6 +11,13 @@ SEASON = 2026
 ROLLING_GAMES = 5        # Lookback window for recent usage
 MIN_OPPS_FILTER = 4      # Minimum recent opportunities to qualify
 BACKTEST_START_WEEK = 6  # Start evaluating once 5 rolling games exist
+
+# V5 noise controls (see README): matchup is shrunk + dampened, thin samples lean on a position prior
+DEF_PRIOR_GAMES = 8.0        # Pseudo-games of league-average defense blended into each defense's TD rate
+MATCHUP_WEIGHT = 0.5         # Share of the (shrunk) defensive signal applied; Vegas implied pts already price defense
+MATCHUP_CLIP = (0.90, 1.10)  # Hard limits on the matchup multiplier (V4 was 0.80-1.25 and ~half the board sat on a limit)
+SHARE_PRIOR_K = 10.0         # Pseudo red-zone opportunities of position-average usage blended into each player's share
+BACKTEST_ROWS_PATH = "backtest_rows.csv"  # Every graded walk-forward prediction, for fitting weights/calibration
 
 # V4 Calibration controls (tuned from V3 Weeks 6-12 backtest)
 XTD_CALIBRATION_MULT = 0.72   # Dampens top-end xTD over-prediction (~20% gap in 45%+ tiers)
@@ -152,9 +160,24 @@ def project_single_week(
     avg_rush_td = float(def_rz["rush_td_pg"].mean() or 0.8)
     avg_pass_td = float(def_rz["pass_td_pg"].mean() or 1.4)
 
+    # Shrink each defense toward league average (few games = noisy), then dampen: Vegas implied
+    # points already include opponent quality, so applying the full signal double-counts it.
     def_rz = def_rz.with_columns([
-        (pl.col("rush_td_pg") / avg_rush_td).clip(0.80, 1.25).alias("def_rush_mult"),
-        (pl.col("pass_td_pg") / avg_pass_td).clip(0.80, 1.25).alias("def_pass_mult"),
+        (
+            (pl.col("def_rz_rush_tds") + DEF_PRIOR_GAMES * avg_rush_td)
+            / (pl.col("def_games") + DEF_PRIOR_GAMES)
+            / avg_rush_td
+        ).alias("def_rush_raw"),
+        (
+            (pl.col("def_rz_pass_tds") + DEF_PRIOR_GAMES * avg_pass_td)
+            / (pl.col("def_games") + DEF_PRIOR_GAMES)
+            / avg_pass_td
+        ).alias("def_pass_raw"),
+    ]).with_columns([
+        (1.0 + MATCHUP_WEIGHT * (pl.col("def_rush_raw") - 1.0))
+        .clip(MATCHUP_CLIP[0], MATCHUP_CLIP[1]).alias("def_rush_mult"),
+        (1.0 + MATCHUP_WEIGHT * (pl.col("def_pass_raw") - 1.0))
+        .clip(MATCHUP_CLIP[0], MATCHUP_CLIP[1]).alias("def_pass_mult"),
     ]).select(["defteam", "def_rush_mult", "def_pass_mult"])
 
     team_weeks = (
@@ -237,6 +260,20 @@ def project_single_week(
         ).alias("raw_weighted_share")
     ])
 
+    # Thin red-zone evidence -> lean on what a player at this position with this much total
+    # volume typically gets. Weight on the player's own share = rz_opps / (rz_opps + K).
+    pos_prior = df.group_by("position").agg(
+        (pl.col("raw_weighted_share").sum() / pl.col("total_opp_share").sum()).alias("pos_share_ratio")
+    )
+    df = df.join(pos_prior, on="position", how="left").with_columns([
+        (pl.col("rz_opps") / (pl.col("rz_opps") + SHARE_PRIOR_K)).alias("evidence_w")
+    ]).with_columns([
+        (
+            pl.col("evidence_w") * pl.col("raw_weighted_share")
+            + (1.0 - pl.col("evidence_w")) * pl.col("total_opp_share") * pl.col("pos_share_ratio")
+        ).alias("raw_weighted_share")
+    ])
+
     team_active_share = df.group_by("posteam").agg(
         pl.col("raw_weighted_share").sum().alias("active_share_sum")
     )
@@ -304,6 +341,16 @@ def project_single_week(
     return records, final_games_count, int(week_games.height)
 
 
+def write_backtest_rows(rows: list[dict], path: str = BACKTEST_ROWS_PATH) -> None:
+    """Persist every graded walk-forward prediction so weights/calibration can be fitted on history."""
+    if not rows:
+        return
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        w.writeheader()
+        w.writerows(rows)
+
+
 def compute_accuracy_tracker(
     reg_sched: pl.DataFrame,
     pbp: pl.DataFrame,
@@ -315,11 +362,15 @@ def compute_accuracy_tracker(
     eval_weeks = list(range(BACKTEST_START_WEEK, current_week + 1))
     all_final_preds = []
     weekly_summary = []
+    backtest_rows = []
 
     for w in eval_weeks:
         recs, n_final, n_total = project_single_week(reg_sched, pbp, roster_info, injuries_df, w)
         if n_final == 0:
             continue
+        # A week still in progress is shown in the weekly log but kept OUT of every aggregate stat,
+        # otherwise early kickoffs (a biased subset) would move the calibration numbers mid-week.
+        complete = n_final == n_total
 
         final_recs = [r for r in recs if r["game_status"] == "Final"]
         top10_final = [r for r in recs[:10] if r["game_status"] == "Final"]
@@ -329,6 +380,7 @@ def compute_accuracy_tracker(
             "week": w,
             "games_final": n_final,
             "games_total": n_total,
+            "complete": complete,
             "top10_evaluated": len(top10_final),
             "top10_hits": top10_hits,
             "top10_hit_rate_pct": round((top10_hits / max(1, len(top10_final))) * 100, 1),
@@ -345,7 +397,30 @@ def compute_accuracy_tracker(
                 for r in top10_final
             ],
         })
-        all_final_preds.extend(final_recs)
+        if complete:
+            all_final_preds.extend(final_recs)
+            for r in final_recs:
+                backtest_rows.append({
+                    "week": w,
+                    "player_id": r["player_id"],
+                    "name": r["name"],
+                    "position": r["position"],
+                    "team": r["team"],
+                    "prob": round(r["prob_raw"], 5),
+                    "expected_tds": r["expected_tds"],
+                    "implied_team_pts": r["implied_team_pts"],
+                    "i5_opps": r["metrics"]["inside_5_opps"],
+                    "rz_opps": r["metrics"]["rz_opps"],
+                    "ez_targets": r["metrics"]["ez_targets"],
+                    "i5_share_pct": r["metrics"]["inside_5_share_pct"],
+                    "rz_share_pct": r["metrics"]["rz_share_pct"],
+                    "matchup_mult": r["metrics"]["matchup_mult"],
+                    "actual_tds": r["actual_tds"],
+                    "scored": 1 if r["scored_td"] else 0,
+                })
+
+    write_backtest_rows(backtest_rows)
+    complete_weeks = [w for w in weekly_summary if w["complete"]]
 
     total_samples = len(all_final_preds)
     brier_score = (
@@ -353,8 +428,13 @@ def compute_accuracy_tracker(
         if total_samples > 0 else 0.0
     )
 
-    total_top10_eval = sum(w["top10_evaluated"] for w in weekly_summary)
-    total_top10_hits = sum(w["top10_hits"] for w in weekly_summary)
+    # Brier skill: a forecast that just says "everyone scores at the base rate" is the bar to beat.
+    base_rate = (sum(1 for r in all_final_preds if r["scored_td"]) / total_samples) if total_samples else 0.0
+    brier_ref = base_rate * (1.0 - base_rate)
+    brier_skill = (1.0 - brier_score / brier_ref) if brier_ref > 0 else 0.0
+
+    total_top10_eval = sum(w["top10_evaluated"] for w in complete_weeks)
+    total_top10_hits = sum(w["top10_hits"] for w in complete_weeks)
     top10_overall_pct = round((total_top10_hits / max(1, total_top10_eval)) * 100, 1)
 
     buckets_spec = [
@@ -394,9 +474,12 @@ def compute_accuracy_tracker(
             })
 
     return {
-        "evaluated_weeks": [w["week"] for w in weekly_summary],
+        "evaluated_weeks": [w["week"] for w in complete_weeks],
         "total_predictions_graded": total_samples,
         "brier_score": round(brier_score, 4),
+        "base_rate_pct": round(base_rate * 100, 1),
+        "brier_baseline": round(brier_ref, 4),
+        "brier_skill_pct": round(brier_skill * 100, 1),
         "top10_hits": total_top10_hits,
         "top10_evaluated": total_top10_eval,
         "top10_hit_rate_pct": top10_overall_pct,
@@ -442,7 +525,7 @@ def build_report(season: int = SEASON, target_week: int | None = None):
 
     output = {
         "title": "Fields' Field Report",
-        "model_version": "V4 (Calibrated xTD + Walk-Forward Tracker)",
+        "model_version": "V5 (Shrunk matchup + position-prior shares + complete-week tracker)",
         "season": season,
         "week": target_week,
         "games_final": final_games_count,
@@ -461,7 +544,8 @@ def build_report(season: int = SEASON, target_week: int | None = None):
     print(
         f"Top 10 Season Hit Rate (Weeks {BACKTEST_START_WEEK}-{target_week}): "
         f"{accuracy_report['top10_hits']}/{accuracy_report['top10_evaluated']} ({accuracy_report['top10_hit_rate_pct']}%) | "
-        f"Brier Score: {accuracy_report['brier_score']}"
+        f"Brier Score: {accuracy_report['brier_score']} "
+        f"(base-rate baseline {accuracy_report['brier_baseline']}, skill {accuracy_report['brier_skill_pct']:+.1f}%)"
     )
     for tier in accuracy_report["calibration_tiers"]:
         print(

@@ -1366,12 +1366,14 @@
         <div class="kpi-card">
           <div class="kpi-label">Brier Calibration Score</div>
           <div class="kpi-value">${acc.brier_score}</div>
-          <div class="kpi-sub">Lower is better (0.25 = coin flip, &lt;0.20 = sharp)</div>
+          <div class="kpi-sub">${acc.brier_skill_pct != null
+            ? `Lower is better · baseline ${acc.brier_baseline} (everyone at ${acc.base_rate_pct}%) · skill ${acc.brier_skill_pct >= 0 ? "+" : ""}${acc.brier_skill_pct}%`
+            : "Lower is better"}</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Graded Player Games</div>
           <div class="kpi-value">${acc.total_predictions_graded}</div>
-          <div class="kpi-sub">Out-of-sample sample across ${weeksRange}</div>
+          <div class="kpi-sub">Complete weeks only · ${weeksRange}</div>
         </div>
       `;
 
