@@ -374,6 +374,37 @@
       border: 1px solid rgba(248, 113, 113, 0.35);
     }
 
+    .status-live {
+      background: rgba(212, 28, 28, 0.28);
+      color: #ffffff;
+      border: 1px solid var(--scarlet-bright);
+      box-shadow: 0 0 10px rgba(212, 28, 28, 0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-live::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--scarlet-bright);
+      box-shadow: 0 0 8px var(--scarlet-bright);
+      animation: clock-pulse 1.4s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .status-live::before { animation: none; }
+    }
+
+    .meta-pill.live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-color: rgba(212, 28, 28, 0.55);
+    }
+
     .player-header {
       display: flex;
       align-items: center;
@@ -958,15 +989,231 @@
       }
     }
 
+    // ---------- LIVE GAME OVERLAY (ESPN public scoreboard, polled in the browser) ----------
+    // The report (predictions.json) is a snapshot. This layer sits on top of it and only
+    // changes game status, score and TD counts. It never touches probabilities or accuracy.
+    const ESPN_BASE = "https://site.api.espn.com/apis/site/v2/sports/football/nfl";
+    const ESPN_TEAM_FIX = { WSH: "WAS", LAR: "LA" }; // ESPN abbreviation -> nflverse abbreviation
+    const TD_CATEGORIES = ["rushing", "receiving", "kickReturns", "puntReturns"];
+    const liveState = { status: "connecting", lastOk: null, byTeam: new Map(), counts: null, summaries: new Map() };
+    let liveTimer = null;
+
+    const espnTeam = (abbr) => ESPN_TEAM_FIX[abbr] || abbr;
+
+    function normName(name) {
+      return (name || "")
+        .toLowerCase()
+        .replace(/[.'’\-]/g, "")
+        .replace(/\b(jr|sr|ii|iii|iv|v)\b/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    async function fetchJson(url) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 8000);
+      try {
+        const res = await fetch(url, { signal: ctrl.signal, cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return await res.json();
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function liveDetailText(status) {
+      const type = status?.type || {};
+      if (type.name === "STATUS_HALFTIME") return "Halftime";
+      const period = status?.period || 0;
+      const q = period > 4 ? "OT" : `Q${period}`;
+      return `${q} ${status?.displayClock || ""}`.trim();
+    }
+
+    // Rushing / receiving / return TDs per player, keyed "TEAM|normalized name"
+    function parseTdMap(summary) {
+      const map = new Map();
+      for (const teamBlock of summary?.boxscore?.players || []) {
+        const team = espnTeam(teamBlock?.team?.abbreviation);
+        for (const cat of teamBlock?.statistics || []) {
+          if (!TD_CATEGORIES.includes(cat.name)) continue;
+          const tdIdx = (cat.labels || []).indexOf("TD");
+          if (tdIdx < 0) continue;
+          for (const a of cat.athletes || []) {
+            const tds = parseInt((a.stats || [])[tdIdx], 10) || 0;
+            if (!tds) continue;
+            const key = `${team}|${normName(a.athlete?.displayName)}`;
+            map.set(key, (map.get(key) || 0) + tds);
+          }
+        }
+      }
+      return map;
+    }
+
+    async function pollLive() {
+      clearTimeout(liveTimer);
+      let nextMs = 5 * 60 * 1000;
+      try {
+        const sb = await fetchJson(`${ESPN_BASE}/scoreboard`);
+        const wk = sb?.week?.number;
+        if (reportData && wk && wk !== reportData.week) {
+          liveState.status = "week-mismatch";
+          liveState.byTeam = new Map();
+          liveState.counts = null;
+        } else {
+          const games = [];
+          for (const ev of sb?.events || []) {
+            const comp = ev?.competitions?.[0];
+            const comps = comp?.competitors || [];
+            const home = comps.find((c) => c.homeAway === "home");
+            const away = comps.find((c) => c.homeAway === "away");
+            if (!home || !away) continue;
+            const state = ev?.status?.type?.state; // "pre" | "in" | "post"
+            games.push({
+              id: ev.id,
+              state,
+              start: ev.date ? new Date(ev.date) : null,
+              detail: liveDetailText(ev.status),
+              home: espnTeam(home.team?.abbreviation),
+              away: espnTeam(away.team?.abbreviation),
+              score: `${espnTeam(home.team?.abbreviation)} ${home.score ?? 0}, ${espnTeam(away.team?.abbreviation)} ${away.score ?? 0}`,
+              tdMap: null,
+              tdsKnown: false,
+            });
+          }
+
+          // Fetch TD stats for live games every poll, finished games once.
+          await Promise.all(games.filter((g) => g.state === "in" || g.state === "post").map(async (g) => {
+            const cacheKey = `${g.id}:${g.state}`;
+            if (g.state === "post" && liveState.summaries.has(cacheKey)) {
+              g.tdMap = liveState.summaries.get(cacheKey);
+              g.tdsKnown = true;
+              return;
+            }
+            try {
+              const summary = await fetchJson(`${ESPN_BASE}/summary?event=${encodeURIComponent(g.id)}`);
+              g.tdMap = parseTdMap(summary);
+              g.tdsKnown = true;
+              if (g.state === "post") liveState.summaries.set(cacheKey, g.tdMap);
+              else liveState.summaries.set(`${g.id}:in`, g.tdMap);
+            } catch (e) {
+              const prev = liveState.summaries.get(`${g.id}:in`); // keep last known live counts
+              if (prev) { g.tdMap = prev; g.tdsKnown = true; }
+            }
+          }));
+
+          liveState.byTeam = new Map();
+          for (const g of games) {
+            liveState.byTeam.set(g.home, { game: g, opp: g.away });
+            liveState.byTeam.set(g.away, { game: g, opp: g.home });
+          }
+          liveState.counts = {
+            total: games.length,
+            live: games.filter((g) => g.state === "in").length,
+            final: games.filter((g) => g.state === "post").length,
+            pre: games.filter((g) => g.state === "pre").length,
+          };
+          liveState.status = "ok";
+          liveState.lastOk = new Date();
+
+          const soon = games.some((g) => g.state === "pre" && g.start && g.start - Date.now() < 30 * 60 * 1000);
+          nextMs = liveState.counts.live > 0 || soon ? 60 * 1000 : 5 * 60 * 1000;
+        }
+      } catch (err) {
+        console.warn("Live feed unavailable:", err);
+        liveState.status = "error";
+        nextMs = 60 * 1000;
+      }
+
+      applyLiveOverlay();
+      renderAllLive();
+      liveTimer = setTimeout(() => { if (!document.hidden) pollLive(); else scheduleWhenVisible(); }, nextMs);
+    }
+
+    function scheduleWhenVisible() {
+      clearTimeout(liveTimer);
+      liveTimer = setTimeout(() => (document.hidden ? scheduleWhenVisible() : pollLive()), 15000);
+    }
+
+    // Recompute live fields from the saved baseline each time, so the overlay never compounds.
+    function applyLiveOverlay() {
+      if (liveState.status === "error") return; // keep the last good overlay on screen
+      const seen = new Set();
+      const apply = (p) => {
+        if (!p._base) {
+          p._base = { game_status: p.game_status, game_score: p.game_score, actual_tds: p.actual_tds, scored_td: p.scored_td };
+        }
+        Object.assign(p, p._base, { live_detail: "", live_td_unknown: false });
+        if (liveState.status !== "ok") return;
+        if (p._base.game_status === "Final") return; // the nflverse result is authoritative; never downgrade a final
+
+        const entry = liveState.byTeam.get(p.team);
+        if (!entry) return;
+        const oppAbbr = (p.opponent || "").replace(/^(vs|@)\s*/, "");
+        if (oppAbbr && entry.opp !== oppAbbr) return; // different matchup than the report's
+        const g = entry.game;
+
+        if (g.state === "in") {
+          p.game_status = "Live";
+          p.game_score = g.score;
+          p.live_detail = g.detail;
+          if (g.tdsKnown) {
+            p.actual_tds = g.tdMap.get(`${p.team}|${normName(p.name)}`) || 0;
+            p.scored_td = p.actual_tds > 0;
+          } else {
+            p.live_td_unknown = true;
+          }
+        } else if (g.state === "post" && p._base.game_status !== "Final" && g.tdsKnown) {
+          // ESPN has it final before the nflverse snapshot does
+          p.game_status = "Final";
+          p.game_score = g.score;
+          p.actual_tds = g.tdMap.get(`${p.team}|${normName(p.name)}`) || 0;
+          p.scored_td = p.actual_tds > 0;
+        }
+      };
+      for (const p of allPlayers) { apply(p); seen.add(p); }
+      for (const p of reportData?.top_10 || []) { if (!seen.has(p)) apply(p); }
+    }
+
+    function renderAllLive() {
+      if (!reportData) return;
+      renderMeta(reportData);
+      renderTop10(reportData.top_10 || []);
+      renderTable();
+    }
+
+    function livePillHtml() {
+      const s = liveState;
+      if (s.status === "ok") {
+        const t = new Intl.DateTimeFormat("en-US", { timeZone: ET_ZONE, hour: "numeric", minute: "2-digit", second: "2-digit" }).format(s.lastOk);
+        const dot = s.counts.live > 0 ? `<i class="clock-dot"></i>` : "";
+        const label = s.counts.live > 0 ? `${s.counts.live} game${s.counts.live === 1 ? "" : "s"} live` : "no games live";
+        return `<div class="meta-pill live-pill">${dot}Live feed: <strong>${label}</strong> · checked ${t}</div>`;
+      }
+      if (s.status === "error") return `<div class="meta-pill">Live feed unavailable · showing last report</div>`;
+      if (s.status === "week-mismatch") return `<div class="meta-pill">Live feed is on a different week · showing last report</div>`;
+      return `<div class="meta-pill">Live feed: connecting…</div>`;
+    }
+
+    function gameStatusInfo(p) {
+      if (p.game_status === "Final") return { key: "final", pill: "Played · Final", cls: "status-final" };
+      if (p.game_status === "Live") return { key: "live", pill: `Live${p.live_detail ? " · " + p.live_detail : ""}`, cls: "status-live" };
+      return { key: "upcoming", pill: "Upcoming", cls: "status-upcoming" };
+    }
+
     function renderMeta(data) {
       const metaBar = document.getElementById("meta-bar");
       const acc = data.accuracy || {};
+      const c = liveState.status === "ok" ? liveState.counts : null;
+      const gamesPill = c
+        ? `<div class="meta-pill">Games: <strong>${c.final} final · ${c.live} live · ${c.pre} upcoming</strong></div>`
+        : `<div class="meta-pill">Games Final: <strong>${data.games_final ?? 0} / ${data.games_total ?? 0}</strong></div>`;
       metaBar.innerHTML = `
         <div class="meta-pill">Season: <strong>${data.season}</strong></div>
         <div class="meta-pill">Slate: <strong>Week ${data.week}</strong></div>
-        <div class="meta-pill">Games Final: <strong>${data.games_final ?? 0} / ${data.games_total ?? 0}</strong></div>
+        ${gamesPill}
         <div class="meta-pill">Top 10 Season Hit Rate: <strong>${acc.top10_hits ?? 0}/${acc.top10_evaluated ?? 0} (${acc.top10_hit_rate_pct ?? 0}%)</strong></div>
-        <div class="meta-pill">Updated: <strong>${formatEastern(data.generated_at)}</strong></div>
+        <div class="meta-pill">Report built: <strong>${formatEastern(data.generated_at)}</strong></div>
+        ${livePillHtml()}
       `;
     }
 
@@ -975,9 +1222,11 @@
       grid.innerHTML = top10.map((p) => {
         const i5Pct = Math.min(100, p.metrics.inside_5_share_pct);
         const rzPct = Math.min(100, p.metrics.rz_share_pct);
-        const isFinal = p.game_status === "Final";
-        const statusClass = isFinal ? "status-final" : "status-upcoming";
-        const statusText = isFinal ? "Played · Final" : "Upcoming";
+        const info = gameStatusInfo(p);
+        const isFinal = info.key === "final";
+        const isLive = info.key === "live";
+        const statusClass = info.cls;
+        const statusText = info.pill;
         const tds = Number(p.actual_tds ?? 0);
         const initials = getInitials(p.name);
 
@@ -986,12 +1235,13 @@
           : initials;
 
         let tdBanner = "";
-        if (isFinal) {
+        if (isFinal || isLive) {
           const tdLabel = tds === 1 ? "Scored 1 TD" : `Scored ${tds} TDs`;
           const bannerClass = tds > 0 ? "td-scored" : "td-none";
+          const zeroText = isLive ? (p.live_td_unknown ? "TD data unavailable" : "0 TDs so far") : "0 TDs Scored";
           tdBanner = `
             <div class="td-result-banner ${bannerClass}">
-              <span>${tds > 0 ? `✅ ${tdLabel}` : "0 TDs Scored"}</span>
+              <span>${tds > 0 ? `✅ ${tdLabel}` : zeroText}</span>
               <span>${p.game_score || ""}</span>
             </div>
           `;
@@ -1042,7 +1292,7 @@
 
       const filtered = allPlayers.filter((p) => {
         const matchesPos = selectedPos === "ALL" || p.position === selectedPos;
-        const matchesScored = !onlyScoredTd || (p.game_status === "Final" && Number(p.actual_tds ?? 0) > 0);
+        const matchesScored = !onlyScoredTd || ((p.game_status === "Final" || p.game_status === "Live") && Number(p.actual_tds ?? 0) > 0);
         const matchesQuery =
           !q ||
           p.name.toLowerCase().includes(q) ||
@@ -1067,11 +1317,16 @@
 
       tbody.innerHTML = rows.map((p, idx) => {
         const isFinal = p.game_status === "Final";
+        const isLive = p.game_status === "Live";
         const tds = Number(p.actual_tds ?? 0);
-        const statusLabel = isFinal ? (p.game_score ? `Final (${p.game_score})` : "Final") : "Upcoming";
+        const statusLabel = isFinal
+          ? (p.game_score ? `Final (${p.game_score})` : "Final")
+          : isLive
+            ? `🔴 Live${p.live_detail ? " " + p.live_detail : ""}${p.game_score ? ` (${p.game_score})` : ""}`
+            : "Upcoming";
 
         let tdCellHtml = `<span class="td-badge td-badge-pending">—</span>`;
-        if (isFinal) {
+        if (isFinal || (isLive && !p.live_td_unknown)) {
           tdCellHtml = tds > 0
             ? `<span class="td-badge td-badge-hit">${tds}</span>`
             : `<span class="td-badge td-badge-zero">0</span>`;
@@ -1273,8 +1528,9 @@
       const lines = [
         `🏈 Fields' Field Report — Week ${reportData.week} Top 10 Anytime TD`,
         ...reportData.top_10.map((p) => {
-          const hitTag = p.game_status === "Final"
-            ? (Number(p.actual_tds) > 0 ? ` ✅ (${p.actual_tds} TD)` : " (0 TD)")
+          const live = p.game_status === "Live";
+          const hitTag = p.game_status === "Final" || live
+            ? (Number(p.actual_tds) > 0 ? ` ✅ (${p.actual_tds} TD${live ? ", live" : ""})` : live ? " 🔴 (live, 0 TD)" : " (0 TD)")
             : "";
           return `#${p.rank} ${p.name} (${p.team} ${p.opponent}) — ${p.attd_probability.toFixed(1)}% [${p.fair_odds}]${hitTag}`;
         }),
@@ -1310,7 +1566,12 @@
         console.error(err);
       }
       loadRoi();
+      if (reportData) pollLive();
     }
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && reportData) pollLive(); // refresh right away when you return to the tab
+    });
 
     document.querySelectorAll(".view-tab").forEach((tab) => {
       tab.addEventListener("click", () => {
