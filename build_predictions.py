@@ -18,6 +18,7 @@ MATCHUP_WEIGHT = 0.5         # Share of the (shrunk) defensive signal applied; V
 MATCHUP_CLIP = (0.90, 1.10)  # Hard limits on the matchup multiplier (V4 was 0.80-1.25 and ~half the board sat on a limit)
 SHARE_PRIOR_K = 10.0         # Pseudo red-zone opportunities of position-average usage blended into each player's share
 BACKTEST_ROWS_PATH = "backtest_rows.csv"  # Every graded walk-forward prediction, for fitting weights/calibration
+PICKS_ARCHIVE_PATH = "picks_archive.json"  # The Top 10 as actually published each week (never rewritten once locked)
 
 # V4 Calibration controls (tuned from V3 Weeks 6-12 backtest)
 XTD_CALIBRATION_MULT = 0.72   # Dampens top-end xTD over-prediction (~20% gap in 45%+ tiers)
@@ -341,6 +342,60 @@ def project_single_week(
     return records, final_games_count, int(week_games.height)
 
 
+def _norm_name(name: str) -> str:
+    return " ".join((name or "").lower().replace(".", "").replace("'", "").split())
+
+
+def load_picks_archive(path: str = PICKS_ARCHIVE_PATH) -> dict:
+    try:
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+        return data if isinstance(data, dict) else {}
+    except (FileNotFoundError, json.JSONDecodeError):
+        return {}
+
+
+def update_picks_archive(archive: dict, target_week: int, top10: list[dict], games_final: int,
+                         model_version: str, path: str = PICKS_ARCHIVE_PATH) -> dict:
+    """Keep a permanent record of the Top 10 the site published for each week.
+
+    Probabilities for a week use only earlier weeks' data, so refreshing them while no game has gone
+    final (line moves, injury reports) is leak-free. Once the first game of the week is final the
+    entry is locked and never touched again.
+    """
+    key = str(target_week)
+    entry = archive.get(key)
+    if entry and entry.get("locked"):
+        return archive
+
+    picks = [
+        {
+            "rank": r.get("rank"),
+            "player_id": r.get("player_id"),
+            "name": r.get("name"),
+            "team": r.get("team"),
+            "position": r.get("position"),
+            "opponent": r.get("opponent"),
+            "prob": r.get("attd_probability"),
+            "fair_odds": r.get("fair_odds"),
+        }
+        for r in top10
+    ]
+    if games_final == 0:
+        archive[key] = {"model_version": model_version, "captured_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+                        "locked": False, "picks": picks}
+    elif entry:
+        entry["locked"] = True  # first game went final: freeze what was shown right before it
+    else:
+        # First time we ever see this week and games are already final: record it, but say so.
+        archive[key] = {"model_version": model_version, "captured_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+                        "locked": True, "captured_after_kickoff": True, "picks": picks}
+
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(archive, f, indent=2)
+    return archive
+
+
 def write_backtest_rows(rows: list[dict], path: str = BACKTEST_ROWS_PATH) -> None:
     """Persist every graded walk-forward prediction so weights/calibration can be fitted on history."""
     if not rows:
@@ -357,6 +412,7 @@ def compute_accuracy_tracker(
     roster_info: pl.DataFrame,
     injuries_df: pl.DataFrame | None,
     current_week: int,
+    archive: dict | None = None,
 ) -> dict:
     """Walk-forward backtest across completed weeks to measure calibration and Top 10 hit rate."""
     eval_weeks = list(range(BACKTEST_START_WEEK, current_week + 1))
@@ -375,27 +431,55 @@ def compute_accuracy_tracker(
         final_recs = [r for r in recs if r["game_status"] == "Final"]
         top10_final = [r for r in recs[:10] if r["game_status"] == "Final"]
         top10_hits = sum(1 for r in top10_final if r["scored_td"])
+        rerun_players = [
+            {
+                "rank": r["rank"],
+                "name": r["name"],
+                "team": r["team"],
+                "position": r["position"],
+                "prob": r["attd_probability"],
+                "actual_tds": r["actual_tds"],
+                "scored_td": r["scored_td"],
+            }
+            for r in top10_final
+        ]
+
+        # If this week's Top 10 was published (archived), show THOSE picks with their real outcomes.
+        # Otherwise fall back to what today's model would have picked, and label it as a re-run.
+        published = (archive or {}).get(str(w))
+        shown_players, source = rerun_players, "rerun"
+        if published:
+            by_name = {(_norm_name(r["name"]), r["team"]): r for r in recs}
+            by_name_only = {_norm_name(r["name"]): r for r in recs}
+            shown_players = []
+            for pick in published.get("picks", []):
+                rec = by_name.get((_norm_name(pick["name"]), pick.get("team"))) or by_name_only.get(_norm_name(pick["name"]))
+                if rec is None or rec["game_status"] != "Final":
+                    continue  # game not final yet, or player not in the graded pool: not counted either way
+                shown_players.append({
+                    "rank": pick["rank"],
+                    "name": pick["name"],
+                    "team": pick.get("team") or rec["team"],
+                    "position": pick.get("position") or rec["position"],
+                    "prob": pick.get("prob"),
+                    "actual_tds": rec["actual_tds"],
+                    "scored_td": rec["scored_td"],
+                })
+            source = "published"
+        shown_hits = sum(1 for p in shown_players if p["scored_td"])
 
         weekly_summary.append({
             "week": w,
             "games_final": n_final,
             "games_total": n_total,
             "complete": complete,
-            "top10_evaluated": len(top10_final),
-            "top10_hits": top10_hits,
-            "top10_hit_rate_pct": round((top10_hits / max(1, len(top10_final))) * 100, 1),
-            "top10_players": [
-                {
-                    "rank": r["rank"],
-                    "name": r["name"],
-                    "team": r["team"],
-                    "position": r["position"],
-                    "prob": r["attd_probability"],
-                    "actual_tds": r["actual_tds"],
-                    "scored_td": r["scored_td"],
-                }
-                for r in top10_final
-            ],
+            "source": source,
+            "top10_evaluated": len(shown_players),
+            "top10_hits": shown_hits,
+            "top10_hit_rate_pct": round((shown_hits / max(1, len(shown_players))) * 100, 1),
+            "top10_players": shown_players,
+            "rerun_top10_evaluated": len(rerun_players),
+            "rerun_top10_hits": top10_hits,
         })
         if complete:
             all_final_preds.extend(final_recs)
@@ -433,8 +517,17 @@ def compute_accuracy_tracker(
     brier_ref = base_rate * (1.0 - base_rate)
     brier_skill = (1.0 - brier_score / brier_ref) if brier_ref > 0 else 0.0
 
-    total_top10_eval = sum(w["top10_evaluated"] for w in complete_weeks)
-    total_top10_hits = sum(w["top10_hits"] for w in complete_weeks)
+    total_top10_eval = sum(w["rerun_top10_evaluated"] for w in complete_weeks)
+    total_top10_hits = sum(w["rerun_top10_hits"] for w in complete_weeks)
+    pub_weeks = [w for w in complete_weeks if w["source"] == "published"]
+    pub_eval = sum(w["top10_evaluated"] for w in pub_weeks)
+    pub_hits = sum(w["top10_hits"] for w in pub_weeks)
+    published_record = {
+        "weeks": [w["week"] for w in pub_weeks],
+        "evaluated": pub_eval,
+        "hits": pub_hits,
+        "hit_rate_pct": round(100 * pub_hits / pub_eval, 1) if pub_eval else None,
+    }
     top10_overall_pct = round((total_top10_hits / max(1, total_top10_eval)) * 100, 1)
 
     buckets_spec = [
@@ -477,6 +570,7 @@ def compute_accuracy_tracker(
         "evaluated_weeks": [w["week"] for w in complete_weeks],
         "total_predictions_graded": total_samples,
         "brier_score": round(brier_score, 4),
+        "published_record": published_record,
         "base_rate_pct": round(base_rate * 100, 1),
         "brier_baseline": round(brier_ref, 4),
         "brier_skill_pct": round(brier_skill * 100, 1),
@@ -516,8 +610,12 @@ def build_report(season: int = SEASON, target_week: int | None = None):
     records, final_games_count, total_games_count = project_single_week(
         reg_sched, pbp, roster_info, injuries_df, target_week
     )
+    model_version = "V5 (Shrunk matchup + position-prior shares + complete-week tracker)"
+    archive = update_picks_archive(
+        load_picks_archive(), target_week, records[:10], final_games_count, model_version
+    )
     accuracy_report = compute_accuracy_tracker(
-        reg_sched, pbp, roster_info, injuries_df, target_week
+        reg_sched, pbp, roster_info, injuries_df, target_week, archive
     )
 
     for r in records:
@@ -525,7 +623,7 @@ def build_report(season: int = SEASON, target_week: int | None = None):
 
     output = {
         "title": "Fields' Field Report",
-        "model_version": "V5 (Shrunk matchup + position-prior shares + complete-week tracker)",
+        "model_version": model_version,
         "season": season,
         "week": target_week,
         "games_final": final_games_count,
