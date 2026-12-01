@@ -19,6 +19,93 @@ MATCHUP_CLIP = (0.90, 1.10)  # Hard limits on the matchup multiplier (V4 was 0.8
 SHARE_PRIOR_K = 10.0         # Pseudo red-zone opportunities of position-average usage blended into each player's share
 BACKTEST_ROWS_PATH = "backtest_rows.csv"  # Every graded walk-forward prediction, for fitting weights/calibration
 PICKS_ARCHIVE_PATH = "picks_archive.json"  # The Top 10 as actually published each week (never rewritten once locked)
+# Week 12's published Top 10, recovered from the site's 'Copy Top 10' output (nothing was archived before V5).
+# Restored automatically if picks_archive.json is missing it, so the published record can't be lost.
+RECOVERED_ARCHIVE = {'12': {'model_version': 'V4 (as published)',
+        'captured_at': '2026-11-28 21:11 UTC',
+        'locked': True,
+        'recovered_from': "The site's Copy Top 10 output for Week 12, as pasted by the site owner",
+        'picks': [{'rank': 1,
+                   'player_id': None,
+                   'name': 'Javonte Williams',
+                   'team': 'DAL',
+                   'position': 'RB',
+                   'opponent': 'vs PHI',
+                   'prob': 75.0,
+                   'fair_odds': -299},
+                  {'rank': 2,
+                   'player_id': None,
+                   'name': 'Jahmyr Gibbs',
+                   'team': 'DET',
+                   'position': 'RB',
+                   'opponent': 'vs CHI',
+                   'prob': 69.8,
+                   'fair_odds': -231},
+                  {'rank': 3,
+                   'player_id': None,
+                   'name': "D'Andre Swift",
+                   'team': 'CHI',
+                   'position': 'RB',
+                   'opponent': '@ DET',
+                   'prob': 69.5,
+                   'fair_odds': -228},
+                  {'rank': 4,
+                   'player_id': None,
+                   'name': 'Bucky Irving',
+                   'team': 'TB',
+                   'position': 'RB',
+                   'opponent': 'vs CAR',
+                   'prob': 68.4,
+                   'fair_odds': -217},
+                  {'rank': 5,
+                   'player_id': None,
+                   'name': 'Derrick Henry',
+                   'team': 'BAL',
+                   'position': 'RB',
+                   'opponent': '@ HOU',
+                   'prob': 67.7,
+                   'fair_odds': -210},
+                  {'rank': 6,
+                   'player_id': None,
+                   'name': 'Justin Jefferson',
+                   'team': 'MIN',
+                   'position': 'WR',
+                   'opponent': 'vs ATL',
+                   'prob': 61.2,
+                   'fair_odds': -158},
+                  {'rank': 7,
+                   'player_id': None,
+                   'name': 'Jakobi Meyers',
+                   'team': 'JAX',
+                   'position': 'WR',
+                   'opponent': 'vs TEN',
+                   'prob': 61.0,
+                   'fair_odds': -156},
+                  {'rank': 8,
+                   'player_id': None,
+                   'name': 'Ollie Gordon II',
+                   'team': 'MIA',
+                   'position': 'RB',
+                   'opponent': 'vs NYJ',
+                   'prob': 60.4,
+                   'fair_odds': -153},
+                  {'rank': 9,
+                   'player_id': None,
+                   'name': 'Blake Corum',
+                   'team': 'LA',
+                   'position': 'RB',
+                   'opponent': 'vs GB',
+                   'prob': 58.8,
+                   'fair_odds': -143},
+                  {'rank': 10,
+                   'player_id': None,
+                   'name': 'Quinshon Judkins',
+                   'team': 'CLE',
+                   'position': 'RB',
+                   'opponent': 'vs LV',
+                   'prob': 57.1,
+                   'fair_odds': -133}]}}
+
 
 # V4 Calibration controls (tuned from V3 Weeks 6-12 backtest)
 XTD_CALIBRATION_MULT = 0.72   # Dampens top-end xTD over-prediction (~20% gap in 45%+ tiers)
@@ -350,9 +437,12 @@ def load_picks_archive(path: str = PICKS_ARCHIVE_PATH) -> dict:
     try:
         with open(path, encoding="utf-8") as f:
             data = json.load(f)
-        return data if isinstance(data, dict) else {}
+        archive = data if isinstance(data, dict) else {}
     except (FileNotFoundError, json.JSONDecodeError):
-        return {}
+        archive = {}
+    for week, entry in RECOVERED_ARCHIVE.items():
+        archive.setdefault(week, json.loads(json.dumps(entry)))  # restore recovered weeks if absent
+    return archive
 
 
 def update_picks_archive(archive: dict, target_week: int, top10: list[dict], games_final: int,
