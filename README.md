@@ -20,3 +20,9 @@ Settlement can only see the current week's full board and past weeks' Top 10, wh
 - **Accuracy stats use complete weeks only.** A week in progress still shows in the weekly log but never moves the calibration, Brier or hit-rate numbers.
 - **Brier skill** compares against "everyone scores at the base rate", the real bar to beat (0.25 is only a coin flip when the base rate is 50%).
 - **`backtest_rows.csv`** holds every graded walk-forward prediction (features, probability, outcome) so weights and a calibration curve can be fitted on history instead of hand-tuned.
+
+## Published picks archive
+
+`picks_archive.json` is the permanent record of the Top 10 the site actually published each week. A week's entry is refreshed on every build until the first game of that week goes final, then locked and never rewritten. The scorecard shows those exact picks (tagged **Published**) with their real outcomes. Weeks with no saved record (before this existed) show what today's model would have picked, tagged **Re-run**. Week 12 was recovered from the site's "Copy Top 10" output.
+
+If a published player isn't in the graded pool (for example a late scratch), he is left out of that week's count rather than counted as a miss. The backtest hit rate and calibration still use the current model re-run on every completed week.

@@ -374,6 +374,29 @@
       border: 1px solid rgba(248, 113, 113, 0.35);
     }
 
+    .src-tag {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .src-pub {
+      background: rgba(34, 197, 94, 0.16);
+      color: var(--hit);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+    }
+
+    .src-rerun {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
     .status-live {
       background: rgba(212, 28, 28, 0.28);
       color: #ffffff;
@@ -917,7 +940,7 @@
 
       <div class="section-header">
         <h2 class="section-title">Week-by-Week Top 10 Scorecard</h2>
-        <span class="section-note">Historical Top 10 hits &amp; misses per completed week</span>
+        <span class="section-note">Published = the exact Top 10 shown that week · Re-run = what today's model would have picked (no saved record)</span>
       </div>
       <div class="table-wrap">
         <table>
@@ -1357,11 +1380,19 @@
         ? `Weeks ${acc.evaluated_weeks[0]}–${acc.evaluated_weeks[acc.evaluated_weeks.length - 1]}`
         : "No completed weeks";
 
+      const pubRec = acc.published_record;
       document.getElementById("accuracy-kpis").innerHTML = `
         <div class="kpi-card">
-          <div class="kpi-label">Top 10 Hit Rate</div>
+          <div class="kpi-label">Top 10 Hit Rate · Backtest</div>
           <div class="kpi-value">${acc.top10_hit_rate_pct}%</div>
-          <div class="kpi-sub">${acc.top10_hits} hits out of ${acc.top10_evaluated} completed Top 10 plays</div>
+          <div class="kpi-sub">${acc.top10_hits} of ${acc.top10_evaluated} Top 10 plays, today's model re-run on completed weeks</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Published Picks Record</div>
+          <div class="kpi-value">${pubRec && pubRec.evaluated ? `${pubRec.hits}/${pubRec.evaluated}` : "—"}</div>
+          <div class="kpi-sub">${pubRec && pubRec.evaluated
+            ? `${pubRec.hit_rate_pct}% · the exact Top 10 the site published (${pubRec.weeks.length === 1 ? "Week " + pubRec.weeks[0] : "Weeks " + pubRec.weeks.join(", ")})`
+            : "Records each week's published Top 10 once its games finish"}</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Brier Calibration Score</div>
@@ -1428,9 +1459,13 @@
           return `<span class="player-chip ${cls}">#${p.rank} ${p.name} (${p.team}) · ${mark}</span>`;
         }).join("");
 
+        const srcTag = w.source === "published"
+          ? `<div class="src-tag src-pub" title="The exact Top 10 the site published that week">Published</div>`
+          : `<div class="src-tag src-rerun" title="No published record exists for this week. These are the picks today's model would have made.">Re-run</div>`;
+
         return `
           <tr>
-            <td><strong>Week ${w.week}</strong></td>
+            <td><strong>Week ${w.week}</strong>${srcTag}</td>
             <td>${w.games_final} / ${w.games_total}</td>
             <td class="center-col"><span class="td-badge td-badge-hit">${w.top10_hits} / ${w.top10_evaluated}</span></td>
             <td class="prob-cell">${w.top10_hit_rate_pct.toFixed(1)}%</td>
