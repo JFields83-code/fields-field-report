@@ -44,13 +44,14 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add predictions.json roi.json odds_log.csv
-          if [ -f backtest_rows.csv ]; then git add backtest_rows.csv; fi
-          if [ -f picks_archive.json ]; then git add picks_archive.json; fi
+          for f in predictions.json roi.json odds_log.csv backtest_rows.csv picks_archive.json; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
             git commit -m "Update report data"
-            git pull --rebase origin main
+            # --autostash: never let a stray unstaged file block the sync (that caused exit code 128)
+            git pull --rebase --autostash origin main
             git push origin HEAD:main
           fi
