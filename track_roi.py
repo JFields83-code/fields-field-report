@@ -54,9 +54,26 @@ def to_decimal(american: int) -> float:
     return 1 + american / 100 if american > 0 else 1 + 100 / abs(american)
 
 
-def build_lookup(pred: dict) -> dict:
-    """(week, normalized name) -> {team, prob, final, tds}. Prob is a 0-1 float."""
+def build_lookup(pred: dict, backtest_path: str | None = None) -> dict:
+    """(week, normalized name) -> {team, prob, final, tds}. Prob is a 0-1 float.
+
+    Sources, weakest to strongest: backtest_rows.csv (every player of every COMPLETE week, written by
+    build_predictions.py), the weekly Top 10 log, then the current week's board. This is what lets a
+    Week 12 bet on ANY player settle after the board has rolled over to Week 13.
+    """
     lookup = {}
+    if backtest_path:
+        try:
+            with open(backtest_path, newline="", encoding="utf-8") as f:
+                for r in csv.DictReader(f):
+                    lookup[(int(r["week"]), norm(r["name"]))] = {
+                        "team": r.get("team", ""),
+                        "prob": float(r["prob"]),
+                        "final": True,
+                        "tds": int(float(r.get("actual_tds") or 0)),
+                    }
+        except (FileNotFoundError, KeyError, ValueError):
+            pass
     for w in pred.get("accuracy", {}).get("weekly_log", []):
         for p in w.get("top10_players", []):
             lookup[(int(w["week"]), norm(p["name"]))] = {
@@ -187,13 +204,14 @@ def main() -> int:
     ap.add_argument("--predictions", default="predictions.json")
     ap.add_argument("--odds", default="odds_log.csv")
     ap.add_argument("--out", default="roi.json")
+    ap.add_argument("--backtest", default="backtest_rows.csv")
     args = ap.parse_args()
 
     with open(args.predictions, encoding="utf-8") as f:
         pred = json.load(f)
 
     rows = read_log(args.odds)
-    bets = settle(rows, build_lookup(pred))
+    bets = settle(rows, build_lookup(pred, args.backtest))
     write_log(args.odds, rows)
 
     out = {

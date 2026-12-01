@@ -5,9 +5,10 @@ on:
   push:
     branches: [main]
     paths: [odds_log.csv]
-  # Refresh results on game days (UTC; the late-night runs cover Sun/Mon/Thu night games)
+  # Every 3 hours, every day (UTC): picks up final scores, the Tuesday rollover to the next week,
+  # and the midweek injury-report / betting-line updates. Commits only when something changed.
   schedule:
-    - cron: "15 */3 * * 0,1,2,5,6"
+    - cron: "15 */3 * * *"
   # "Run workflow" button in the Actions tab
   workflow_dispatch:
 
