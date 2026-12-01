@@ -106,5 +106,112 @@
         "fair_odds": -133
       }
     ]
+  },
+  "13": {
+    "model_version": "V5 (Shrunk matchup + position-prior shares + complete-week tracker)",
+    "captured_at": "2026-12-01 23:41 UTC",
+    "locked": false,
+    "picks": [
+      {
+        "rank": 1,
+        "player_id": "00-0039139",
+        "name": "Jahmyr Gibbs",
+        "team": "DET",
+        "position": "RB",
+        "opponent": "@ ATL",
+        "prob": 74.0,
+        "fair_odds": "-285"
+      },
+      {
+        "rank": 2,
+        "player_id": "00-0039361",
+        "name": "Bucky Irving",
+        "team": "TB",
+        "position": "RB",
+        "opponent": "vs LAC",
+        "prob": 64.3,
+        "fair_odds": "-180"
+      },
+      {
+        "rank": 3,
+        "player_id": "00-0037248",
+        "name": "James Cook",
+        "team": "BUF",
+        "position": "RB",
+        "opponent": "@ NE",
+        "prob": 60.5,
+        "fair_odds": "-153"
+      },
+      {
+        "rank": 4,
+        "player_id": "00-0038542",
+        "name": "Bijan Robinson",
+        "team": "ATL",
+        "position": "RB",
+        "opponent": "vs DET",
+        "prob": 60.5,
+        "fair_odds": "-153"
+      },
+      {
+        "rank": 5,
+        "player_id": "00-0041496",
+        "name": "Jonah Coleman",
+        "team": "DEN",
+        "position": "RB",
+        "opponent": "vs MIA",
+        "prob": 60.4,
+        "fair_odds": "-153"
+      },
+      {
+        "rank": 6,
+        "player_id": "00-0036997",
+        "name": "Javonte Williams",
+        "team": "DAL",
+        "position": "RB",
+        "opponent": "@ SEA",
+        "prob": 57.7,
+        "fair_odds": "-136"
+      },
+      {
+        "rank": 7,
+        "player_id": "00-0036555",
+        "name": "Chuba Hubbard",
+        "team": "CAR",
+        "position": "RB",
+        "opponent": "@ MIN",
+        "prob": 52.0,
+        "fair_odds": "-108"
+      },
+      {
+        "rank": 8,
+        "player_id": "00-0036275",
+        "name": "D'Andre Swift",
+        "team": "CHI",
+        "position": "RB",
+        "opponent": "vs JAX",
+        "prob": 51.5,
+        "fair_odds": "-106"
+      },
+      {
+        "rank": 9,
+        "player_id": "00-0035261",
+        "name": "Tony Pollard",
+        "team": "TEN",
+        "position": "RB",
+        "opponent": "vs WAS",
+        "prob": 50.1,
+        "fair_odds": "-100"
+      },
+      {
+        "rank": 10,
+        "player_id": "00-0033280",
+        "name": "Christian McCaffrey",
+        "team": "SF",
+        "position": "RB",
+        "opponent": "@ NYG",
+        "prob": 49.6,
+        "fair_odds": "+102"
+      }
+    ]
   }
 }
