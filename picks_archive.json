@@ -109,7 +109,7 @@
   },
   "13": {
     "model_version": "V5 (Shrunk matchup + position-prior shares + complete-week tracker)",
-    "captured_at": "2026-12-01 23:41 UTC",
+    "captured_at": "2026-12-02 21:37 UTC",
     "locked": false,
     "picks": [
       {
@@ -129,8 +129,8 @@
         "team": "TB",
         "position": "RB",
         "opponent": "vs LAC",
-        "prob": 64.3,
-        "fair_odds": "-180"
+        "prob": 63.7,
+        "fair_odds": "-176"
       },
       {
         "rank": 3,
@@ -139,8 +139,8 @@
         "team": "BUF",
         "position": "RB",
         "opponent": "@ NE",
-        "prob": 60.5,
-        "fair_odds": "-153"
+        "prob": 60.6,
+        "fair_odds": "-154"
       },
       {
         "rank": 4,
@@ -149,8 +149,8 @@
         "team": "ATL",
         "position": "RB",
         "opponent": "vs DET",
-        "prob": 60.5,
-        "fair_odds": "-153"
+        "prob": 58.8,
+        "fair_odds": "-143"
       },
       {
         "rank": 5,
@@ -159,8 +159,8 @@
         "team": "DEN",
         "position": "RB",
         "opponent": "vs MIA",
-        "prob": 60.4,
-        "fair_odds": "-153"
+        "prob": 58.1,
+        "fair_odds": "-139"
       },
       {
         "rank": 6,
@@ -179,38 +179,38 @@
         "team": "CAR",
         "position": "RB",
         "opponent": "@ MIN",
-        "prob": 52.0,
-        "fair_odds": "-108"
+        "prob": 52.6,
+        "fair_odds": "-111"
       },
       {
         "rank": 8,
-        "player_id": "00-0036275",
-        "name": "D'Andre Swift",
-        "team": "CHI",
-        "position": "RB",
-        "opponent": "vs JAX",
-        "prob": 51.5,
-        "fair_odds": "-106"
-      },
-      {
-        "rank": 9,
         "player_id": "00-0035261",
         "name": "Tony Pollard",
         "team": "TEN",
         "position": "RB",
         "opponent": "vs WAS",
+        "prob": 50.3,
+        "fair_odds": "-101"
+      },
+      {
+        "rank": 9,
+        "player_id": "00-0035700",
+        "name": "Josh Jacobs",
+        "team": "GB",
+        "position": "RB",
+        "opponent": "@ NO",
         "prob": 50.1,
         "fair_odds": "-100"
       },
       {
         "rank": 10,
-        "player_id": "00-0033280",
-        "name": "Christian McCaffrey",
-        "team": "SF",
+        "player_id": "00-0039738",
+        "name": "Blake Corum",
+        "team": "LA",
         "position": "RB",
-        "opponent": "@ NYG",
-        "prob": 49.6,
-        "fair_odds": "+102"
+        "opponent": "vs KC",
+        "prob": 49.4,
+        "fair_odds": "+103"
       }
     ]
   }
