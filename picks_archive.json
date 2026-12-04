@@ -109,7 +109,7 @@
   },
   "13": {
     "model_version": "V5 (Shrunk matchup + position-prior shares + complete-week tracker)",
-    "captured_at": "2026-12-02 21:37 UTC",
+    "captured_at": "2026-12-04 01:08 UTC",
     "locked": false,
     "picks": [
       {
@@ -129,8 +129,8 @@
         "team": "TB",
         "position": "RB",
         "opponent": "vs LAC",
-        "prob": 63.7,
-        "fair_odds": "-176"
+        "prob": 70.3,
+        "fair_odds": "-237"
       },
       {
         "rank": 3,
@@ -139,8 +139,8 @@
         "team": "BUF",
         "position": "RB",
         "opponent": "@ NE",
-        "prob": 60.6,
-        "fair_odds": "-154"
+        "prob": 61.3,
+        "fair_odds": "-158"
       },
       {
         "rank": 4,
@@ -184,6 +184,16 @@
       },
       {
         "rank": 8,
+        "player_id": "00-0039738",
+        "name": "Blake Corum",
+        "team": "LA",
+        "position": "RB",
+        "opponent": "vs KC",
+        "prob": 51.1,
+        "fair_odds": "-104"
+      },
+      {
+        "rank": 9,
         "player_id": "00-0035261",
         "name": "Tony Pollard",
         "team": "TEN",
@@ -193,24 +203,14 @@
         "fair_odds": "-101"
       },
       {
-        "rank": 9,
+        "rank": 10,
         "player_id": "00-0035700",
         "name": "Josh Jacobs",
         "team": "GB",
         "position": "RB",
         "opponent": "@ NO",
-        "prob": 50.1,
-        "fair_odds": "-100"
-      },
-      {
-        "rank": 10,
-        "player_id": "00-0039738",
-        "name": "Blake Corum",
-        "team": "LA",
-        "position": "RB",
-        "opponent": "vs KC",
-        "prob": 49.4,
-        "fair_odds": "+103"
+        "prob": 49.7,
+        "fair_odds": "+101"
       }
     ]
   }
