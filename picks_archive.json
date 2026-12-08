@@ -216,7 +216,7 @@
   },
   "14": {
     "model_version": "V5 (Shrunk matchup + position-prior shares + complete-week tracker)",
-    "captured_at": "2026-12-08 04:25 UTC",
+    "captured_at": "2026-12-08 18:32 UTC",
     "locked": false,
     "picks": [
       {
@@ -227,7 +227,7 @@
         "position": "RB",
         "opponent": "vs TEN",
         "prob": 76.4,
-        "fair_odds": "-323"
+        "fair_odds": "-324"
       },
       {
         "rank": 2,
@@ -236,8 +236,8 @@
         "team": "CAR",
         "position": "RB",
         "opponent": "vs NO",
-        "prob": 66.6,
-        "fair_odds": "-199"
+        "prob": 66.5,
+        "fair_odds": "-198"
       },
       {
         "rank": 3,
@@ -247,7 +247,7 @@
         "position": "RB",
         "opponent": "@ BAL",
         "prob": 65.6,
-        "fair_odds": "-190"
+        "fair_odds": "-191"
       },
       {
         "rank": 4,
@@ -257,7 +257,7 @@
         "position": "RB",
         "opponent": "@ GB",
         "prob": 65.3,
-        "fair_odds": "-188"
+        "fair_odds": "-189"
       },
       {
         "rank": 5,
@@ -276,8 +276,8 @@
         "team": "TEN",
         "position": "RB",
         "opponent": "@ DET",
-        "prob": 57.5,
-        "fair_odds": "-135"
+        "prob": 57.6,
+        "fair_odds": "-136"
       },
       {
         "rank": 7,
@@ -291,16 +291,26 @@
       },
       {
         "rank": 8,
+        "player_id": "00-0039165",
+        "name": "Zach Charbonnet",
+        "team": "SEA",
+        "position": "RB",
+        "opponent": "vs NYG",
+        "prob": 54.4,
+        "fair_odds": "-119"
+      },
+      {
+        "rank": 9,
         "player_id": "00-0040666",
         "name": "Omarion Hampton",
         "team": "LAC",
         "position": "RB",
         "opponent": "@ LV",
-        "prob": 53.0,
+        "prob": 53.1,
         "fair_odds": "-113"
       },
       {
-        "rank": 9,
+        "rank": 10,
         "player_id": "00-0032764",
         "name": "Derrick Henry",
         "team": "BAL",
@@ -308,16 +318,6 @@
         "opponent": "vs TB",
         "prob": 52.8,
         "fair_odds": "-112"
-      },
-      {
-        "rank": 10,
-        "player_id": "00-0033280",
-        "name": "Christian McCaffrey",
-        "team": "SF",
-        "position": "RB",
-        "opponent": "vs LA",
-        "prob": 52.0,
-        "fair_odds": "-108"
       }
     ]
   }
