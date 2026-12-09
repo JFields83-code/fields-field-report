@@ -216,7 +216,7 @@
   },
   "14": {
     "model_version": "V5 (Shrunk matchup + position-prior shares + complete-week tracker)",
-    "captured_at": "2026-12-08 18:32 UTC",
+    "captured_at": "2026-12-09 05:51 UTC",
     "locked": false,
     "picks": [
       {
@@ -226,8 +226,8 @@
         "team": "DET",
         "position": "RB",
         "opponent": "vs TEN",
-        "prob": 76.4,
-        "fair_odds": "-324"
+        "prob": 75.8,
+        "fair_odds": "-314"
       },
       {
         "rank": 2,
@@ -276,8 +276,8 @@
         "team": "TEN",
         "position": "RB",
         "opponent": "@ DET",
-        "prob": 57.6,
-        "fair_odds": "-136"
+        "prob": 58.4,
+        "fair_odds": "-140"
       },
       {
         "rank": 7,
@@ -306,8 +306,8 @@
         "team": "LAC",
         "position": "RB",
         "opponent": "@ LV",
-        "prob": 53.1,
-        "fair_odds": "-113"
+        "prob": 53.4,
+        "fair_odds": "-115"
       },
       {
         "rank": 10,
