@@ -216,7 +216,7 @@
   },
   "14": {
     "model_version": "V5 (Shrunk matchup + position-prior shares + complete-week tracker)",
-    "captured_at": "2026-12-09 05:51 UTC",
+    "captured_at": "2026-12-09 21:07 UTC",
     "locked": false,
     "picks": [
       {
@@ -226,8 +226,8 @@
         "team": "DET",
         "position": "RB",
         "opponent": "vs TEN",
-        "prob": 75.8,
-        "fair_odds": "-314"
+        "prob": 77.0,
+        "fair_odds": "-335"
       },
       {
         "rank": 2,
@@ -236,8 +236,8 @@
         "team": "CAR",
         "position": "RB",
         "opponent": "vs NO",
-        "prob": 66.5,
-        "fair_odds": "-198"
+        "prob": 66.6,
+        "fair_odds": "-199"
       },
       {
         "rank": 3,
@@ -246,8 +246,8 @@
         "team": "TB",
         "position": "RB",
         "opponent": "@ BAL",
-        "prob": 65.6,
-        "fair_odds": "-191"
+        "prob": 65.7,
+        "fair_odds": "-192"
       },
       {
         "rank": 4,
@@ -256,28 +256,28 @@
         "team": "BUF",
         "position": "RB",
         "opponent": "@ GB",
-        "prob": 65.3,
-        "fair_odds": "-189"
+        "prob": 64.0,
+        "fair_odds": "-178"
       },
       {
         "rank": 5,
-        "player_id": "00-0036275",
-        "name": "D'Andre Swift",
-        "team": "CHI",
-        "position": "RB",
-        "opponent": "@ MIA",
-        "prob": 60.5,
-        "fair_odds": "-153"
-      },
-      {
-        "rank": 6,
         "player_id": "00-0035261",
         "name": "Tony Pollard",
         "team": "TEN",
         "position": "RB",
         "opponent": "@ DET",
-        "prob": 58.4,
-        "fair_odds": "-140"
+        "prob": 56.9,
+        "fair_odds": "-132"
+      },
+      {
+        "rank": 6,
+        "player_id": "00-0036275",
+        "name": "D'Andre Swift",
+        "team": "CHI",
+        "position": "RB",
+        "opponent": "@ MIA",
+        "prob": 55.7,
+        "fair_odds": "-126"
       },
       {
         "rank": 7,
@@ -286,38 +286,38 @@
         "team": "DEN",
         "position": "RB",
         "opponent": "@ NYJ",
-        "prob": 55.0,
+        "prob": 55.1,
         "fair_odds": "-122"
       },
       {
         "rank": 8,
-        "player_id": "00-0039165",
-        "name": "Zach Charbonnet",
-        "team": "SEA",
-        "position": "RB",
-        "opponent": "vs NYG",
-        "prob": 54.4,
-        "fair_odds": "-119"
-      },
-      {
-        "rank": 9,
-        "player_id": "00-0040666",
-        "name": "Omarion Hampton",
-        "team": "LAC",
-        "position": "RB",
-        "opponent": "@ LV",
-        "prob": 53.4,
-        "fair_odds": "-115"
-      },
-      {
-        "rank": 10,
         "player_id": "00-0032764",
         "name": "Derrick Henry",
         "team": "BAL",
         "position": "RB",
         "opponent": "vs TB",
-        "prob": 52.8,
+        "prob": 52.9,
         "fair_odds": "-112"
+      },
+      {
+        "rank": 9,
+        "player_id": "00-0033280",
+        "name": "Christian McCaffrey",
+        "team": "SF",
+        "position": "RB",
+        "opponent": "vs LA",
+        "prob": 49.8,
+        "fair_odds": "+101"
+      },
+      {
+        "rank": 10,
+        "player_id": "00-0040666",
+        "name": "Omarion Hampton",
+        "team": "LAC",
+        "position": "RB",
+        "opponent": "@ LV",
+        "prob": 49.6,
+        "fair_odds": "+102"
       }
     ]
   }
