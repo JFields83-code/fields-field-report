@@ -216,7 +216,7 @@
   },
   "14": {
     "model_version": "V5 (Shrunk matchup + position-prior shares + complete-week tracker)",
-    "captured_at": "2026-12-09 21:07 UTC",
+    "captured_at": "2026-12-10 09:43 UTC",
     "locked": false,
     "picks": [
       {
@@ -226,8 +226,8 @@
         "team": "DET",
         "position": "RB",
         "opponent": "vs TEN",
-        "prob": 77.0,
-        "fair_odds": "-335"
+        "prob": 77.1,
+        "fair_odds": "-336"
       },
       {
         "rank": 2,
@@ -237,7 +237,7 @@
         "position": "RB",
         "opponent": "vs NO",
         "prob": 66.6,
-        "fair_odds": "-199"
+        "fair_odds": "-200"
       },
       {
         "rank": 3,
@@ -246,7 +246,7 @@
         "team": "TB",
         "position": "RB",
         "opponent": "@ BAL",
-        "prob": 65.7,
+        "prob": 65.8,
         "fair_odds": "-192"
       },
       {
@@ -256,7 +256,7 @@
         "team": "BUF",
         "position": "RB",
         "opponent": "@ GB",
-        "prob": 64.0,
+        "prob": 64.1,
         "fair_odds": "-178"
       },
       {
@@ -287,7 +287,7 @@
         "position": "RB",
         "opponent": "@ NYJ",
         "prob": 55.1,
-        "fair_odds": "-122"
+        "fair_odds": "-123"
       },
       {
         "rank": 8,
@@ -301,6 +301,16 @@
       },
       {
         "rank": 9,
+        "player_id": "00-0040666",
+        "name": "Omarion Hampton",
+        "team": "LAC",
+        "position": "RB",
+        "opponent": "@ LV",
+        "prob": 50.1,
+        "fair_odds": "-101"
+      },
+      {
+        "rank": 10,
         "player_id": "00-0033280",
         "name": "Christian McCaffrey",
         "team": "SF",
@@ -308,16 +318,6 @@
         "opponent": "vs LA",
         "prob": 49.8,
         "fair_odds": "+101"
-      },
-      {
-        "rank": 10,
-        "player_id": "00-0040666",
-        "name": "Omarion Hampton",
-        "team": "LAC",
-        "position": "RB",
-        "opponent": "@ LV",
-        "prob": 49.6,
-        "fair_odds": "+102"
       }
     ]
   }
