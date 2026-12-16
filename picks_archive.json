@@ -323,38 +323,38 @@
   },
   "15": {
     "model_version": "V5 (Shrunk matchup + position-prior shares + complete-week tracker)",
-    "captured_at": "2026-12-15 12:02 UTC",
+    "captured_at": "2026-12-16 05:58 UTC",
     "locked": false,
     "picks": [
       {
         "rank": 1,
-        "player_id": "00-0036555",
-        "name": "Chuba Hubbard",
-        "team": "CAR",
-        "position": "RB",
-        "opponent": "vs CIN",
-        "prob": 68.9,
-        "fair_odds": "-221"
-      },
-      {
-        "rank": 2,
-        "player_id": "00-0039361",
-        "name": "Bucky Irving",
-        "team": "TB",
-        "position": "RB",
-        "opponent": "vs NO",
-        "prob": 68.2,
-        "fair_odds": "-215"
-      },
-      {
-        "rank": 3,
         "player_id": "00-0039165",
         "name": "Zach Charbonnet",
         "team": "SEA",
         "position": "RB",
         "opponent": "@ PHI",
-        "prob": 68.1,
+        "prob": 68.2,
         "fair_odds": "-214"
+      },
+      {
+        "rank": 2,
+        "player_id": "00-0036555",
+        "name": "Chuba Hubbard",
+        "team": "CAR",
+        "position": "RB",
+        "opponent": "vs CIN",
+        "prob": 67.4,
+        "fair_odds": "-207"
+      },
+      {
+        "rank": 3,
+        "player_id": "00-0039361",
+        "name": "Bucky Irving",
+        "team": "TB",
+        "position": "RB",
+        "opponent": "vs NO",
+        "prob": 66.2,
+        "fair_odds": "-196"
       },
       {
         "rank": 4,
@@ -363,38 +363,38 @@
         "team": "LA",
         "position": "RB",
         "opponent": "vs DAL",
-        "prob": 64.8,
-        "fair_odds": "-184"
+        "prob": 64.9,
+        "fair_odds": "-185"
       },
       {
         "rank": 5,
-        "player_id": "00-0036223",
-        "name": "Jonathan Taylor",
-        "team": "IND",
-        "position": "RB",
-        "opponent": "@ TEN",
-        "prob": 61.6,
-        "fair_odds": "-160"
-      },
-      {
-        "rank": 6,
         "player_id": "00-0033280",
         "name": "Christian McCaffrey",
         "team": "SF",
         "position": "RB",
         "opponent": "@ LAC",
-        "prob": 60.9,
+        "prob": 61.0,
         "fair_odds": "-156"
       },
       {
-        "rank": 7,
+        "rank": 6,
         "player_id": "00-0037248",
         "name": "James Cook",
         "team": "BUF",
         "position": "RB",
         "opponent": "vs CHI",
-        "prob": 59.2,
-        "fair_odds": "-145"
+        "prob": 59.7,
+        "fair_odds": "-148"
+      },
+      {
+        "rank": 7,
+        "player_id": "00-0036223",
+        "name": "Jonathan Taylor",
+        "team": "IND",
+        "position": "RB",
+        "opponent": "@ TEN",
+        "prob": 58.7,
+        "fair_odds": "-142"
       },
       {
         "rank": 8,
@@ -403,8 +403,8 @@
         "team": "TEN",
         "position": "RB",
         "opponent": "vs IND",
-        "prob": 56.8,
-        "fair_odds": "-131"
+        "prob": 56.9,
+        "fair_odds": "-132"
       },
       {
         "rank": 9,
@@ -413,18 +413,18 @@
         "team": "DEN",
         "position": "RB",
         "opponent": "@ LV",
-        "prob": 55.5,
+        "prob": 55.6,
         "fair_odds": "-125"
       },
       {
         "rank": 10,
-        "player_id": "00-0040236",
-        "name": "Kyle Monangai",
-        "team": "CHI",
+        "player_id": "00-0036997",
+        "name": "Javonte Williams",
+        "team": "DAL",
         "position": "RB",
-        "opponent": "@ BUF",
-        "prob": 53.6,
-        "fair_odds": "-115"
+        "opponent": "@ LA",
+        "prob": 52.3,
+        "fair_odds": "-109"
       }
     ]
   }
