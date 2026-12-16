@@ -323,7 +323,7 @@
   },
   "15": {
     "model_version": "V5 (Shrunk matchup + position-prior shares + complete-week tracker)",
-    "captured_at": "2026-12-16 05:58 UTC",
+    "captured_at": "2026-12-16 17:17 UTC",
     "locked": false,
     "picks": [
       {
@@ -413,8 +413,8 @@
         "team": "DEN",
         "position": "RB",
         "opponent": "@ LV",
-        "prob": 55.6,
-        "fair_odds": "-125"
+        "prob": 55.9,
+        "fair_odds": "-127"
       },
       {
         "rank": 10,
