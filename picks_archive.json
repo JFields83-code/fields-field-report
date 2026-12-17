@@ -323,7 +323,7 @@
   },
   "15": {
     "model_version": "V5 (Shrunk matchup + position-prior shares + complete-week tracker)",
-    "captured_at": "2026-12-17 05:55 UTC",
+    "captured_at": "2026-12-17 13:10 UTC",
     "locked": false,
     "picks": [
       {
@@ -333,8 +333,8 @@
         "team": "SEA",
         "position": "RB",
         "opponent": "@ PHI",
-        "prob": 68.2,
-        "fair_odds": "-214"
+        "prob": 67.4,
+        "fair_odds": "-207"
       },
       {
         "rank": 2,
@@ -343,8 +343,8 @@
         "team": "CAR",
         "position": "RB",
         "opponent": "vs CIN",
-        "prob": 67.4,
-        "fair_odds": "-207"
+        "prob": 67.3,
+        "fair_odds": "-206"
       },
       {
         "rank": 3,
@@ -353,8 +353,8 @@
         "team": "TB",
         "position": "RB",
         "opponent": "vs NO",
-        "prob": 66.2,
-        "fair_odds": "-196"
+        "prob": 66.1,
+        "fair_odds": "-195"
       },
       {
         "rank": 4,
@@ -363,8 +363,8 @@
         "team": "LA",
         "position": "RB",
         "opponent": "vs DAL",
-        "prob": 64.9,
-        "fair_odds": "-185"
+        "prob": 64.8,
+        "fair_odds": "-184"
       },
       {
         "rank": 5,
@@ -373,8 +373,8 @@
         "team": "IND",
         "position": "RB",
         "opponent": "@ TEN",
-        "prob": 61.8,
-        "fair_odds": "-162"
+        "prob": 61.7,
+        "fair_odds": "-161"
       },
       {
         "rank": 6,
@@ -383,7 +383,7 @@
         "team": "SF",
         "position": "RB",
         "opponent": "@ LAC",
-        "prob": 61.0,
+        "prob": 60.9,
         "fair_odds": "-156"
       },
       {
@@ -393,7 +393,7 @@
         "team": "BUF",
         "position": "RB",
         "opponent": "vs CHI",
-        "prob": 59.7,
+        "prob": 59.6,
         "fair_odds": "-148"
       },
       {
@@ -413,7 +413,7 @@
         "team": "TEN",
         "position": "RB",
         "opponent": "vs IND",
-        "prob": 55.4,
+        "prob": 55.3,
         "fair_odds": "-124"
       },
       {
@@ -423,7 +423,7 @@
         "team": "DAL",
         "position": "RB",
         "opponent": "@ LA",
-        "prob": 52.3,
+        "prob": 52.2,
         "fair_odds": "-109"
       }
     ]
