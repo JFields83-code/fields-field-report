@@ -323,7 +323,7 @@
   },
   "15": {
     "model_version": "V5 (Shrunk matchup + position-prior shares + complete-week tracker)",
-    "captured_at": "2026-12-16 17:17 UTC",
+    "captured_at": "2026-12-17 00:08 UTC",
     "locked": false,
     "picks": [
       {
@@ -368,6 +368,16 @@
       },
       {
         "rank": 5,
+        "player_id": "00-0036223",
+        "name": "Jonathan Taylor",
+        "team": "IND",
+        "position": "RB",
+        "opponent": "@ TEN",
+        "prob": 61.8,
+        "fair_odds": "-162"
+      },
+      {
+        "rank": 6,
         "player_id": "00-0033280",
         "name": "Christian McCaffrey",
         "team": "SF",
@@ -377,7 +387,7 @@
         "fair_odds": "-156"
       },
       {
-        "rank": 6,
+        "rank": 7,
         "player_id": "00-0037248",
         "name": "James Cook",
         "team": "BUF",
@@ -387,27 +397,7 @@
         "fair_odds": "-148"
       },
       {
-        "rank": 7,
-        "player_id": "00-0036223",
-        "name": "Jonathan Taylor",
-        "team": "IND",
-        "position": "RB",
-        "opponent": "@ TEN",
-        "prob": 58.7,
-        "fair_odds": "-142"
-      },
-      {
         "rank": 8,
-        "player_id": "00-0035261",
-        "name": "Tony Pollard",
-        "team": "TEN",
-        "position": "RB",
-        "opponent": "vs IND",
-        "prob": 56.9,
-        "fair_odds": "-132"
-      },
-      {
-        "rank": 9,
         "player_id": "00-0041496",
         "name": "Jonah Coleman",
         "team": "DEN",
@@ -415,6 +405,16 @@
         "opponent": "@ LV",
         "prob": 55.9,
         "fair_odds": "-127"
+      },
+      {
+        "rank": 9,
+        "player_id": "00-0035261",
+        "name": "Tony Pollard",
+        "team": "TEN",
+        "position": "RB",
+        "opponent": "vs IND",
+        "prob": 55.4,
+        "fair_odds": "-124"
       },
       {
         "rank": 10,
