@@ -323,7 +323,7 @@
   },
   "15": {
     "model_version": "V5 (Shrunk matchup + position-prior shares + complete-week tracker)",
-    "captured_at": "2026-12-17 19:45 UTC",
+    "captured_at": "2026-12-18 00:38 UTC",
     "locked": false,
     "picks": [
       {
@@ -383,8 +383,8 @@
         "team": "SF",
         "position": "RB",
         "opponent": "@ LAC",
-        "prob": 60.6,
-        "fair_odds": "-154"
+        "prob": 60.3,
+        "fair_odds": "-152"
       },
       {
         "rank": 7,
