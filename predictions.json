@@ -6,7 +6,7 @@
   "games_final": 15,
   "games_total": 16,
   "rolling_window_games": 5,
-  "generated_at": "2026-12-21 10:39 UTC",
+  "generated_at": "2026-12-21 21:06 UTC",
   "accuracy": {
     "evaluated_weeks": [
       6,
@@ -1882,35 +1882,6 @@
     {
       "rank": 18,
       "week": 15,
-      "player_id": "00-0041013",
-      "name": "Emmett Johnson",
-      "position": "RB",
-      "team": "KC",
-      "opponent": "vs NE",
-      "game_status": "Upcoming",
-      "game_score": null,
-      "actual_tds": 0,
-      "scored_td": false,
-      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/avdz4njz1slqn7ktqcuq",
-      "implied_team_pts": 24.0,
-      "expected_tds": 0.57,
-      "attd_probability": 43.5,
-      "fair_odds": "+130",
-      "metrics": {
-        "inside_5_opps": 2,
-        "inside_5_share_pct": 15.4,
-        "rz_opps": 11,
-        "rz_share_pct": 24.4,
-        "ez_targets": 0,
-        "ez_share_pct": 0.0,
-        "matchup_mult": 1.03,
-        "recent_tds": 4,
-        "games_sampled": 5
-      }
-    },
-    {
-      "rank": 19,
-      "week": 15,
       "player_id": "00-0037228",
       "name": "Jaylen Warren",
       "position": "RB",
@@ -1938,7 +1909,7 @@
       }
     },
     {
-      "rank": 20,
+      "rank": 19,
       "week": 15,
       "player_id": "00-0036322",
       "name": "Justin Jefferson",
@@ -1967,7 +1938,7 @@
       }
     },
     {
-      "rank": 21,
+      "rank": 20,
       "week": 15,
       "player_id": "00-0032764",
       "name": "Derrick Henry",
@@ -1991,6 +1962,35 @@
         "ez_targets": 0,
         "ez_share_pct": 0.0,
         "matchup_mult": 0.9,
+        "recent_tds": 4,
+        "games_sampled": 5
+      }
+    },
+    {
+      "rank": 21,
+      "week": 15,
+      "player_id": "00-0041013",
+      "name": "Emmett Johnson",
+      "position": "RB",
+      "team": "KC",
+      "opponent": "vs NE",
+      "game_status": "Upcoming",
+      "game_score": null,
+      "actual_tds": 0,
+      "scored_td": false,
+      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/avdz4njz1slqn7ktqcuq",
+      "implied_team_pts": 23.5,
+      "expected_tds": 0.56,
+      "attd_probability": 42.8,
+      "fair_odds": "+134",
+      "metrics": {
+        "inside_5_opps": 2,
+        "inside_5_share_pct": 15.4,
+        "rz_opps": 11,
+        "rz_share_pct": 24.4,
+        "ez_targets": 0,
+        "ez_share_pct": 0.0,
+        "matchup_mult": 1.03,
         "recent_tds": 4,
         "games_sampled": 5
       }
@@ -2694,35 +2694,6 @@
     {
       "rank": 46,
       "week": 15,
-      "player_id": "00-0036875",
-      "name": "Rhamondre Stevenson",
-      "position": "RB",
-      "team": "NE",
-      "opponent": "@ KC",
-      "game_status": "Upcoming",
-      "game_score": null,
-      "actual_tds": 0,
-      "scored_td": false,
-      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/x9dlpy3i5fciajd4w9ij",
-      "implied_team_pts": 13.5,
-      "expected_tds": 0.35,
-      "attd_probability": 29.9,
-      "fair_odds": "+235",
-      "metrics": {
-        "inside_5_opps": 3,
-        "inside_5_share_pct": 25.0,
-        "rz_opps": 14,
-        "rz_share_pct": 35.0,
-        "ez_targets": 0,
-        "ez_share_pct": 0.0,
-        "matchup_mult": 0.9,
-        "recent_tds": 5,
-        "games_sampled": 5
-      }
-    },
-    {
-      "rank": 47,
-      "week": 15,
       "player_id": "00-0040129",
       "name": "Emeka Egbuka",
       "position": "WR",
@@ -2746,6 +2717,35 @@
         "ez_share_pct": 14.3,
         "matchup_mult": 1.05,
         "recent_tds": 1,
+        "games_sampled": 5
+      }
+    },
+    {
+      "rank": 47,
+      "week": 15,
+      "player_id": "00-0036875",
+      "name": "Rhamondre Stevenson",
+      "position": "RB",
+      "team": "NE",
+      "opponent": "@ KC",
+      "game_status": "Upcoming",
+      "game_score": null,
+      "actual_tds": 0,
+      "scored_td": false,
+      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/x9dlpy3i5fciajd4w9ij",
+      "implied_team_pts": 13.0,
+      "expected_tds": 0.34,
+      "attd_probability": 28.9,
+      "fair_odds": "+246",
+      "metrics": {
+        "inside_5_opps": 3,
+        "inside_5_share_pct": 25.0,
+        "rz_opps": 14,
+        "rz_share_pct": 35.0,
+        "ez_targets": 0,
+        "ez_share_pct": 0.0,
+        "matchup_mult": 0.9,
+        "recent_tds": 5,
         "games_sampled": 5
       }
     },
@@ -2781,35 +2781,6 @@
     {
       "rank": 49,
       "week": 15,
-      "player_id": "00-0038134",
-      "name": "Kenneth Walker III",
-      "position": "RB",
-      "team": "KC",
-      "opponent": "vs NE",
-      "game_status": "Upcoming",
-      "game_score": null,
-      "actual_tds": 0,
-      "scored_td": false,
-      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/vk6nruaqdewdglofcwwg",
-      "implied_team_pts": 24.0,
-      "expected_tds": 0.33,
-      "attd_probability": 28.1,
-      "fair_odds": "+256",
-      "metrics": {
-        "inside_5_opps": 2,
-        "inside_5_share_pct": 15.4,
-        "rz_opps": 2,
-        "rz_share_pct": 4.4,
-        "ez_targets": 0,
-        "ez_share_pct": 0.0,
-        "matchup_mult": 1.03,
-        "recent_tds": 1,
-        "games_sampled": 5
-      }
-    },
-    {
-      "rank": 50,
-      "week": 15,
       "player_id": "00-0037238",
       "name": "Drake London",
       "position": "WR",
@@ -2837,7 +2808,7 @@
       }
     },
     {
-      "rank": 51,
+      "rank": 50,
       "week": 15,
       "player_id": "00-0039919",
       "name": "Rome Odunze",
@@ -2866,7 +2837,7 @@
       }
     },
     {
-      "rank": 52,
+      "rank": 51,
       "week": 15,
       "player_id": "00-0038543",
       "name": "Jaxon Smith-Njigba",
@@ -2891,6 +2862,35 @@
         "ez_share_pct": 8.3,
         "matchup_mult": 0.98,
         "recent_tds": 5,
+        "games_sampled": 5
+      }
+    },
+    {
+      "rank": 52,
+      "week": 15,
+      "player_id": "00-0038134",
+      "name": "Kenneth Walker III",
+      "position": "RB",
+      "team": "KC",
+      "opponent": "vs NE",
+      "game_status": "Upcoming",
+      "game_score": null,
+      "actual_tds": 0,
+      "scored_td": false,
+      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/vk6nruaqdewdglofcwwg",
+      "implied_team_pts": 23.5,
+      "expected_tds": 0.32,
+      "attd_probability": 27.6,
+      "fair_odds": "+263",
+      "metrics": {
+        "inside_5_opps": 2,
+        "inside_5_share_pct": 15.4,
+        "rz_opps": 2,
+        "rz_share_pct": 4.4,
+        "ez_targets": 0,
+        "ez_share_pct": 0.0,
+        "matchup_mult": 1.03,
+        "recent_tds": 1,
         "games_sampled": 5
       }
     },
@@ -3535,35 +3535,6 @@
     {
       "rank": 75,
       "week": 15,
-      "player_id": "00-0030506",
-      "name": "Travis Kelce",
-      "position": "TE",
-      "team": "KC",
-      "opponent": "vs NE",
-      "game_status": "Upcoming",
-      "game_score": null,
-      "actual_tds": 0,
-      "scored_td": false,
-      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/dpxovcfku6ud2aohgf6a",
-      "implied_team_pts": 24.0,
-      "expected_tds": 0.25,
-      "attd_probability": 22.5,
-      "fair_odds": "+345",
-      "metrics": {
-        "inside_5_opps": 1,
-        "inside_5_share_pct": 7.7,
-        "rz_opps": 4,
-        "rz_share_pct": 8.9,
-        "ez_targets": 2,
-        "ez_share_pct": 9.5,
-        "matchup_mult": 0.91,
-        "recent_tds": 3,
-        "games_sampled": 5
-      }
-    },
-    {
-      "rank": 76,
-      "week": 15,
       "player_id": "00-0037261",
       "name": "Khalil Shakir",
       "position": "WR",
@@ -3591,7 +3562,7 @@
       }
     },
     {
-      "rank": 77,
+      "rank": 76,
       "week": 15,
       "player_id": "00-0037247",
       "name": "George Pickens",
@@ -3620,7 +3591,7 @@
       }
     },
     {
-      "rank": 78,
+      "rank": 77,
       "week": 15,
       "player_id": "00-0036407",
       "name": "Jerry Jeudy",
@@ -3645,6 +3616,35 @@
         "ez_share_pct": 16.7,
         "matchup_mult": 1.1,
         "recent_tds": 2,
+        "games_sampled": 5
+      }
+    },
+    {
+      "rank": 78,
+      "week": 15,
+      "player_id": "00-0030506",
+      "name": "Travis Kelce",
+      "position": "TE",
+      "team": "KC",
+      "opponent": "vs NE",
+      "game_status": "Upcoming",
+      "game_score": null,
+      "actual_tds": 0,
+      "scored_td": false,
+      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/dpxovcfku6ud2aohgf6a",
+      "implied_team_pts": 23.5,
+      "expected_tds": 0.25,
+      "attd_probability": 22.1,
+      "fair_odds": "+353",
+      "metrics": {
+        "inside_5_opps": 1,
+        "inside_5_share_pct": 7.7,
+        "rz_opps": 4,
+        "rz_share_pct": 8.9,
+        "ez_targets": 2,
+        "ez_share_pct": 9.5,
+        "matchup_mult": 0.91,
+        "recent_tds": 3,
         "games_sampled": 5
       }
     },
@@ -4231,35 +4231,6 @@
     {
       "rank": 99,
       "week": 15,
-      "player_id": "00-0038997",
-      "name": "Josh Downs",
-      "position": "WR",
-      "team": "KC",
-      "opponent": "vs NE",
-      "game_status": "Upcoming",
-      "game_score": null,
-      "actual_tds": 0,
-      "scored_td": false,
-      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/cwwy3gtrin5tvvaf6ect",
-      "implied_team_pts": 24.0,
-      "expected_tds": 0.21,
-      "attd_probability": 19.2,
-      "fair_odds": "+421",
-      "metrics": {
-        "inside_5_opps": 1,
-        "inside_5_share_pct": 7.7,
-        "rz_opps": 5,
-        "rz_share_pct": 11.1,
-        "ez_targets": 3,
-        "ez_share_pct": 14.3,
-        "matchup_mult": 0.91,
-        "recent_tds": 1,
-        "games_sampled": 5
-      }
-    },
-    {
-      "rank": 100,
-      "week": 15,
       "player_id": "00-0039874",
       "name": "Jaylen Wright",
       "position": "RB",
@@ -4287,7 +4258,7 @@
       }
     },
     {
-      "rank": 101,
+      "rank": 100,
       "week": 15,
       "player_id": "00-0039915",
       "name": "Ladd McConkey",
@@ -4316,7 +4287,7 @@
       }
     },
     {
-      "rank": 102,
+      "rank": 101,
       "week": 15,
       "player_id": "00-0035250",
       "name": "Devin Singletary",
@@ -4345,7 +4316,7 @@
       }
     },
     {
-      "rank": 103,
+      "rank": 102,
       "week": 15,
       "player_id": "00-0040668",
       "name": "Shedeur Sanders",
@@ -4370,6 +4341,35 @@
         "ez_share_pct": 0.0,
         "matchup_mult": 0.9,
         "recent_tds": 0,
+        "games_sampled": 5
+      }
+    },
+    {
+      "rank": 103,
+      "week": 15,
+      "player_id": "00-0038997",
+      "name": "Josh Downs",
+      "position": "WR",
+      "team": "KC",
+      "opponent": "vs NE",
+      "game_status": "Upcoming",
+      "game_score": null,
+      "actual_tds": 0,
+      "scored_td": false,
+      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/cwwy3gtrin5tvvaf6ect",
+      "implied_team_pts": 23.5,
+      "expected_tds": 0.21,
+      "attd_probability": 18.8,
+      "fair_odds": "+431",
+      "metrics": {
+        "inside_5_opps": 1,
+        "inside_5_share_pct": 7.7,
+        "rz_opps": 5,
+        "rz_share_pct": 11.1,
+        "ez_targets": 3,
+        "ez_share_pct": 14.3,
+        "matchup_mult": 0.91,
+        "recent_tds": 1,
         "games_sampled": 5
       }
     },
@@ -4550,35 +4550,6 @@
     {
       "rank": 110,
       "week": 15,
-      "player_id": "00-0039067",
-      "name": "Rashee Rice",
-      "position": "WR",
-      "team": "KC",
-      "opponent": "vs NE",
-      "game_status": "Upcoming",
-      "game_score": null,
-      "actual_tds": 0,
-      "scored_td": false,
-      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/qhkbqrydjeur8zvrrmfl",
-      "implied_team_pts": 24.0,
-      "expected_tds": 0.19,
-      "attd_probability": 17.5,
-      "fair_odds": "+471",
-      "metrics": {
-        "inside_5_opps": 1,
-        "inside_5_share_pct": 7.7,
-        "rz_opps": 4,
-        "rz_share_pct": 8.9,
-        "ez_targets": 2,
-        "ez_share_pct": 9.5,
-        "matchup_mult": 0.91,
-        "recent_tds": 0,
-        "games_sampled": 5
-      }
-    },
-    {
-      "rank": 111,
-      "week": 15,
       "player_id": "00-0035640",
       "name": "DK Metcalf",
       "position": "WR",
@@ -4606,7 +4577,7 @@
       }
     },
     {
-      "rank": 112,
+      "rank": 111,
       "week": 15,
       "player_id": "00-0038563",
       "name": "Tre Tucker",
@@ -4635,7 +4606,7 @@
       }
     },
     {
-      "rank": 113,
+      "rank": 112,
       "week": 15,
       "player_id": "00-0034348",
       "name": "Courtland Sutton",
@@ -4660,6 +4631,35 @@
         "ez_share_pct": 11.8,
         "matchup_mult": 1.1,
         "recent_tds": 1,
+        "games_sampled": 5
+      }
+    },
+    {
+      "rank": 113,
+      "week": 15,
+      "player_id": "00-0039067",
+      "name": "Rashee Rice",
+      "position": "WR",
+      "team": "KC",
+      "opponent": "vs NE",
+      "game_status": "Upcoming",
+      "game_score": null,
+      "actual_tds": 0,
+      "scored_td": false,
+      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/qhkbqrydjeur8zvrrmfl",
+      "implied_team_pts": 23.5,
+      "expected_tds": 0.19,
+      "attd_probability": 17.2,
+      "fair_odds": "+482",
+      "metrics": {
+        "inside_5_opps": 1,
+        "inside_5_share_pct": 7.7,
+        "rz_opps": 4,
+        "rz_share_pct": 8.9,
+        "ez_targets": 2,
+        "ez_share_pct": 9.5,
+        "matchup_mult": 0.91,
+        "recent_tds": 0,
         "games_sampled": 5
       }
     },
@@ -5855,35 +5855,6 @@
     {
       "rank": 155,
       "week": 15,
-      "player_id": "00-0040556",
-      "name": "Corey Kiner",
-      "position": "RB",
-      "team": "NE",
-      "opponent": "@ KC",
-      "game_status": "Upcoming",
-      "game_score": null,
-      "actual_tds": 0,
-      "scored_td": false,
-      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/zz4imen7bzozyeicm1mn",
-      "implied_team_pts": 13.5,
-      "expected_tds": 0.14,
-      "attd_probability": 12.9,
-      "fair_odds": "+677",
-      "metrics": {
-        "inside_5_opps": 1,
-        "inside_5_share_pct": 8.3,
-        "rz_opps": 2,
-        "rz_share_pct": 5.0,
-        "ez_targets": 0,
-        "ez_share_pct": 0.0,
-        "matchup_mult": 0.9,
-        "recent_tds": 1,
-        "games_sampled": 5
-      }
-    },
-    {
-      "rank": 156,
-      "week": 15,
       "player_id": "00-0041562",
       "name": "Fernando Mendoza",
       "position": "QB",
@@ -5911,7 +5882,7 @@
       }
     },
     {
-      "rank": 157,
+      "rank": 156,
       "week": 15,
       "player_id": "00-0040730",
       "name": "RJ Harvey",
@@ -5940,36 +5911,36 @@
       }
     },
     {
-      "rank": 158,
+      "rank": 157,
       "week": 15,
-      "player_id": "00-0033555",
-      "name": "Mack Hollins",
-      "position": "WR",
+      "player_id": "00-0040556",
+      "name": "Corey Kiner",
+      "position": "RB",
       "team": "NE",
       "opponent": "@ KC",
       "game_status": "Upcoming",
       "game_score": null,
       "actual_tds": 0,
       "scored_td": false,
-      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/qbz7whjzsittudcecezw",
-      "implied_team_pts": 13.5,
+      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/zz4imen7bzozyeicm1mn",
+      "implied_team_pts": 13.0,
       "expected_tds": 0.13,
       "attd_probability": 12.4,
       "fair_odds": "+705",
       "metrics": {
         "inside_5_opps": 1,
         "inside_5_share_pct": 8.3,
-        "rz_opps": 4,
-        "rz_share_pct": 10.0,
-        "ez_targets": 4,
-        "ez_share_pct": 26.7,
+        "rz_opps": 2,
+        "rz_share_pct": 5.0,
+        "ez_targets": 0,
+        "ez_share_pct": 0.0,
         "matchup_mult": 0.9,
-        "recent_tds": 2,
+        "recent_tds": 1,
         "games_sampled": 5
       }
     },
     {
-      "rank": 159,
+      "rank": 158,
       "week": 15,
       "player_id": "00-0033106",
       "name": "Jared Goff",
@@ -5998,7 +5969,7 @@
       }
     },
     {
-      "rank": 160,
+      "rank": 159,
       "week": 15,
       "player_id": "00-0037557",
       "name": "Ronnie Rivers",
@@ -6027,7 +5998,7 @@
       }
     },
     {
-      "rank": 161,
+      "rank": 160,
       "week": 15,
       "player_id": "00-0037091",
       "name": "Bo Melton",
@@ -6056,7 +6027,7 @@
       }
     },
     {
-      "rank": 162,
+      "rank": 161,
       "week": 15,
       "player_id": "00-0033077",
       "name": "Dak Prescott",
@@ -6085,7 +6056,7 @@
       }
     },
     {
-      "rank": 163,
+      "rank": 162,
       "week": 15,
       "player_id": "00-0033908",
       "name": "Cooper Kupp",
@@ -6114,7 +6085,7 @@
       }
     },
     {
-      "rank": 164,
+      "rank": 163,
       "week": 15,
       "player_id": "00-0041032",
       "name": "Kenyon Sadiq",
@@ -6143,7 +6114,7 @@
       }
     },
     {
-      "rank": 165,
+      "rank": 164,
       "week": 15,
       "player_id": "00-0038933",
       "name": "Dalton Kincaid",
@@ -6172,7 +6143,7 @@
       }
     },
     {
-      "rank": 166,
+      "rank": 165,
       "week": 15,
       "player_id": "00-0038606",
       "name": "Parker Washington",
@@ -6197,6 +6168,35 @@
         "ez_share_pct": 19.2,
         "matchup_mult": 0.9,
         "recent_tds": 1,
+        "games_sampled": 5
+      }
+    },
+    {
+      "rank": 166,
+      "week": 15,
+      "player_id": "00-0033555",
+      "name": "Mack Hollins",
+      "position": "WR",
+      "team": "NE",
+      "opponent": "@ KC",
+      "game_status": "Upcoming",
+      "game_score": null,
+      "actual_tds": 0,
+      "scored_td": false,
+      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/qbz7whjzsittudcecezw",
+      "implied_team_pts": 13.0,
+      "expected_tds": 0.13,
+      "attd_probability": 12.0,
+      "fair_odds": "+734",
+      "metrics": {
+        "inside_5_opps": 1,
+        "inside_5_share_pct": 8.3,
+        "rz_opps": 4,
+        "rz_share_pct": 10.0,
+        "ez_targets": 4,
+        "ez_share_pct": 26.7,
+        "matchup_mult": 0.9,
+        "recent_tds": 2,
         "games_sampled": 5
       }
     },
@@ -6290,35 +6290,6 @@
     {
       "rank": 170,
       "week": 15,
-      "player_id": "00-0033873",
-      "name": "Patrick Mahomes",
-      "position": "QB",
-      "team": "KC",
-      "opponent": "vs NE",
-      "game_status": "Upcoming",
-      "game_score": null,
-      "actual_tds": 0,
-      "scored_td": false,
-      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/wdckwtob1lybvkmxnf7p",
-      "implied_team_pts": 24.0,
-      "expected_tds": 0.12,
-      "attd_probability": 11.5,
-      "fair_odds": "+773",
-      "metrics": {
-        "inside_5_opps": 0,
-        "inside_5_share_pct": 0.0,
-        "rz_opps": 1,
-        "rz_share_pct": 2.2,
-        "ez_targets": 0,
-        "ez_share_pct": 0.0,
-        "matchup_mult": 1.03,
-        "recent_tds": 0,
-        "games_sampled": 5
-      }
-    },
-    {
-      "rank": 171,
-      "week": 15,
       "player_id": "00-0041116",
       "name": "Jack Endries",
       "position": "TE",
@@ -6346,7 +6317,7 @@
       }
     },
     {
-      "rank": 172,
+      "rank": 171,
       "week": 15,
       "player_id": "00-0041040",
       "name": "Antonio Williams",
@@ -6375,7 +6346,7 @@
       }
     },
     {
-      "rank": 173,
+      "rank": 172,
       "week": 15,
       "player_id": "00-0041558",
       "name": "Sam Roush",
@@ -6404,7 +6375,7 @@
       }
     },
     {
-      "rank": 174,
+      "rank": 173,
       "week": 15,
       "player_id": "00-0039746",
       "name": "Will Shipley",
@@ -6428,6 +6399,35 @@
         "ez_targets": 0,
         "ez_share_pct": 0.0,
         "matchup_mult": 0.94,
+        "recent_tds": 0,
+        "games_sampled": 5
+      }
+    },
+    {
+      "rank": 174,
+      "week": 15,
+      "player_id": "00-0033873",
+      "name": "Patrick Mahomes",
+      "position": "QB",
+      "team": "KC",
+      "opponent": "vs NE",
+      "game_status": "Upcoming",
+      "game_score": null,
+      "actual_tds": 0,
+      "scored_td": false,
+      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/wdckwtob1lybvkmxnf7p",
+      "implied_team_pts": 23.5,
+      "expected_tds": 0.12,
+      "attd_probability": 11.2,
+      "fair_odds": "+790",
+      "metrics": {
+        "inside_5_opps": 0,
+        "inside_5_share_pct": 0.0,
+        "rz_opps": 1,
+        "rz_share_pct": 2.2,
+        "ez_targets": 0,
+        "ez_share_pct": 0.0,
+        "matchup_mult": 1.03,
         "recent_tds": 0,
         "games_sampled": 5
       }
@@ -6464,35 +6464,6 @@
     {
       "rank": 176,
       "week": 15,
-      "player_id": "00-0036637",
-      "name": "Noah Gray",
-      "position": "TE",
-      "team": "KC",
-      "opponent": "vs NE",
-      "game_status": "Upcoming",
-      "game_score": null,
-      "actual_tds": 0,
-      "scored_td": false,
-      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/bpmlguml8jth2rbdfyp5",
-      "implied_team_pts": 24.0,
-      "expected_tds": 0.12,
-      "attd_probability": 11.1,
-      "fair_odds": "+801",
-      "metrics": {
-        "inside_5_opps": 0,
-        "inside_5_share_pct": 0.0,
-        "rz_opps": 1,
-        "rz_share_pct": 2.2,
-        "ez_targets": 0,
-        "ez_share_pct": 0.0,
-        "matchup_mult": 0.91,
-        "recent_tds": 0,
-        "games_sampled": 5
-      }
-    },
-    {
-      "rank": 177,
-      "week": 15,
       "player_id": "00-0037291",
       "name": "Jalen Nailor",
       "position": "WR",
@@ -6520,7 +6491,7 @@
       }
     },
     {
-      "rank": 178,
+      "rank": 177,
       "week": 15,
       "player_id": "00-0041100",
       "name": "Josh Cameron",
@@ -6549,7 +6520,7 @@
       }
     },
     {
-      "rank": 179,
+      "rank": 178,
       "week": 15,
       "player_id": "00-0039849",
       "name": "Marvin Harrison Jr.",
@@ -6578,7 +6549,7 @@
       }
     },
     {
-      "rank": 180,
+      "rank": 179,
       "week": 15,
       "player_id": "00-0040014",
       "name": "Kyle McCord",
@@ -6607,7 +6578,7 @@
       }
     },
     {
-      "rank": 181,
+      "rank": 180,
       "week": 15,
       "player_id": "00-0033906",
       "name": "Alvin Kamara",
@@ -6632,6 +6603,35 @@
         "ez_share_pct": 4.8,
         "matchup_mult": 0.97,
         "recent_tds": 3,
+        "games_sampled": 5
+      }
+    },
+    {
+      "rank": 181,
+      "week": 15,
+      "player_id": "00-0036637",
+      "name": "Noah Gray",
+      "position": "TE",
+      "team": "KC",
+      "opponent": "vs NE",
+      "game_status": "Upcoming",
+      "game_score": null,
+      "actual_tds": 0,
+      "scored_td": false,
+      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/bpmlguml8jth2rbdfyp5",
+      "implied_team_pts": 23.5,
+      "expected_tds": 0.12,
+      "attd_probability": 10.9,
+      "fair_odds": "+819",
+      "metrics": {
+        "inside_5_opps": 0,
+        "inside_5_share_pct": 0.0,
+        "rz_opps": 1,
+        "rz_share_pct": 2.2,
+        "ez_targets": 0,
+        "ez_share_pct": 0.0,
+        "matchup_mult": 0.91,
+        "recent_tds": 0,
         "games_sampled": 5
       }
     },
@@ -6870,35 +6870,6 @@
     {
       "rank": 190,
       "week": 15,
-      "player_id": "00-0038621",
-      "name": "DeMario Douglas",
-      "position": "WR",
-      "team": "NE",
-      "opponent": "@ KC",
-      "game_status": "Upcoming",
-      "game_score": null,
-      "actual_tds": 0,
-      "scored_td": false,
-      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/m3fpxawsccoqsajtqlec",
-      "implied_team_pts": 13.5,
-      "expected_tds": 0.11,
-      "attd_probability": 10.0,
-      "fair_odds": "+900",
-      "metrics": {
-        "inside_5_opps": 0,
-        "inside_5_share_pct": 0.0,
-        "rz_opps": 0,
-        "rz_share_pct": 0.0,
-        "ez_targets": 0,
-        "ez_share_pct": 0.0,
-        "matchup_mult": 0.9,
-        "recent_tds": 0,
-        "games_sampled": 5
-      }
-    },
-    {
-      "rank": 191,
-      "week": 15,
       "player_id": "00-0036849",
       "name": "Tutu Atwell",
       "position": "WR",
@@ -6926,7 +6897,7 @@
       }
     },
     {
-      "rank": 192,
+      "rank": 191,
       "week": 15,
       "player_id": "00-0039816",
       "name": "Anthony Gould",
@@ -6955,7 +6926,7 @@
       }
     },
     {
-      "rank": 193,
+      "rank": 192,
       "week": 15,
       "player_id": "00-0039410",
       "name": "Ryan Flournoy",
@@ -6984,36 +6955,7 @@
       }
     },
     {
-      "rank": 194,
-      "week": 15,
-      "player_id": "00-0040890",
-      "name": "Cyrus Allen",
-      "position": "WR",
-      "team": "KC",
-      "opponent": "vs NE",
-      "game_status": "Upcoming",
-      "game_score": null,
-      "actual_tds": 0,
-      "scored_td": false,
-      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/qput6hanukjbatuao8ca",
-      "implied_team_pts": 24.0,
-      "expected_tds": 0.1,
-      "attd_probability": 9.9,
-      "fair_odds": "+914",
-      "metrics": {
-        "inside_5_opps": 0,
-        "inside_5_share_pct": 0.0,
-        "rz_opps": 3,
-        "rz_share_pct": 6.7,
-        "ez_targets": 2,
-        "ez_share_pct": 9.5,
-        "matchup_mult": 0.91,
-        "recent_tds": 2,
-        "games_sampled": 5
-      }
-    },
-    {
-      "rank": 195,
+      "rank": 193,
       "week": 15,
       "player_id": "00-0041399",
       "name": "CJ Daniels",
@@ -7042,7 +6984,7 @@
       }
     },
     {
-      "rank": 196,
+      "rank": 194,
       "week": 15,
       "player_id": "00-0040669",
       "name": "Isaac TeSlaa",
@@ -7067,6 +7009,64 @@
         "ez_share_pct": 19.0,
         "matchup_mult": 0.9,
         "recent_tds": 2,
+        "games_sampled": 5
+      }
+    },
+    {
+      "rank": 195,
+      "week": 15,
+      "player_id": "00-0040890",
+      "name": "Cyrus Allen",
+      "position": "WR",
+      "team": "KC",
+      "opponent": "vs NE",
+      "game_status": "Upcoming",
+      "game_score": null,
+      "actual_tds": 0,
+      "scored_td": false,
+      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/qput6hanukjbatuao8ca",
+      "implied_team_pts": 23.5,
+      "expected_tds": 0.1,
+      "attd_probability": 9.7,
+      "fair_odds": "+934",
+      "metrics": {
+        "inside_5_opps": 0,
+        "inside_5_share_pct": 0.0,
+        "rz_opps": 3,
+        "rz_share_pct": 6.7,
+        "ez_targets": 2,
+        "ez_share_pct": 9.5,
+        "matchup_mult": 0.91,
+        "recent_tds": 2,
+        "games_sampled": 5
+      }
+    },
+    {
+      "rank": 196,
+      "week": 15,
+      "player_id": "00-0038621",
+      "name": "DeMario Douglas",
+      "position": "WR",
+      "team": "NE",
+      "opponent": "@ KC",
+      "game_status": "Upcoming",
+      "game_score": null,
+      "actual_tds": 0,
+      "scored_td": false,
+      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/m3fpxawsccoqsajtqlec",
+      "implied_team_pts": 13.0,
+      "expected_tds": 0.1,
+      "attd_probability": 9.6,
+      "fair_odds": "+937",
+      "metrics": {
+        "inside_5_opps": 0,
+        "inside_5_share_pct": 0.0,
+        "rz_opps": 0,
+        "rz_share_pct": 0.0,
+        "ez_targets": 0,
+        "ez_share_pct": 0.0,
+        "matchup_mult": 0.9,
+        "recent_tds": 0,
         "games_sampled": 5
       }
     },
@@ -7189,35 +7189,6 @@
     {
       "rank": 201,
       "week": 15,
-      "player_id": "00-0039894",
-      "name": "Xavier Worthy",
-      "position": "WR",
-      "team": "KC",
-      "opponent": "vs NE",
-      "game_status": "Upcoming",
-      "game_score": null,
-      "actual_tds": 0,
-      "scored_td": false,
-      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/u6fmnffwteccoxn3uguq",
-      "implied_team_pts": 24.0,
-      "expected_tds": 0.1,
-      "attd_probability": 9.3,
-      "fair_odds": "+970",
-      "metrics": {
-        "inside_5_opps": 0,
-        "inside_5_share_pct": 0.0,
-        "rz_opps": 1,
-        "rz_share_pct": 2.2,
-        "ez_targets": 2,
-        "ez_share_pct": 9.5,
-        "matchup_mult": 0.91,
-        "recent_tds": 1,
-        "games_sampled": 5
-      }
-    },
-    {
-      "rank": 202,
-      "week": 15,
       "player_id": "00-0038705",
       "name": "Emari Demercado",
       "position": "RB",
@@ -7245,7 +7216,7 @@
       }
     },
     {
-      "rank": 203,
+      "rank": 202,
       "week": 15,
       "player_id": "00-0038558",
       "name": "Darnell Washington",
@@ -7270,6 +7241,35 @@
         "ez_share_pct": 4.8,
         "matchup_mult": 1.02,
         "recent_tds": 0,
+        "games_sampled": 5
+      }
+    },
+    {
+      "rank": 203,
+      "week": 15,
+      "player_id": "00-0039894",
+      "name": "Xavier Worthy",
+      "position": "WR",
+      "team": "KC",
+      "opponent": "vs NE",
+      "game_status": "Upcoming",
+      "game_score": null,
+      "actual_tds": 0,
+      "scored_td": false,
+      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/u6fmnffwteccoxn3uguq",
+      "implied_team_pts": 23.5,
+      "expected_tds": 0.1,
+      "attd_probability": 9.2,
+      "fair_odds": "+992",
+      "metrics": {
+        "inside_5_opps": 0,
+        "inside_5_share_pct": 0.0,
+        "rz_opps": 1,
+        "rz_share_pct": 2.2,
+        "ez_targets": 2,
+        "ez_share_pct": 9.5,
+        "matchup_mult": 0.91,
+        "recent_tds": 1,
         "games_sampled": 5
       }
     },
@@ -7595,35 +7595,6 @@
     {
       "rank": 215,
       "week": 15,
-      "player_id": "00-0033090",
-      "name": "Hunter Henry",
-      "position": "TE",
-      "team": "NE",
-      "opponent": "@ KC",
-      "game_status": "Upcoming",
-      "game_score": null,
-      "actual_tds": 0,
-      "scored_td": false,
-      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/hfbzcsv4v7fdpohl42mk",
-      "implied_team_pts": 13.5,
-      "expected_tds": 0.08,
-      "attd_probability": 8.0,
-      "fair_odds": "+1154",
-      "metrics": {
-        "inside_5_opps": 0,
-        "inside_5_share_pct": 0.0,
-        "rz_opps": 3,
-        "rz_share_pct": 7.5,
-        "ez_targets": 0,
-        "ez_share_pct": 0.0,
-        "matchup_mult": 0.9,
-        "recent_tds": 1,
-        "games_sampled": 5
-      }
-    },
-    {
-      "rank": 216,
-      "week": 15,
       "player_id": "00-0036040",
       "name": "Juwan Johnson",
       "position": "TE",
@@ -7651,7 +7622,7 @@
       }
     },
     {
-      "rank": 217,
+      "rank": 216,
       "week": 15,
       "player_id": "00-0037545",
       "name": "Rashid Shaheed",
@@ -7680,7 +7651,7 @@
       }
     },
     {
-      "rank": 218,
+      "rank": 217,
       "week": 15,
       "player_id": "00-0029604",
       "name": "Kirk Cousins",
@@ -7709,7 +7680,7 @@
       }
     },
     {
-      "rank": 219,
+      "rank": 218,
       "week": 15,
       "player_id": "00-0035631",
       "name": "Drew Sample",
@@ -7738,7 +7709,7 @@
       }
     },
     {
-      "rank": 220,
+      "rank": 219,
       "week": 15,
       "player_id": "00-0038976",
       "name": "Marvin Mims Jr.",
@@ -7767,7 +7738,7 @@
       }
     },
     {
-      "rank": 221,
+      "rank": 220,
       "week": 15,
       "player_id": "00-0037666",
       "name": "Jalen Tolbert",
@@ -7796,7 +7767,7 @@
       }
     },
     {
-      "rank": 222,
+      "rank": 221,
       "week": 15,
       "player_id": "00-0039451",
       "name": "Isaiah Williams",
@@ -7825,7 +7796,7 @@
       }
     },
     {
-      "rank": 223,
+      "rank": 222,
       "week": 15,
       "player_id": "00-0041069",
       "name": "Colbie Young",
@@ -7850,6 +7821,35 @@
         "ez_share_pct": 7.7,
         "matchup_mult": 0.98,
         "recent_tds": 2,
+        "games_sampled": 5
+      }
+    },
+    {
+      "rank": 223,
+      "week": 15,
+      "player_id": "00-0033090",
+      "name": "Hunter Henry",
+      "position": "TE",
+      "team": "NE",
+      "opponent": "@ KC",
+      "game_status": "Upcoming",
+      "game_score": null,
+      "actual_tds": 0,
+      "scored_td": false,
+      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/hfbzcsv4v7fdpohl42mk",
+      "implied_team_pts": 13.0,
+      "expected_tds": 0.08,
+      "attd_probability": 7.7,
+      "fair_odds": "+1200",
+      "metrics": {
+        "inside_5_opps": 0,
+        "inside_5_share_pct": 0.0,
+        "rz_opps": 3,
+        "rz_share_pct": 7.5,
+        "ez_targets": 0,
+        "ez_share_pct": 0.0,
+        "matchup_mult": 0.9,
+        "recent_tds": 1,
         "games_sampled": 5
       }
     },
@@ -8465,35 +8465,6 @@
     {
       "rank": 245,
       "week": 15,
-      "player_id": "00-0041395",
-      "name": "Eli Raridon",
-      "position": "TE",
-      "team": "NE",
-      "opponent": "@ KC",
-      "game_status": "Upcoming",
-      "game_score": null,
-      "actual_tds": 0,
-      "scored_td": false,
-      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/flj53cmijulfjxegejyc",
-      "implied_team_pts": 13.5,
-      "expected_tds": 0.07,
-      "attd_probability": 6.7,
-      "fair_odds": "+1386",
-      "metrics": {
-        "inside_5_opps": 1,
-        "inside_5_share_pct": 8.3,
-        "rz_opps": 2,
-        "rz_share_pct": 5.0,
-        "ez_targets": 1,
-        "ez_share_pct": 6.7,
-        "matchup_mult": 0.9,
-        "recent_tds": 1,
-        "games_sampled": 5
-      }
-    },
-    {
-      "rank": 246,
-      "week": 15,
       "player_id": "00-0036906",
       "name": "Khalil Herbert",
       "position": "RB",
@@ -8521,7 +8492,7 @@
       }
     },
     {
-      "rank": 247,
+      "rank": 246,
       "week": 15,
       "player_id": "00-0038619",
       "name": "Andrei Iosivas",
@@ -8550,7 +8521,7 @@
       }
     },
     {
-      "rank": 248,
+      "rank": 247,
       "week": 15,
       "player_id": "00-0038359",
       "name": "Xavier Smith",
@@ -8579,7 +8550,7 @@
       }
     },
     {
-      "rank": 249,
+      "rank": 248,
       "week": 15,
       "player_id": "00-0036550",
       "name": "Rashod Bateman",
@@ -8608,7 +8579,7 @@
       }
     },
     {
-      "rank": 250,
+      "rank": 249,
       "week": 15,
       "player_id": "00-0038046",
       "name": "Charlie Kolar",
@@ -8637,7 +8608,7 @@
       }
     },
     {
-      "rank": 251,
+      "rank": 250,
       "week": 15,
       "player_id": "00-0034771",
       "name": "Mason Rudolph",
@@ -8662,6 +8633,35 @@
         "ez_share_pct": 0.0,
         "matchup_mult": 1.1,
         "recent_tds": 0,
+        "games_sampled": 5
+      }
+    },
+    {
+      "rank": 251,
+      "week": 15,
+      "player_id": "00-0041395",
+      "name": "Eli Raridon",
+      "position": "TE",
+      "team": "NE",
+      "opponent": "@ KC",
+      "game_status": "Upcoming",
+      "game_score": null,
+      "actual_tds": 0,
+      "scored_td": false,
+      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/flj53cmijulfjxegejyc",
+      "implied_team_pts": 13.0,
+      "expected_tds": 0.07,
+      "attd_probability": 6.5,
+      "fair_odds": "+1441",
+      "metrics": {
+        "inside_5_opps": 1,
+        "inside_5_share_pct": 8.3,
+        "rz_opps": 2,
+        "rz_share_pct": 5.0,
+        "ez_targets": 1,
+        "ez_share_pct": 6.7,
+        "matchup_mult": 0.9,
+        "recent_tds": 1,
         "games_sampled": 5
       }
     },
@@ -9045,35 +9045,6 @@
     {
       "rank": 265,
       "week": 15,
-      "player_id": "00-0038476",
-      "name": "Tommy DeVito",
-      "position": "QB",
-      "team": "NE",
-      "opponent": "@ KC",
-      "game_status": "Upcoming",
-      "game_score": null,
-      "actual_tds": 0,
-      "scored_td": false,
-      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/kpw2uxlkjkqxd7ksychq",
-      "implied_team_pts": 13.5,
-      "expected_tds": 0.06,
-      "attd_probability": 5.8,
-      "fair_odds": "+1621",
-      "metrics": {
-        "inside_5_opps": 0,
-        "inside_5_share_pct": 0.0,
-        "rz_opps": 0,
-        "rz_share_pct": 0.0,
-        "ez_targets": 0,
-        "ez_share_pct": 0.0,
-        "matchup_mult": 0.9,
-        "recent_tds": 0,
-        "games_sampled": 5
-      }
-    },
-    {
-      "rank": 266,
-      "week": 15,
       "player_id": "00-0038951",
       "name": "Sean Tucker",
       "position": "RB",
@@ -9101,7 +9072,7 @@
       }
     },
     {
-      "rank": 267,
+      "rank": 266,
       "week": 15,
       "player_id": "00-0039703",
       "name": "Cody Schrader",
@@ -9130,7 +9101,7 @@
       }
     },
     {
-      "rank": 268,
+      "rank": 267,
       "week": 15,
       "player_id": "00-0040948",
       "name": "J. Michael Sturdivant",
@@ -9159,7 +9130,7 @@
       }
     },
     {
-      "rank": 269,
+      "rank": 268,
       "week": 15,
       "player_id": "00-0037410",
       "name": "Jashaun Corbin",
@@ -9180,6 +9151,35 @@
         "inside_5_share_pct": 0.0,
         "rz_opps": 1,
         "rz_share_pct": 1.5,
+        "ez_targets": 0,
+        "ez_share_pct": 0.0,
+        "matchup_mult": 0.9,
+        "recent_tds": 0,
+        "games_sampled": 5
+      }
+    },
+    {
+      "rank": 269,
+      "week": 15,
+      "player_id": "00-0038476",
+      "name": "Tommy DeVito",
+      "position": "QB",
+      "team": "NE",
+      "opponent": "@ KC",
+      "game_status": "Upcoming",
+      "game_score": null,
+      "actual_tds": 0,
+      "scored_td": false,
+      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/kpw2uxlkjkqxd7ksychq",
+      "implied_team_pts": 13.0,
+      "expected_tds": 0.06,
+      "attd_probability": 5.6,
+      "fair_odds": "+1686",
+      "metrics": {
+        "inside_5_opps": 0,
+        "inside_5_share_pct": 0.0,
+        "rz_opps": 0,
+        "rz_share_pct": 0.0,
         "ez_targets": 0,
         "ez_share_pct": 0.0,
         "matchup_mult": 0.9,
@@ -10089,35 +10089,6 @@
     {
       "rank": 301,
       "week": 15,
-      "player_id": "00-0040568",
-      "name": "Lan Larison",
-      "position": "RB",
-      "team": "NE",
-      "opponent": "@ KC",
-      "game_status": "Upcoming",
-      "game_score": null,
-      "actual_tds": 0,
-      "scored_td": false,
-      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/oi8ulttyhcueekl7dw9z",
-      "implied_team_pts": 13.5,
-      "expected_tds": 0.04,
-      "attd_probability": 3.8,
-      "fair_odds": "+2561",
-      "metrics": {
-        "inside_5_opps": 0,
-        "inside_5_share_pct": 0.0,
-        "rz_opps": 1,
-        "rz_share_pct": 2.5,
-        "ez_targets": 0,
-        "ez_share_pct": 0.0,
-        "matchup_mult": 0.9,
-        "recent_tds": 1,
-        "games_sampled": 5
-      }
-    },
-    {
-      "rank": 302,
-      "week": 15,
       "player_id": "00-0039920",
       "name": "Malachi Corley",
       "position": "WR",
@@ -10145,7 +10116,7 @@
       }
     },
     {
-      "rank": 303,
+      "rank": 302,
       "week": 15,
       "player_id": "00-0041503",
       "name": "Nate Boerkircher",
@@ -10174,7 +10145,7 @@
       }
     },
     {
-      "rank": 304,
+      "rank": 303,
       "week": 15,
       "player_id": "00-0041436",
       "name": "DJ Herman",
@@ -10199,6 +10170,35 @@
         "ez_share_pct": 0.0,
         "matchup_mult": 1.1,
         "recent_tds": 0,
+        "games_sampled": 5
+      }
+    },
+    {
+      "rank": 304,
+      "week": 15,
+      "player_id": "00-0040568",
+      "name": "Lan Larison",
+      "position": "RB",
+      "team": "NE",
+      "opponent": "@ KC",
+      "game_status": "Upcoming",
+      "game_score": null,
+      "actual_tds": 0,
+      "scored_td": false,
+      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/oi8ulttyhcueekl7dw9z",
+      "implied_team_pts": 13.0,
+      "expected_tds": 0.04,
+      "attd_probability": 3.6,
+      "fair_odds": "+2662",
+      "metrics": {
+        "inside_5_opps": 0,
+        "inside_5_share_pct": 0.0,
+        "rz_opps": 1,
+        "rz_share_pct": 2.5,
+        "ez_targets": 0,
+        "ez_share_pct": 0.0,
+        "matchup_mult": 0.9,
+        "recent_tds": 1,
         "games_sampled": 5
       }
     },
@@ -10234,35 +10234,6 @@
     {
       "rank": 306,
       "week": 15,
-      "player_id": "00-0040959",
-      "name": "Jaydn Ott",
-      "position": "RB",
-      "team": "KC",
-      "opponent": "vs NE",
-      "game_status": "Upcoming",
-      "game_score": null,
-      "actual_tds": 0,
-      "scored_td": false,
-      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ywfb4a8vkz1eubb43o8i",
-      "implied_team_pts": 24.0,
-      "expected_tds": 0.04,
-      "attd_probability": 3.6,
-      "fair_odds": "+2702",
-      "metrics": {
-        "inside_5_opps": 0,
-        "inside_5_share_pct": 0.0,
-        "rz_opps": 0,
-        "rz_share_pct": 0.0,
-        "ez_targets": 0,
-        "ez_share_pct": 0.0,
-        "matchup_mult": 1.03,
-        "recent_tds": 0,
-        "games_sampled": 5
-      }
-    },
-    {
-      "rank": 307,
-      "week": 15,
       "player_id": "00-0040432",
       "name": "Beaux Collins",
       "position": "WR",
@@ -10290,7 +10261,7 @@
       }
     },
     {
-      "rank": 308,
+      "rank": 307,
       "week": 15,
       "player_id": "00-0036252",
       "name": "Michael Pittman",
@@ -10319,36 +10290,36 @@
       }
     },
     {
-      "rank": 309,
+      "rank": 308,
       "week": 15,
-      "player_id": "00-0037816",
-      "name": "Romeo Doubs",
-      "position": "WR",
-      "team": "NE",
-      "opponent": "@ KC",
+      "player_id": "00-0040959",
+      "name": "Jaydn Ott",
+      "position": "RB",
+      "team": "KC",
+      "opponent": "vs NE",
       "game_status": "Upcoming",
       "game_score": null,
       "actual_tds": 0,
       "scored_td": false,
-      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/d27wez0jqd5vfcrjizpb",
-      "implied_team_pts": 13.5,
+      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ywfb4a8vkz1eubb43o8i",
+      "implied_team_pts": 23.5,
       "expected_tds": 0.04,
-      "attd_probability": 3.4,
-      "fair_odds": "+2806",
+      "attd_probability": 3.5,
+      "fair_odds": "+2761",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
-        "rz_opps": 1,
-        "rz_share_pct": 2.5,
-        "ez_targets": 1,
-        "ez_share_pct": 6.7,
-        "matchup_mult": 0.9,
+        "rz_opps": 0,
+        "rz_share_pct": 0.0,
+        "ez_targets": 0,
+        "ez_share_pct": 0.0,
+        "matchup_mult": 1.03,
         "recent_tds": 0,
         "games_sampled": 5
       }
     },
     {
-      "rank": 310,
+      "rank": 309,
       "week": 15,
       "player_id": "00-0032392",
       "name": "Austin Hooper",
@@ -10377,7 +10348,7 @@
       }
     },
     {
-      "rank": 311,
+      "rank": 310,
       "week": 15,
       "player_id": "00-0036924",
       "name": "Michael Carter",
@@ -10400,6 +10371,35 @@
         "rz_share_pct": 3.8,
         "ez_targets": 0,
         "ez_share_pct": 0.0,
+        "matchup_mult": 0.9,
+        "recent_tds": 0,
+        "games_sampled": 5
+      }
+    },
+    {
+      "rank": 311,
+      "week": 15,
+      "player_id": "00-0037816",
+      "name": "Romeo Doubs",
+      "position": "WR",
+      "team": "NE",
+      "opponent": "@ KC",
+      "game_status": "Upcoming",
+      "game_score": null,
+      "actual_tds": 0,
+      "scored_td": false,
+      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/d27wez0jqd5vfcrjizpb",
+      "implied_team_pts": 13.0,
+      "expected_tds": 0.03,
+      "attd_probability": 3.3,
+      "fair_odds": "+2915",
+      "metrics": {
+        "inside_5_opps": 0,
+        "inside_5_share_pct": 0.0,
+        "rz_opps": 1,
+        "rz_share_pct": 2.5,
+        "ez_targets": 1,
+        "ez_share_pct": 6.7,
         "matchup_mult": 0.9,
         "recent_tds": 0,
         "games_sampled": 5
@@ -10553,35 +10553,6 @@
     {
       "rank": 317,
       "week": 15,
-      "player_id": "00-0040563",
-      "name": "Efton Chism III",
-      "position": "WR",
-      "team": "NE",
-      "opponent": "@ KC",
-      "game_status": "Upcoming",
-      "game_score": null,
-      "actual_tds": 0,
-      "scored_td": false,
-      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/zbnf3ujmwprzgjnwdtlo",
-      "implied_team_pts": 13.5,
-      "expected_tds": 0.03,
-      "attd_probability": 2.6,
-      "fair_odds": "+3739",
-      "metrics": {
-        "inside_5_opps": 0,
-        "inside_5_share_pct": 0.0,
-        "rz_opps": 1,
-        "rz_share_pct": 2.5,
-        "ez_targets": 0,
-        "ez_share_pct": 0.0,
-        "matchup_mult": 0.9,
-        "recent_tds": 1,
-        "games_sampled": 5
-      }
-    },
-    {
-      "rank": 318,
-      "week": 15,
       "player_id": "00-0040238",
       "name": "LeQuint Allen Jr.",
       "position": "RB",
@@ -10605,6 +10576,35 @@
         "ez_share_pct": 0.0,
         "matchup_mult": 1.03,
         "recent_tds": 0,
+        "games_sampled": 5
+      }
+    },
+    {
+      "rank": 318,
+      "week": 15,
+      "player_id": "00-0040563",
+      "name": "Efton Chism III",
+      "position": "WR",
+      "team": "NE",
+      "opponent": "@ KC",
+      "game_status": "Upcoming",
+      "game_score": null,
+      "actual_tds": 0,
+      "scored_td": false,
+      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/zbnf3ujmwprzgjnwdtlo",
+      "implied_team_pts": 13.0,
+      "expected_tds": 0.03,
+      "attd_probability": 2.5,
+      "fair_odds": "+3885",
+      "metrics": {
+        "inside_5_opps": 0,
+        "inside_5_share_pct": 0.0,
+        "rz_opps": 1,
+        "rz_share_pct": 2.5,
+        "ez_targets": 0,
+        "ez_share_pct": 0.0,
+        "matchup_mult": 0.9,
+        "recent_tds": 1,
         "games_sampled": 5
       }
     },
@@ -10708,10 +10708,10 @@
       "actual_tds": 0,
       "scored_td": false,
       "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/d31ahhl7yt97gu8iei8v",
-      "implied_team_pts": 13.5,
+      "implied_team_pts": 13.0,
       "expected_tds": 0.02,
       "attd_probability": 1.9,
-      "fair_odds": "+5076",
+      "fair_odds": "+5273",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
