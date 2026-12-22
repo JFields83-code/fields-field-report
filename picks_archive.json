@@ -430,7 +430,7 @@
   },
   "16": {
     "model_version": "V5 (Shrunk matchup + position-prior shares + complete-week tracker)",
-    "captured_at": "2026-12-22 10:18 UTC",
+    "captured_at": "2026-12-22 19:22 UTC",
     "locked": false,
     "picks": [
       {
@@ -445,23 +445,23 @@
       },
       {
         "rank": 2,
-        "player_id": "00-0039139",
-        "name": "Jahmyr Gibbs",
-        "team": "DET",
-        "position": "RB",
-        "opponent": "vs NYG",
-        "prob": 60.9,
-        "fair_odds": "-156"
-      },
-      {
-        "rank": 3,
         "player_id": "00-0036555",
         "name": "Chuba Hubbard",
         "team": "CAR",
         "position": "RB",
         "opponent": "@ PIT",
-        "prob": 60.9,
-        "fair_odds": "-156"
+        "prob": 59.8,
+        "fair_odds": "-149"
+      },
+      {
+        "rank": 3,
+        "player_id": "00-0039139",
+        "name": "Jahmyr Gibbs",
+        "team": "DET",
+        "position": "RB",
+        "opponent": "vs NYG",
+        "prob": 55.8,
+        "fair_odds": "-126"
       },
       {
         "rank": 4,
@@ -470,8 +470,8 @@
         "team": "LV",
         "position": "RB",
         "opponent": "vs TEN",
-        "prob": 58.1,
-        "fair_odds": "-139"
+        "prob": 55.7,
+        "fair_odds": "-126"
       },
       {
         "rank": 5,
@@ -480,7 +480,7 @@
         "team": "SEA",
         "position": "RB",
         "opponent": "vs LA",
-        "prob": 55.5,
+        "prob": 55.6,
         "fair_odds": "-125"
       },
       {
@@ -490,18 +490,18 @@
         "team": "CHI",
         "position": "RB",
         "opponent": "vs GB",
-        "prob": 55.5,
-        "fair_odds": "-125"
+        "prob": 52.4,
+        "fair_odds": "-110"
       },
       {
         "rank": 7,
-        "player_id": "00-0040666",
-        "name": "Omarion Hampton",
-        "team": "LAC",
+        "player_id": "00-0036223",
+        "name": "Jonathan Taylor",
+        "team": "IND",
         "position": "RB",
-        "opponent": "@ MIA",
-        "prob": 55.3,
-        "fair_odds": "-123"
+        "opponent": "vs CIN",
+        "prob": 52.3,
+        "fair_odds": "-110"
       },
       {
         "rank": 8,
@@ -510,28 +510,28 @@
         "team": "NO",
         "position": "RB",
         "opponent": "vs ARI",
-        "prob": 53.4,
-        "fair_odds": "-115"
+        "prob": 52.1,
+        "fair_odds": "-109"
       },
       {
         "rank": 9,
-        "player_id": "00-0036223",
-        "name": "Jonathan Taylor",
-        "team": "IND",
+        "player_id": "00-0040666",
+        "name": "Omarion Hampton",
+        "team": "LAC",
         "position": "RB",
-        "opponent": "vs CIN",
-        "prob": 52.8,
-        "fair_odds": "-112"
+        "opponent": "@ MIA",
+        "prob": 51.7,
+        "fair_odds": "-107"
       },
       {
         "rank": 10,
-        "player_id": "00-0037248",
-        "name": "James Cook",
-        "team": "BUF",
+        "player_id": "00-0039361",
+        "name": "Bucky Irving",
+        "team": "TB",
         "position": "RB",
-        "opponent": "@ DEN",
-        "prob": 50.0,
-        "fair_odds": "-100"
+        "opponent": "@ ATL",
+        "prob": 51.3,
+        "fair_odds": "-106"
       }
     ]
   }
