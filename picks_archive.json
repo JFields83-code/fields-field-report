@@ -430,7 +430,7 @@
   },
   "16": {
     "model_version": "V5 (Shrunk matchup + position-prior shares + complete-week tracker)",
-    "captured_at": "2026-12-22 19:22 UTC",
+    "captured_at": "2026-12-23 01:26 UTC",
     "locked": false,
     "picks": [
       {
@@ -485,6 +485,16 @@
       },
       {
         "rank": 6,
+        "player_id": "00-0036973",
+        "name": "Travis Etienne",
+        "team": "NO",
+        "position": "RB",
+        "opponent": "vs ARI",
+        "prob": 52.5,
+        "fair_odds": "-110"
+      },
+      {
+        "rank": 7,
         "player_id": "00-0040236",
         "name": "Kyle Monangai",
         "team": "CHI",
@@ -494,7 +504,7 @@
         "fair_odds": "-110"
       },
       {
-        "rank": 7,
+        "rank": 8,
         "player_id": "00-0036223",
         "name": "Jonathan Taylor",
         "team": "IND",
@@ -502,16 +512,6 @@
         "opponent": "vs CIN",
         "prob": 52.3,
         "fair_odds": "-110"
-      },
-      {
-        "rank": 8,
-        "player_id": "00-0036973",
-        "name": "Travis Etienne",
-        "team": "NO",
-        "position": "RB",
-        "opponent": "vs ARI",
-        "prob": 52.1,
-        "fair_odds": "-109"
       },
       {
         "rank": 9,
