@@ -430,7 +430,7 @@
   },
   "16": {
     "model_version": "V5 (Shrunk matchup + position-prior shares + complete-week tracker)",
-    "captured_at": "2026-12-23 01:26 UTC",
+    "captured_at": "2026-12-23 10:07 UTC",
     "locked": false,
     "picks": [
       {
@@ -485,26 +485,6 @@
       },
       {
         "rank": 6,
-        "player_id": "00-0036973",
-        "name": "Travis Etienne",
-        "team": "NO",
-        "position": "RB",
-        "opponent": "vs ARI",
-        "prob": 52.5,
-        "fair_odds": "-110"
-      },
-      {
-        "rank": 7,
-        "player_id": "00-0040236",
-        "name": "Kyle Monangai",
-        "team": "CHI",
-        "position": "RB",
-        "opponent": "vs GB",
-        "prob": 52.4,
-        "fair_odds": "-110"
-      },
-      {
-        "rank": 8,
         "player_id": "00-0036223",
         "name": "Jonathan Taylor",
         "team": "IND",
@@ -514,12 +494,32 @@
         "fair_odds": "-110"
       },
       {
-        "rank": 9,
+        "rank": 7,
+        "player_id": "00-0036973",
+        "name": "Travis Etienne",
+        "team": "NO",
+        "position": "RB",
+        "opponent": "vs ARI",
+        "prob": 52.1,
+        "fair_odds": "-109"
+      },
+      {
+        "rank": 8,
         "player_id": "00-0040666",
         "name": "Omarion Hampton",
         "team": "LAC",
         "position": "RB",
         "opponent": "@ MIA",
+        "prob": 51.7,
+        "fair_odds": "-107"
+      },
+      {
+        "rank": 9,
+        "player_id": "00-0040236",
+        "name": "Kyle Monangai",
+        "team": "CHI",
+        "position": "RB",
+        "opponent": "vs GB",
         "prob": 51.7,
         "fair_odds": "-107"
       },
