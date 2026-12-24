@@ -430,7 +430,7 @@
   },
   "16": {
     "model_version": "V5 (Shrunk matchup + position-prior shares + complete-week tracker)",
-    "captured_at": "2026-12-24 10:27 UTC",
+    "captured_at": "2026-12-24 18:46 UTC",
     "locked": false,
     "picks": [
       {
@@ -480,11 +480,21 @@
         "team": "SEA",
         "position": "RB",
         "opponent": "vs LA",
-        "prob": 55.6,
-        "fair_odds": "-125"
+        "prob": 53.9,
+        "fair_odds": "-117"
       },
       {
         "rank": 6,
+        "player_id": "00-0040666",
+        "name": "Omarion Hampton",
+        "team": "LAC",
+        "position": "RB",
+        "opponent": "@ MIA",
+        "prob": 52.5,
+        "fair_odds": "-111"
+      },
+      {
+        "rank": 7,
         "player_id": "00-0036973",
         "name": "Travis Etienne",
         "team": "NO",
@@ -494,7 +504,7 @@
         "fair_odds": "-110"
       },
       {
-        "rank": 7,
+        "rank": 8,
         "player_id": "00-0040236",
         "name": "Kyle Monangai",
         "team": "CHI",
@@ -504,7 +514,7 @@
         "fair_odds": "-110"
       },
       {
-        "rank": 8,
+        "rank": 9,
         "player_id": "00-0036223",
         "name": "Jonathan Taylor",
         "team": "IND",
@@ -512,16 +522,6 @@
         "opponent": "vs CIN",
         "prob": 52.0,
         "fair_odds": "-108"
-      },
-      {
-        "rank": 9,
-        "player_id": "00-0040666",
-        "name": "Omarion Hampton",
-        "team": "LAC",
-        "position": "RB",
-        "opponent": "@ MIA",
-        "prob": 51.8,
-        "fair_odds": "-107"
       },
       {
         "rank": 10,
