@@ -430,7 +430,7 @@
   },
   "16": {
     "model_version": "V5 (Shrunk matchup + position-prior shares + complete-week tracker)",
-    "captured_at": "2026-12-24 01:29 UTC",
+    "captured_at": "2026-12-24 10:27 UTC",
     "locked": false,
     "picks": [
       {
@@ -455,23 +455,23 @@
       },
       {
         "rank": 3,
-        "player_id": "00-0040122",
-        "name": "Ashton Jeanty",
-        "team": "LV",
-        "position": "RB",
-        "opponent": "vs TEN",
-        "prob": 56.0,
-        "fair_odds": "-127"
-      },
-      {
-        "rank": 4,
         "player_id": "00-0039139",
         "name": "Jahmyr Gibbs",
         "team": "DET",
         "position": "RB",
         "opponent": "vs NYG",
-        "prob": 55.8,
-        "fair_odds": "-126"
+        "prob": 56.1,
+        "fair_odds": "-128"
+      },
+      {
+        "rank": 4,
+        "player_id": "00-0040122",
+        "name": "Ashton Jeanty",
+        "team": "LV",
+        "position": "RB",
+        "opponent": "vs TEN",
+        "prob": 56.1,
+        "fair_odds": "-128"
       },
       {
         "rank": 5,
@@ -510,8 +510,8 @@
         "team": "IND",
         "position": "RB",
         "opponent": "vs CIN",
-        "prob": 52.3,
-        "fair_odds": "-110"
+        "prob": 52.0,
+        "fair_odds": "-108"
       },
       {
         "rank": 9,
@@ -520,7 +520,7 @@
         "team": "LAC",
         "position": "RB",
         "opponent": "@ MIA",
-        "prob": 51.7,
+        "prob": 51.8,
         "fair_odds": "-107"
       },
       {
@@ -530,7 +530,7 @@
         "team": "TB",
         "position": "RB",
         "opponent": "@ ATL",
-        "prob": 51.3,
+        "prob": 51.4,
         "fair_odds": "-106"
       }
     ]
