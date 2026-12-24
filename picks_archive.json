@@ -430,7 +430,7 @@
   },
   "16": {
     "model_version": "V5 (Shrunk matchup + position-prior shares + complete-week tracker)",
-    "captured_at": "2026-12-23 19:01 UTC",
+    "captured_at": "2026-12-24 01:29 UTC",
     "locked": false,
     "picks": [
       {
@@ -455,16 +455,6 @@
       },
       {
         "rank": 3,
-        "player_id": "00-0039139",
-        "name": "Jahmyr Gibbs",
-        "team": "DET",
-        "position": "RB",
-        "opponent": "vs NYG",
-        "prob": 56.1,
-        "fair_odds": "-128"
-      },
-      {
-        "rank": 4,
         "player_id": "00-0040122",
         "name": "Ashton Jeanty",
         "team": "LV",
@@ -472,6 +462,16 @@
         "opponent": "vs TEN",
         "prob": 56.0,
         "fair_odds": "-127"
+      },
+      {
+        "rank": 4,
+        "player_id": "00-0039139",
+        "name": "Jahmyr Gibbs",
+        "team": "DET",
+        "position": "RB",
+        "opponent": "vs NYG",
+        "prob": 55.8,
+        "fair_odds": "-126"
       },
       {
         "rank": 5,
@@ -485,6 +485,16 @@
       },
       {
         "rank": 6,
+        "player_id": "00-0036973",
+        "name": "Travis Etienne",
+        "team": "NO",
+        "position": "RB",
+        "opponent": "vs ARI",
+        "prob": 52.5,
+        "fair_odds": "-110"
+      },
+      {
+        "rank": 7,
         "player_id": "00-0040236",
         "name": "Kyle Monangai",
         "team": "CHI",
@@ -494,7 +504,7 @@
         "fair_odds": "-110"
       },
       {
-        "rank": 7,
+        "rank": 8,
         "player_id": "00-0036223",
         "name": "Jonathan Taylor",
         "team": "IND",
@@ -502,16 +512,6 @@
         "opponent": "vs CIN",
         "prob": 52.3,
         "fair_odds": "-110"
-      },
-      {
-        "rank": 8,
-        "player_id": "00-0036973",
-        "name": "Travis Etienne",
-        "team": "NO",
-        "position": "RB",
-        "opponent": "vs ARI",
-        "prob": 52.1,
-        "fair_odds": "-109"
       },
       {
         "rank": 9,
