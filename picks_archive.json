@@ -430,7 +430,7 @@
   },
   "16": {
     "model_version": "V5 (Shrunk matchup + position-prior shares + complete-week tracker)",
-    "captured_at": "2026-12-24 18:46 UTC",
+    "captured_at": "2026-12-25 01:21 UTC",
     "locked": false,
     "picks": [
       {
@@ -510,8 +510,8 @@
         "team": "CHI",
         "position": "RB",
         "opponent": "vs GB",
-        "prob": 52.4,
-        "fair_odds": "-110"
+        "prob": 52.1,
+        "fair_odds": "-109"
       },
       {
         "rank": 9,
