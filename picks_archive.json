@@ -534,5 +534,112 @@
         "fair_odds": "-106"
       }
     ]
+  },
+  "17": {
+    "model_version": "V5 (Shrunk matchup + position-prior shares + complete-week tracker)",
+    "captured_at": "2026-12-29 07:12 UTC",
+    "locked": false,
+    "picks": [
+      {
+        "rank": 1,
+        "player_id": "00-0033280",
+        "name": "Christian McCaffrey",
+        "team": "SF",
+        "position": "RB",
+        "opponent": "vs PHI",
+        "prob": 63.9,
+        "fair_odds": "-177"
+      },
+      {
+        "rank": 2,
+        "player_id": "00-0037248",
+        "name": "James Cook",
+        "team": "BUF",
+        "position": "RB",
+        "opponent": "@ MIA",
+        "prob": 60.8,
+        "fair_odds": "-155"
+      },
+      {
+        "rank": 3,
+        "player_id": "00-0040122",
+        "name": "Ashton Jeanty",
+        "team": "LV",
+        "position": "RB",
+        "opponent": "@ ARI",
+        "prob": 60.5,
+        "fair_odds": "-153"
+      },
+      {
+        "rank": 4,
+        "player_id": "00-0036555",
+        "name": "Chuba Hubbard",
+        "team": "CAR",
+        "position": "RB",
+        "opponent": "vs SEA",
+        "prob": 60.4,
+        "fair_odds": "-152"
+      },
+      {
+        "rank": 5,
+        "player_id": "00-0033526",
+        "name": "Samaje Perine",
+        "team": "CIN",
+        "position": "RB",
+        "opponent": "vs BAL",
+        "prob": 58.0,
+        "fair_odds": "-138"
+      },
+      {
+        "rank": 6,
+        "player_id": "00-0039139",
+        "name": "Jahmyr Gibbs",
+        "team": "DET",
+        "position": "RB",
+        "opponent": "@ CHI",
+        "prob": 57.2,
+        "fair_odds": "-134"
+      },
+      {
+        "rank": 7,
+        "player_id": "00-0038134",
+        "name": "Kenneth Walker III",
+        "team": "KC",
+        "position": "RB",
+        "opponent": "@ LAC",
+        "prob": 55.8,
+        "fair_odds": "-126"
+      },
+      {
+        "rank": 8,
+        "player_id": "00-0039738",
+        "name": "Blake Corum",
+        "team": "LA",
+        "position": "RB",
+        "opponent": "@ TB",
+        "prob": 55.1,
+        "fair_odds": "-123"
+      },
+      {
+        "rank": 9,
+        "player_id": "00-0036997",
+        "name": "Javonte Williams",
+        "team": "DAL",
+        "position": "RB",
+        "opponent": "vs NYG",
+        "prob": 54.1,
+        "fair_odds": "-118"
+      },
+      {
+        "rank": 10,
+        "player_id": "00-0040236",
+        "name": "Kyle Monangai",
+        "team": "CHI",
+        "position": "RB",
+        "opponent": "vs DET",
+        "prob": 53.2,
+        "fair_odds": "-114"
+      }
+    ]
   }
 }
