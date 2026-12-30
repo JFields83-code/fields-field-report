@@ -537,7 +537,7 @@
   },
   "17": {
     "model_version": "V5 (Shrunk matchup + position-prior shares + complete-week tracker)",
-    "captured_at": "2026-12-30 17:02 UTC",
+    "captured_at": "2026-12-30 23:39 UTC",
     "locked": false,
     "picks": [
       {
@@ -547,8 +547,8 @@
         "team": "BUF",
         "position": "RB",
         "opponent": "@ MIA",
-        "prob": 60.0,
-        "fair_odds": "-150"
+        "prob": 59.4,
+        "fair_odds": "-146"
       },
       {
         "rank": 2,
@@ -577,8 +577,8 @@
         "team": "SF",
         "position": "RB",
         "opponent": "vs PHI",
-        "prob": 56.6,
-        "fair_odds": "-131"
+        "prob": 57.3,
+        "fair_odds": "-134"
       },
       {
         "rank": 5,
@@ -627,8 +627,8 @@
         "team": "DET",
         "position": "RB",
         "opponent": "@ CHI",
-        "prob": 52.0,
-        "fair_odds": "-108"
+        "prob": 52.8,
+        "fair_odds": "-112"
       },
       {
         "rank": 10,
@@ -637,8 +637,8 @@
         "team": "CIN",
         "position": "RB",
         "opponent": "vs BAL",
-        "prob": 51.9,
-        "fair_odds": "-108"
+        "prob": 52.5,
+        "fair_odds": "-111"
       }
     ]
   }
