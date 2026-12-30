@@ -537,7 +537,7 @@
   },
   "17": {
     "model_version": "V5 (Shrunk matchup + position-prior shares + complete-week tracker)",
-    "captured_at": "2026-12-29 23:41 UTC",
+    "captured_at": "2026-12-30 06:34 UTC",
     "locked": false,
     "picks": [
       {
@@ -572,21 +572,21 @@
       },
       {
         "rank": 4,
-        "player_id": "00-0033280",
-        "name": "Christian McCaffrey",
-        "team": "SF",
-        "position": "RB",
-        "opponent": "vs PHI",
-        "prob": 56.7,
-        "fair_odds": "-131"
-      },
-      {
-        "rank": 5,
         "player_id": "00-0040122",
         "name": "Ashton Jeanty",
         "team": "LV",
         "position": "RB",
         "opponent": "@ ARI",
+        "prob": 56.9,
+        "fair_odds": "-132"
+      },
+      {
+        "rank": 5,
+        "player_id": "00-0033280",
+        "name": "Christian McCaffrey",
+        "team": "SF",
+        "position": "RB",
+        "opponent": "vs PHI",
         "prob": 56.7,
         "fair_odds": "-131"
       },
