@@ -537,7 +537,7 @@
   },
   "17": {
     "model_version": "V5 (Shrunk matchup + position-prior shares + complete-week tracker)",
-    "captured_at": "2026-12-30 06:34 UTC",
+    "captured_at": "2026-12-30 17:02 UTC",
     "locked": false,
     "picks": [
       {
@@ -547,8 +547,8 @@
         "team": "BUF",
         "position": "RB",
         "opponent": "@ MIA",
-        "prob": 60.7,
-        "fair_odds": "-154"
+        "prob": 60.0,
+        "fair_odds": "-150"
       },
       {
         "rank": 2,
@@ -567,27 +567,27 @@
         "team": "SEA",
         "position": "RB",
         "opponent": "@ CAR",
-        "prob": 58.3,
-        "fair_odds": "-140"
+        "prob": 58.2,
+        "fair_odds": "-139"
       },
       {
         "rank": 4,
-        "player_id": "00-0040122",
-        "name": "Ashton Jeanty",
-        "team": "LV",
-        "position": "RB",
-        "opponent": "@ ARI",
-        "prob": 56.9,
-        "fair_odds": "-132"
-      },
-      {
-        "rank": 5,
         "player_id": "00-0033280",
         "name": "Christian McCaffrey",
         "team": "SF",
         "position": "RB",
         "opponent": "vs PHI",
-        "prob": 56.7,
+        "prob": 56.6,
+        "fair_odds": "-131"
+      },
+      {
+        "rank": 5,
+        "player_id": "00-0040122",
+        "name": "Ashton Jeanty",
+        "team": "LV",
+        "position": "RB",
+        "opponent": "@ ARI",
+        "prob": 56.6,
         "fair_odds": "-131"
       },
       {
@@ -608,7 +608,7 @@
         "position": "RB",
         "opponent": "@ TB",
         "prob": 54.9,
-        "fair_odds": "-122"
+        "fair_odds": "-121"
       },
       {
         "rank": 8,
@@ -617,8 +617,8 @@
         "team": "DAL",
         "position": "RB",
         "opponent": "vs NYG",
-        "prob": 54.4,
-        "fair_odds": "-119"
+        "prob": 54.0,
+        "fair_odds": "-118"
       },
       {
         "rank": 9,
@@ -637,7 +637,7 @@
         "team": "CIN",
         "position": "RB",
         "opponent": "vs BAL",
-        "prob": 52.0,
+        "prob": 51.9,
         "fair_odds": "-108"
       }
     ]
