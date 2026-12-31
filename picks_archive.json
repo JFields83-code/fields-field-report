@@ -537,21 +537,31 @@
   },
   "17": {
     "model_version": "V5 (Shrunk matchup + position-prior shares + complete-week tracker)",
-    "captured_at": "2026-12-31 06:27 UTC",
+    "captured_at": "2026-12-31 17:14 UTC",
     "locked": false,
     "picks": [
       {
         "rank": 1,
+        "player_id": "00-0040122",
+        "name": "Ashton Jeanty",
+        "team": "LV",
+        "position": "RB",
+        "opponent": "@ ARI",
+        "prob": 60.3,
+        "fair_odds": "-152"
+      },
+      {
+        "rank": 2,
         "player_id": "00-0037248",
         "name": "James Cook",
         "team": "BUF",
         "position": "RB",
         "opponent": "@ MIA",
         "prob": 59.4,
-        "fair_odds": "-146"
+        "fair_odds": "-147"
       },
       {
-        "rank": 2,
+        "rank": 3,
         "player_id": "00-0036555",
         "name": "Chuba Hubbard",
         "team": "CAR",
@@ -561,17 +571,17 @@
         "fair_odds": "-145"
       },
       {
-        "rank": 3,
+        "rank": 4,
         "player_id": "00-0039165",
         "name": "Zach Charbonnet",
         "team": "SEA",
         "position": "RB",
         "opponent": "@ CAR",
-        "prob": 58.2,
-        "fair_odds": "-139"
+        "prob": 58.3,
+        "fair_odds": "-140"
       },
       {
-        "rank": 4,
+        "rank": 5,
         "player_id": "00-0033280",
         "name": "Christian McCaffrey",
         "team": "SF",
@@ -579,16 +589,6 @@
         "opponent": "vs PHI",
         "prob": 57.3,
         "fair_odds": "-134"
-      },
-      {
-        "rank": 5,
-        "player_id": "00-0040122",
-        "name": "Ashton Jeanty",
-        "team": "LV",
-        "position": "RB",
-        "opponent": "@ ARI",
-        "prob": 56.9,
-        "fair_odds": "-132"
       },
       {
         "rank": 6,
@@ -608,7 +608,7 @@
         "position": "RB",
         "opponent": "@ TB",
         "prob": 54.9,
-        "fair_odds": "-121"
+        "fair_odds": "-122"
       },
       {
         "rank": 8,
@@ -627,8 +627,8 @@
         "team": "DET",
         "position": "RB",
         "opponent": "@ CHI",
-        "prob": 52.8,
-        "fair_odds": "-112"
+        "prob": 52.0,
+        "fair_odds": "-108"
       },
       {
         "rank": 10,
@@ -637,8 +637,8 @@
         "team": "CIN",
         "position": "RB",
         "opponent": "vs BAL",
-        "prob": 52.5,
-        "fair_odds": "-111"
+        "prob": 52.0,
+        "fair_odds": "-108"
       }
     ]
   }
