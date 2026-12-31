@@ -537,7 +537,7 @@
   },
   "17": {
     "model_version": "V5 (Shrunk matchup + position-prior shares + complete-week tracker)",
-    "captured_at": "2026-12-30 23:39 UTC",
+    "captured_at": "2026-12-31 06:27 UTC",
     "locked": false,
     "picks": [
       {
@@ -587,8 +587,8 @@
         "team": "LV",
         "position": "RB",
         "opponent": "@ ARI",
-        "prob": 56.6,
-        "fair_odds": "-131"
+        "prob": 56.9,
+        "fair_odds": "-132"
       },
       {
         "rank": 6,
