@@ -538,7 +538,7 @@
   "17": {
     "model_version": "V5 (Shrunk matchup + position-prior shares + complete-week tracker)",
     "captured_at": "2026-12-31 23:38 UTC",
-    "locked": false,
+    "locked": true,
     "picks": [
       {
         "rank": 1,
