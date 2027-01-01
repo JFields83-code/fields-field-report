@@ -6,7 +6,7 @@
   "games_final": 1,
   "games_total": 16,
   "rolling_window_games": 5,
-  "generated_at": "2027-01-01 15:30 UTC",
+  "generated_at": "2027-01-01 17:28 UTC",
   "accuracy": {
     "evaluated_weeks": [
       1,
@@ -1796,7 +1796,7 @@
       "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/syspis1mntov9kgspb7r",
       "implied_team_pts": 25.5,
       "expected_tds": 0.81,
-      "attd_probability": 55.6,
+      "attd_probability": 55.5,
       "fair_odds": "-125",
       "metrics": {
         "inside_5_opps": 3,
@@ -1826,7 +1826,7 @@
       "implied_team_pts": 21.0,
       "expected_tds": 0.8,
       "attd_probability": 55.3,
-      "fair_odds": "-124",
+      "fair_odds": "-123",
       "metrics": {
         "inside_5_opps": 14,
         "inside_5_share_pct": 56.0,
@@ -1883,7 +1883,7 @@
       "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/vk6nruaqdewdglofcwwg",
       "implied_team_pts": 25.5,
       "expected_tds": 0.78,
-      "attd_probability": 54.2,
+      "attd_probability": 54.1,
       "fair_odds": "-118",
       "metrics": {
         "inside_5_opps": 6,
@@ -1969,9 +1969,9 @@
       "scored_td": false,
       "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/xvwroirev2kie6oiphtz",
       "implied_team_pts": 28.2,
-      "expected_tds": 0.72,
-      "attd_probability": 51.2,
-      "fair_odds": "-105",
+      "expected_tds": 0.73,
+      "attd_probability": 51.6,
+      "fair_odds": "-107",
       "metrics": {
         "inside_5_opps": 9,
         "inside_5_share_pct": 33.3,
@@ -2088,7 +2088,7 @@
       "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/syspis1mntov9kgspb7r",
       "implied_team_pts": 25.5,
       "expected_tds": 0.81,
-      "attd_probability": 55.6,
+      "attd_probability": 55.5,
       "fair_odds": "-125",
       "metrics": {
         "inside_5_opps": 3,
@@ -2118,7 +2118,7 @@
       "implied_team_pts": 21.0,
       "expected_tds": 0.8,
       "attd_probability": 55.3,
-      "fair_odds": "-124",
+      "fair_odds": "-123",
       "metrics": {
         "inside_5_opps": 14,
         "inside_5_share_pct": 56.0,
@@ -2175,7 +2175,7 @@
       "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/vk6nruaqdewdglofcwwg",
       "implied_team_pts": 25.5,
       "expected_tds": 0.78,
-      "attd_probability": 54.2,
+      "attd_probability": 54.1,
       "fair_odds": "-118",
       "metrics": {
         "inside_5_opps": 6,
@@ -2261,9 +2261,9 @@
       "scored_td": false,
       "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/xvwroirev2kie6oiphtz",
       "implied_team_pts": 28.2,
-      "expected_tds": 0.72,
-      "attd_probability": 51.2,
-      "fair_odds": "-105",
+      "expected_tds": 0.73,
+      "attd_probability": 51.6,
+      "fair_odds": "-107",
       "metrics": {
         "inside_5_opps": 9,
         "inside_5_share_pct": 33.3,
@@ -2405,10 +2405,10 @@
       "actual_tds": 0,
       "scored_td": false,
       "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/uceokxeo0uqrqms3e3vl",
-      "implied_team_pts": 22.0,
-      "expected_tds": 0.62,
-      "attd_probability": 46.2,
-      "fair_odds": "+117",
+      "implied_team_pts": 22.5,
+      "expected_tds": 0.63,
+      "attd_probability": 46.8,
+      "fair_odds": "+114",
       "metrics": {
         "inside_5_opps": 3,
         "inside_5_share_pct": 23.1,
@@ -2582,7 +2582,7 @@
       "implied_team_pts": 18.0,
       "expected_tds": 0.58,
       "attd_probability": 43.8,
-      "fair_odds": "+128",
+      "fair_odds": "+129",
       "metrics": {
         "inside_5_opps": 6,
         "inside_5_share_pct": 33.3,
@@ -2610,7 +2610,7 @@
       "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/x9dlpy3i5fciajd4w9ij",
       "implied_team_pts": 18.0,
       "expected_tds": 0.54,
-      "attd_probability": 42.0,
+      "attd_probability": 41.9,
       "fair_odds": "+138",
       "metrics": {
         "inside_5_opps": 3,
@@ -2667,9 +2667,9 @@
       "scored_td": false,
       "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/mbblzwtynxr15ovzkevi",
       "implied_team_pts": 28.2,
-      "expected_tds": 0.53,
-      "attd_probability": 41.2,
-      "fair_odds": "+143",
+      "expected_tds": 0.54,
+      "attd_probability": 41.6,
+      "fair_odds": "+141",
       "metrics": {
         "inside_5_opps": 3,
         "inside_5_share_pct": 11.1,
@@ -2714,6 +2714,35 @@
     {
       "rank": 24,
       "week": 17,
+      "player_id": "00-0040583",
+      "name": "Woody Marks",
+      "position": "RB",
+      "team": "HOU",
+      "opponent": "@ GB",
+      "game_status": "Upcoming",
+      "game_score": null,
+      "actual_tds": 0,
+      "scored_td": false,
+      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ksk0fjj4bl9jvfh2s0rm",
+      "implied_team_pts": 19.0,
+      "expected_tds": 0.51,
+      "attd_probability": 40.1,
+      "fair_odds": "+149",
+      "metrics": {
+        "inside_5_opps": 3,
+        "inside_5_share_pct": 27.3,
+        "rz_opps": 9,
+        "rz_share_pct": 23.1,
+        "ez_targets": 1,
+        "ez_share_pct": 5.6,
+        "matchup_mult": 1.1,
+        "recent_tds": 0,
+        "games_sampled": 5
+      }
+    },
+    {
+      "rank": 25,
+      "week": 17,
       "player_id": "00-0037228",
       "name": "Jaylen Warren",
       "position": "RB",
@@ -2741,7 +2770,7 @@
       }
     },
     {
-      "rank": 25,
+      "rank": 26,
       "week": 17,
       "player_id": "00-0036223",
       "name": "Jonathan Taylor",
@@ -2770,35 +2799,6 @@
       }
     },
     {
-      "rank": 26,
-      "week": 17,
-      "player_id": "00-0040583",
-      "name": "Woody Marks",
-      "position": "RB",
-      "team": "HOU",
-      "opponent": "@ GB",
-      "game_status": "Upcoming",
-      "game_score": null,
-      "actual_tds": 0,
-      "scored_td": false,
-      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ksk0fjj4bl9jvfh2s0rm",
-      "implied_team_pts": 18.5,
-      "expected_tds": 0.5,
-      "attd_probability": 39.4,
-      "fair_odds": "+154",
-      "metrics": {
-        "inside_5_opps": 3,
-        "inside_5_share_pct": 27.3,
-        "rz_opps": 9,
-        "rz_share_pct": 23.1,
-        "ez_targets": 1,
-        "ez_share_pct": 5.6,
-        "matchup_mult": 1.1,
-        "recent_tds": 0,
-        "games_sampled": 5
-      }
-    },
-    {
       "rank": 27,
       "week": 17,
       "player_id": "00-0037247",
@@ -2813,8 +2813,8 @@
       "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/cbpyykoguf7rsxezqzvk",
       "implied_team_pts": 28.2,
       "expected_tds": 0.5,
-      "attd_probability": 39.3,
-      "fair_odds": "+154",
+      "attd_probability": 39.6,
+      "fair_odds": "+152",
       "metrics": {
         "inside_5_opps": 1,
         "inside_5_share_pct": 3.7,
@@ -2872,7 +2872,7 @@
       "implied_team_pts": 25.2,
       "expected_tds": 0.48,
       "attd_probability": 38.1,
-      "fair_odds": "+163",
+      "fair_odds": "+162",
       "metrics": {
         "inside_5_opps": 1,
         "inside_5_share_pct": 7.1,
@@ -2900,7 +2900,7 @@
       "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/tch3y6jlj7khvyi9jg0c",
       "implied_team_pts": 31.5,
       "expected_tds": 0.46,
-      "attd_probability": 37.2,
+      "attd_probability": 37.1,
       "fair_odds": "+169",
       "metrics": {
         "inside_5_opps": 1,
@@ -2929,7 +2929,7 @@
       "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/psasp10nn5pcvkli9kil",
       "implied_team_pts": 21.0,
       "expected_tds": 0.46,
-      "attd_probability": 36.9,
+      "attd_probability": 37.0,
       "fair_odds": "+171",
       "metrics": {
         "inside_5_opps": 2,
@@ -3133,7 +3133,7 @@
       "implied_team_pts": 21.0,
       "expected_tds": 0.42,
       "attd_probability": 34.4,
-      "fair_odds": "+190",
+      "fair_odds": "+191",
       "metrics": {
         "inside_5_opps": 3,
         "inside_5_share_pct": 15.0,
@@ -3481,7 +3481,7 @@
       "implied_team_pts": 27.8,
       "expected_tds": 0.39,
       "attd_probability": 32.2,
-      "fair_odds": "+210",
+      "fair_odds": "+211",
       "metrics": {
         "inside_5_opps": 1,
         "inside_5_share_pct": 5.9,
@@ -3567,7 +3567,7 @@
       "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/fxublmpnxx9uggsddwik",
       "implied_team_pts": 24.0,
       "expected_tds": 0.37,
-      "attd_probability": 31.2,
+      "attd_probability": 31.3,
       "fair_odds": "+220",
       "metrics": {
         "inside_5_opps": 1,
@@ -3583,6 +3583,35 @@
     },
     {
       "rank": 54,
+      "week": 17,
+      "player_id": "00-0038124",
+      "name": "Christian Watson",
+      "position": "WR",
+      "team": "GB",
+      "opponent": "vs HOU",
+      "game_status": "Upcoming",
+      "game_score": null,
+      "actual_tds": 0,
+      "scored_td": false,
+      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/tumeg4d32sirkab2xzu5",
+      "implied_team_pts": 22.5,
+      "expected_tds": 0.37,
+      "attd_probability": 31.1,
+      "fair_odds": "+221",
+      "metrics": {
+        "inside_5_opps": 1,
+        "inside_5_share_pct": 7.7,
+        "rz_opps": 5,
+        "rz_share_pct": 9.3,
+        "ez_targets": 3,
+        "ez_share_pct": 16.7,
+        "matchup_mult": 0.9,
+        "recent_tds": 4,
+        "games_sampled": 5
+      }
+    },
+    {
+      "rank": 55,
       "week": 17,
       "player_id": "00-0040134",
       "name": "Pat Bryant",
@@ -3611,7 +3640,7 @@
       }
     },
     {
-      "rank": 55,
+      "rank": 56,
       "week": 17,
       "player_id": "00-0038933",
       "name": "Dalton Kincaid",
@@ -3636,35 +3665,6 @@
         "ez_share_pct": 9.1,
         "matchup_mult": 1.09,
         "recent_tds": 2,
-        "games_sampled": 5
-      }
-    },
-    {
-      "rank": 56,
-      "week": 17,
-      "player_id": "00-0038124",
-      "name": "Christian Watson",
-      "position": "WR",
-      "team": "GB",
-      "opponent": "vs HOU",
-      "game_status": "Upcoming",
-      "game_score": null,
-      "actual_tds": 0,
-      "scored_td": false,
-      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/tumeg4d32sirkab2xzu5",
-      "implied_team_pts": 22.0,
-      "expected_tds": 0.37,
-      "attd_probability": 30.7,
-      "fair_odds": "+226",
-      "metrics": {
-        "inside_5_opps": 1,
-        "inside_5_share_pct": 7.7,
-        "rz_opps": 5,
-        "rz_share_pct": 9.3,
-        "ez_targets": 3,
-        "ez_share_pct": 16.7,
-        "matchup_mult": 0.9,
-        "recent_tds": 4,
         "games_sampled": 5
       }
     },
@@ -3729,35 +3729,6 @@
     {
       "rank": 59,
       "week": 17,
-      "player_id": "00-0036963",
-      "name": "Amon-Ra St. Brown",
-      "position": "WR",
-      "team": "DET",
-      "opponent": "@ CHI",
-      "game_status": "Upcoming",
-      "game_score": null,
-      "actual_tds": 0,
-      "scored_td": false,
-      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/fd8nwhm6pvxfyzphzl6i",
-      "implied_team_pts": 21.8,
-      "expected_tds": 0.36,
-      "attd_probability": 30.4,
-      "fair_odds": "+229",
-      "metrics": {
-        "inside_5_opps": 2,
-        "inside_5_share_pct": 11.8,
-        "rz_opps": 6,
-        "rz_share_pct": 10.2,
-        "ez_targets": 2,
-        "ez_share_pct": 11.8,
-        "matchup_mult": 0.92,
-        "recent_tds": 1,
-        "games_sampled": 5
-      }
-    },
-    {
-      "rank": 60,
-      "week": 17,
       "player_id": "00-0035229",
       "name": "T.J. Hockenson",
       "position": "TE",
@@ -3781,6 +3752,35 @@
         "ez_share_pct": 13.3,
         "matchup_mult": 1.05,
         "recent_tds": 2,
+        "games_sampled": 5
+      }
+    },
+    {
+      "rank": 60,
+      "week": 17,
+      "player_id": "00-0036963",
+      "name": "Amon-Ra St. Brown",
+      "position": "WR",
+      "team": "DET",
+      "opponent": "@ CHI",
+      "game_status": "Upcoming",
+      "game_score": null,
+      "actual_tds": 0,
+      "scored_td": false,
+      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/fd8nwhm6pvxfyzphzl6i",
+      "implied_team_pts": 21.8,
+      "expected_tds": 0.36,
+      "attd_probability": 30.4,
+      "fair_odds": "+229",
+      "metrics": {
+        "inside_5_opps": 2,
+        "inside_5_share_pct": 11.8,
+        "rz_opps": 6,
+        "rz_share_pct": 10.2,
+        "ez_targets": 2,
+        "ez_share_pct": 11.8,
+        "matchup_mult": 0.92,
+        "recent_tds": 1,
         "games_sampled": 5
       }
     },
@@ -4176,7 +4176,7 @@
       "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/k724kq3hyv7jc0y9s03x",
       "implied_team_pts": 11.5,
       "expected_tds": 0.32,
-      "attd_probability": 27.1,
+      "attd_probability": 27.0,
       "fair_odds": "+270",
       "metrics": {
         "inside_5_opps": 0,
@@ -4350,7 +4350,7 @@
       "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/evzxqxsyr1m3ohchqcan",
       "implied_team_pts": 24.0,
       "expected_tds": 0.3,
-      "attd_probability": 26.2,
+      "attd_probability": 26.1,
       "fair_odds": "+282",
       "metrics": {
         "inside_5_opps": 0,
@@ -4366,6 +4366,35 @@
     },
     {
       "rank": 81,
+      "week": 17,
+      "player_id": "00-0039793",
+      "name": "AJ Barner",
+      "position": "TE",
+      "team": "SEA",
+      "opponent": "@ CAR",
+      "game_status": "Upcoming",
+      "game_score": null,
+      "actual_tds": 0,
+      "scored_td": false,
+      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/i0esiguve9if4ts5mm1q",
+      "implied_team_pts": 24.5,
+      "expected_tds": 0.3,
+      "attd_probability": 25.8,
+      "fair_odds": "+287",
+      "metrics": {
+        "inside_5_opps": 4,
+        "inside_5_share_pct": 21.1,
+        "rz_opps": 5,
+        "rz_share_pct": 7.7,
+        "ez_targets": 0,
+        "ez_share_pct": 0.0,
+        "matchup_mult": 0.94,
+        "recent_tds": 3,
+        "games_sampled": 5
+      }
+    },
+    {
+      "rank": 82,
       "week": 17,
       "player_id": "00-0038951",
       "name": "Sean Tucker",
@@ -4394,35 +4423,6 @@
       }
     },
     {
-      "rank": 82,
-      "week": 17,
-      "player_id": "00-0039793",
-      "name": "AJ Barner",
-      "position": "TE",
-      "team": "SEA",
-      "opponent": "@ CAR",
-      "game_status": "Upcoming",
-      "game_score": null,
-      "actual_tds": 0,
-      "scored_td": false,
-      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/i0esiguve9if4ts5mm1q",
-      "implied_team_pts": 24.5,
-      "expected_tds": 0.3,
-      "attd_probability": 25.8,
-      "fair_odds": "+288",
-      "metrics": {
-        "inside_5_opps": 4,
-        "inside_5_share_pct": 21.1,
-        "rz_opps": 5,
-        "rz_share_pct": 7.7,
-        "ez_targets": 0,
-        "ez_share_pct": 0.0,
-        "matchup_mult": 0.94,
-        "recent_tds": 3,
-        "games_sampled": 5
-      }
-    },
-    {
       "rank": 83,
       "week": 17,
       "player_id": "00-0033077",
@@ -4437,8 +4437,8 @@
       "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/yvscmqq1qki8zfsemmcd",
       "implied_team_pts": 28.2,
       "expected_tds": 0.29,
-      "attd_probability": 25.0,
-      "fair_odds": "+300",
+      "attd_probability": 25.3,
+      "fair_odds": "+294",
       "metrics": {
         "inside_5_opps": 5,
         "inside_5_share_pct": 18.5,
@@ -4454,6 +4454,35 @@
     {
       "rank": 84,
       "week": 17,
+      "player_id": "00-0040667",
+      "name": "Matthew Golden",
+      "position": "WR",
+      "team": "GB",
+      "opponent": "vs HOU",
+      "game_status": "Upcoming",
+      "game_score": null,
+      "actual_tds": 0,
+      "scored_td": false,
+      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/dbjki6b0swksr7mk17wk",
+      "implied_team_pts": 22.5,
+      "expected_tds": 0.29,
+      "attd_probability": 25.2,
+      "fair_odds": "+297",
+      "metrics": {
+        "inside_5_opps": 0,
+        "inside_5_share_pct": 0.0,
+        "rz_opps": 4,
+        "rz_share_pct": 7.4,
+        "ez_targets": 3,
+        "ez_share_pct": 16.7,
+        "matchup_mult": 0.9,
+        "recent_tds": 4,
+        "games_sampled": 5
+      }
+    },
+    {
+      "rank": 85,
+      "week": 17,
       "player_id": "00-0038997",
       "name": "Josh Downs",
       "position": "WR",
@@ -4467,7 +4496,7 @@
       "implied_team_pts": 25.5,
       "expected_tds": 0.29,
       "attd_probability": 25.0,
-      "fair_odds": "+300",
+      "fair_odds": "+301",
       "metrics": {
         "inside_5_opps": 1,
         "inside_5_share_pct": 5.6,
@@ -4481,7 +4510,36 @@
       }
     },
     {
-      "rank": 85,
+      "rank": 86,
+      "week": 17,
+      "player_id": "00-0036554",
+      "name": "Nico Collins",
+      "position": "WR",
+      "team": "HOU",
+      "opponent": "@ GB",
+      "game_status": "Upcoming",
+      "game_score": null,
+      "actual_tds": 0,
+      "scored_td": false,
+      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/pyevyueqikk1vbkh9ju1",
+      "implied_team_pts": 19.0,
+      "expected_tds": 0.29,
+      "attd_probability": 24.9,
+      "fair_odds": "+302",
+      "metrics": {
+        "inside_5_opps": 0,
+        "inside_5_share_pct": 0.0,
+        "rz_opps": 4,
+        "rz_share_pct": 10.3,
+        "ez_targets": 1,
+        "ez_share_pct": 5.6,
+        "matchup_mult": 1.05,
+        "recent_tds": 0,
+        "games_sampled": 5
+      }
+    },
+    {
+      "rank": 87,
       "week": 17,
       "player_id": "00-0041013",
       "name": "Emmett Johnson",
@@ -4510,7 +4568,7 @@
       }
     },
     {
-      "rank": 86,
+      "rank": 88,
       "week": 17,
       "player_id": "00-0041029",
       "name": "Jordyn Tyson",
@@ -4539,36 +4597,7 @@
       }
     },
     {
-      "rank": 87,
-      "week": 17,
-      "player_id": "00-0040667",
-      "name": "Matthew Golden",
-      "position": "WR",
-      "team": "GB",
-      "opponent": "vs HOU",
-      "game_status": "Upcoming",
-      "game_score": null,
-      "actual_tds": 0,
-      "scored_td": false,
-      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/dbjki6b0swksr7mk17wk",
-      "implied_team_pts": 22.0,
-      "expected_tds": 0.28,
-      "attd_probability": 24.8,
-      "fair_odds": "+304",
-      "metrics": {
-        "inside_5_opps": 0,
-        "inside_5_share_pct": 0.0,
-        "rz_opps": 4,
-        "rz_share_pct": 7.4,
-        "ez_targets": 3,
-        "ez_share_pct": 16.7,
-        "matchup_mult": 0.9,
-        "recent_tds": 4,
-        "games_sampled": 5
-      }
-    },
-    {
-      "rank": 88,
+      "rank": 89,
       "week": 17,
       "player_id": "00-0036970",
       "name": "Kyle Pitts",
@@ -4583,7 +4612,7 @@
       "implied_team_pts": 21.5,
       "expected_tds": 0.28,
       "attd_probability": 24.6,
-      "fair_odds": "+307",
+      "fair_odds": "+306",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -4597,7 +4626,7 @@
       }
     },
     {
-      "rank": 89,
+      "rank": 90,
       "week": 17,
       "player_id": "00-0036410",
       "name": "Tee Higgins",
@@ -4622,35 +4651,6 @@
         "ez_share_pct": 12.0,
         "matchup_mult": 1.0,
         "recent_tds": 2,
-        "games_sampled": 5
-      }
-    },
-    {
-      "rank": 90,
-      "week": 17,
-      "player_id": "00-0036554",
-      "name": "Nico Collins",
-      "position": "WR",
-      "team": "HOU",
-      "opponent": "@ GB",
-      "game_status": "Upcoming",
-      "game_score": null,
-      "actual_tds": 0,
-      "scored_td": false,
-      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/pyevyueqikk1vbkh9ju1",
-      "implied_team_pts": 18.5,
-      "expected_tds": 0.28,
-      "attd_probability": 24.4,
-      "fair_odds": "+309",
-      "metrics": {
-        "inside_5_opps": 0,
-        "inside_5_share_pct": 0.0,
-        "rz_opps": 4,
-        "rz_share_pct": 10.3,
-        "ez_targets": 1,
-        "ez_share_pct": 5.6,
-        "matchup_mult": 1.05,
-        "recent_tds": 0,
         "games_sampled": 5
       }
     },
@@ -4728,7 +4728,7 @@
       "implied_team_pts": 21.0,
       "expected_tds": 0.27,
       "attd_probability": 23.8,
-      "fair_odds": "+320",
+      "fair_odds": "+321",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -4813,7 +4813,7 @@
       "scored_td": false,
       "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/xti3pek6rmojqchakxpy",
       "implied_team_pts": 22.0,
-      "expected_tds": 0.27,
+      "expected_tds": 0.26,
       "attd_probability": 23.3,
       "fair_odds": "+330",
       "metrics": {
@@ -4830,6 +4830,64 @@
     },
     {
       "rank": 97,
+      "week": 17,
+      "player_id": "00-0039849",
+      "name": "Marvin Harrison Jr.",
+      "position": "WR",
+      "team": "HOU",
+      "opponent": "@ GB",
+      "game_status": "Upcoming",
+      "game_score": null,
+      "actual_tds": 0,
+      "scored_td": false,
+      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/hwpoo1icpnh8emjvqaii",
+      "implied_team_pts": 19.0,
+      "expected_tds": 0.26,
+      "attd_probability": 23.3,
+      "fair_odds": "+330",
+      "metrics": {
+        "inside_5_opps": 0,
+        "inside_5_share_pct": 0.0,
+        "rz_opps": 2,
+        "rz_share_pct": 5.1,
+        "ez_targets": 4,
+        "ez_share_pct": 22.2,
+        "matchup_mult": 1.05,
+        "recent_tds": 3,
+        "games_sampled": 5
+      }
+    },
+    {
+      "rank": 98,
+      "week": 17,
+      "player_id": "00-0040009",
+      "name": "Savion Williams",
+      "position": "WR",
+      "team": "GB",
+      "opponent": "vs HOU",
+      "game_status": "Upcoming",
+      "game_score": null,
+      "actual_tds": 0,
+      "scored_td": false,
+      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/snmedlu4ra62snufe1qg",
+      "implied_team_pts": 22.5,
+      "expected_tds": 0.26,
+      "attd_probability": 23.3,
+      "fair_odds": "+330",
+      "metrics": {
+        "inside_5_opps": 0,
+        "inside_5_share_pct": 0.0,
+        "rz_opps": 2,
+        "rz_share_pct": 3.7,
+        "ez_targets": 2,
+        "ez_share_pct": 11.1,
+        "matchup_mult": 0.9,
+        "recent_tds": 1,
+        "games_sampled": 5
+      }
+    },
+    {
+      "rank": 99,
       "week": 17,
       "player_id": "00-0041562",
       "name": "Fernando Mendoza",
@@ -4858,7 +4916,7 @@
       }
     },
     {
-      "rank": 98,
+      "rank": 100,
       "week": 17,
       "player_id": "00-0031408",
       "name": "Mike Evans",
@@ -4873,7 +4931,7 @@
       "implied_team_pts": 27.0,
       "expected_tds": 0.26,
       "attd_probability": 23.1,
-      "fair_odds": "+333",
+      "fair_odds": "+334",
       "metrics": {
         "inside_5_opps": 1,
         "inside_5_share_pct": 3.8,
@@ -4887,36 +4945,7 @@
       }
     },
     {
-      "rank": 99,
-      "week": 17,
-      "player_id": "00-0040009",
-      "name": "Savion Williams",
-      "position": "WR",
-      "team": "GB",
-      "opponent": "vs HOU",
-      "game_status": "Upcoming",
-      "game_score": null,
-      "actual_tds": 0,
-      "scored_td": false,
-      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/snmedlu4ra62snufe1qg",
-      "implied_team_pts": 22.0,
-      "expected_tds": 0.26,
-      "attd_probability": 22.9,
-      "fair_odds": "+337",
-      "metrics": {
-        "inside_5_opps": 0,
-        "inside_5_share_pct": 0.0,
-        "rz_opps": 2,
-        "rz_share_pct": 3.7,
-        "ez_targets": 2,
-        "ez_share_pct": 11.1,
-        "matchup_mult": 0.9,
-        "recent_tds": 1,
-        "games_sampled": 5
-      }
-    },
-    {
-      "rank": 100,
+      "rank": 101,
       "week": 17,
       "player_id": "00-0036613",
       "name": "Jaylen Waddle",
@@ -4941,35 +4970,6 @@
         "ez_share_pct": 10.0,
         "matchup_mult": 0.92,
         "recent_tds": 1,
-        "games_sampled": 5
-      }
-    },
-    {
-      "rank": 101,
-      "week": 17,
-      "player_id": "00-0039849",
-      "name": "Marvin Harrison Jr.",
-      "position": "WR",
-      "team": "HOU",
-      "opponent": "@ GB",
-      "game_status": "Upcoming",
-      "game_score": null,
-      "actual_tds": 0,
-      "scored_td": false,
-      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/hwpoo1icpnh8emjvqaii",
-      "implied_team_pts": 18.5,
-      "expected_tds": 0.26,
-      "attd_probability": 22.8,
-      "fair_odds": "+338",
-      "metrics": {
-        "inside_5_opps": 0,
-        "inside_5_share_pct": 0.0,
-        "rz_opps": 2,
-        "rz_share_pct": 5.1,
-        "ez_targets": 4,
-        "ez_share_pct": 22.2,
-        "matchup_mult": 1.05,
-        "recent_tds": 3,
         "games_sampled": 5
       }
     },
@@ -5150,6 +5150,35 @@
     {
       "rank": 108,
       "week": 17,
+      "player_id": "00-0038618",
+      "name": "Xavier Hutchinson",
+      "position": "WR",
+      "team": "HOU",
+      "opponent": "@ GB",
+      "game_status": "Upcoming",
+      "game_score": null,
+      "actual_tds": 0,
+      "scored_td": false,
+      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ozdgoi4ync5i38s1fpb7",
+      "implied_team_pts": 19.0,
+      "expected_tds": 0.25,
+      "attd_probability": 22.1,
+      "fair_odds": "+352",
+      "metrics": {
+        "inside_5_opps": 0,
+        "inside_5_share_pct": 0.0,
+        "rz_opps": 3,
+        "rz_share_pct": 7.7,
+        "ez_targets": 0,
+        "ez_share_pct": 0.0,
+        "matchup_mult": 1.05,
+        "recent_tds": 1,
+        "games_sampled": 5
+      }
+    },
+    {
+      "rank": 109,
+      "week": 17,
       "player_id": "00-0033908",
       "name": "Cooper Kupp",
       "position": "WR",
@@ -5173,35 +5202,6 @@
         "ez_share_pct": 14.3,
         "matchup_mult": 0.94,
         "recent_tds": 3,
-        "games_sampled": 5
-      }
-    },
-    {
-      "rank": 109,
-      "week": 17,
-      "player_id": "00-0041100",
-      "name": "Josh Cameron",
-      "position": "WR",
-      "team": "JAX",
-      "opponent": "vs WAS",
-      "game_status": "Upcoming",
-      "game_score": null,
-      "actual_tds": 0,
-      "scored_td": false,
-      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/jwb3wyhoqqq52mfiyxxc",
-      "implied_team_pts": 25.0,
-      "expected_tds": 0.25,
-      "attd_probability": 21.9,
-      "fair_odds": "+356",
-      "metrics": {
-        "inside_5_opps": 1,
-        "inside_5_share_pct": 4.8,
-        "rz_opps": 3,
-        "rz_share_pct": 4.7,
-        "ez_targets": 1,
-        "ez_share_pct": 5.3,
-        "matchup_mult": 1.1,
-        "recent_tds": 0,
         "games_sampled": 5
       }
     },
@@ -5237,6 +5237,35 @@
     {
       "rank": 111,
       "week": 17,
+      "player_id": "00-0041100",
+      "name": "Josh Cameron",
+      "position": "WR",
+      "team": "JAX",
+      "opponent": "vs WAS",
+      "game_status": "Upcoming",
+      "game_score": null,
+      "actual_tds": 0,
+      "scored_td": false,
+      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/jwb3wyhoqqq52mfiyxxc",
+      "implied_team_pts": 25.0,
+      "expected_tds": 0.25,
+      "attd_probability": 21.9,
+      "fair_odds": "+356",
+      "metrics": {
+        "inside_5_opps": 1,
+        "inside_5_share_pct": 4.8,
+        "rz_opps": 3,
+        "rz_share_pct": 4.7,
+        "ez_targets": 1,
+        "ez_share_pct": 5.3,
+        "matchup_mult": 1.1,
+        "recent_tds": 0,
+        "games_sampled": 5
+      }
+    },
+    {
+      "rank": 112,
+      "week": 17,
       "player_id": "00-0036646",
       "name": "Simi Fehoko",
       "position": "WR",
@@ -5264,7 +5293,7 @@
       }
     },
     {
-      "rank": 112,
+      "rank": 113,
       "week": 17,
       "player_id": "00-0040730",
       "name": "RJ Harvey",
@@ -5293,7 +5322,7 @@
       }
     },
     {
-      "rank": 113,
+      "rank": 114,
       "week": 17,
       "player_id": "00-0040129",
       "name": "Emeka Egbuka",
@@ -5318,35 +5347,6 @@
         "ez_share_pct": 15.0,
         "matchup_mult": 0.94,
         "recent_tds": 2,
-        "games_sampled": 5
-      }
-    },
-    {
-      "rank": 114,
-      "week": 17,
-      "player_id": "00-0038618",
-      "name": "Xavier Hutchinson",
-      "position": "WR",
-      "team": "HOU",
-      "opponent": "@ GB",
-      "game_status": "Upcoming",
-      "game_score": null,
-      "actual_tds": 0,
-      "scored_td": false,
-      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ozdgoi4ync5i38s1fpb7",
-      "implied_team_pts": 18.5,
-      "expected_tds": 0.24,
-      "attd_probability": 21.7,
-      "fair_odds": "+360",
-      "metrics": {
-        "inside_5_opps": 0,
-        "inside_5_share_pct": 0.0,
-        "rz_opps": 3,
-        "rz_share_pct": 7.7,
-        "ez_targets": 0,
-        "ez_share_pct": 0.0,
-        "matchup_mult": 1.05,
-        "recent_tds": 1,
         "games_sampled": 5
       }
     },
@@ -5424,7 +5424,7 @@
       "implied_team_pts": 18.0,
       "expected_tds": 0.24,
       "attd_probability": 21.3,
-      "fair_odds": "+368",
+      "fair_odds": "+369",
       "metrics": {
         "inside_5_opps": 1,
         "inside_5_share_pct": 5.6,
@@ -5453,7 +5453,7 @@
       "implied_team_pts": 18.0,
       "expected_tds": 0.24,
       "attd_probability": 21.3,
-      "fair_odds": "+370",
+      "fair_odds": "+369",
       "metrics": {
         "inside_5_opps": 1,
         "inside_5_share_pct": 9.1,
@@ -5481,7 +5481,7 @@
       "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ty8e8iasniuuhto6qfdx",
       "implied_team_pts": 21.0,
       "expected_tds": 0.24,
-      "attd_probability": 21.3,
+      "attd_probability": 21.2,
       "fair_odds": "+371",
       "metrics": {
         "inside_5_opps": 0,
@@ -5510,7 +5510,7 @@
       "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/h0ds6lir4svszjcpc3hr",
       "implied_team_pts": 14.0,
       "expected_tds": 0.24,
-      "attd_probability": 21.2,
+      "attd_probability": 21.1,
       "fair_odds": "+373",
       "metrics": {
         "inside_5_opps": 0,
@@ -5568,7 +5568,7 @@
       "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/qsyrgtfjj06wryahnxc9",
       "implied_team_pts": 22.0,
       "expected_tds": 0.24,
-      "attd_probability": 20.9,
+      "attd_probability": 21.0,
       "fair_odds": "+377",
       "metrics": {
         "inside_5_opps": 1,
@@ -5584,6 +5584,35 @@
     },
     {
       "rank": 123,
+      "week": 17,
+      "player_id": "00-0034383",
+      "name": "Dalton Schultz",
+      "position": "TE",
+      "team": "HOU",
+      "opponent": "@ GB",
+      "game_status": "Upcoming",
+      "game_score": null,
+      "actual_tds": 0,
+      "scored_td": false,
+      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/hikxxqqislrmtqirbua5",
+      "implied_team_pts": 19.0,
+      "expected_tds": 0.23,
+      "attd_probability": 20.9,
+      "fair_odds": "+380",
+      "metrics": {
+        "inside_5_opps": 1,
+        "inside_5_share_pct": 9.1,
+        "rz_opps": 3,
+        "rz_share_pct": 7.7,
+        "ez_targets": 2,
+        "ez_share_pct": 11.1,
+        "matchup_mult": 1.05,
+        "recent_tds": 1,
+        "games_sampled": 5
+      }
+    },
+    {
+      "rank": 124,
       "week": 17,
       "player_id": "00-0033555",
       "name": "Mack Hollins",
@@ -5612,7 +5641,7 @@
       }
     },
     {
-      "rank": 124,
+      "rank": 125,
       "week": 17,
       "player_id": "00-0040867",
       "name": "Makai Lemon",
@@ -5627,7 +5656,7 @@
       "implied_team_pts": 11.5,
       "expected_tds": 0.23,
       "attd_probability": 20.7,
-      "fair_odds": "+382",
+      "fair_odds": "+383",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -5641,7 +5670,7 @@
       }
     },
     {
-      "rank": 125,
+      "rank": 126,
       "week": 17,
       "player_id": "00-0041044",
       "name": "Zachariah Branch",
@@ -5670,35 +5699,6 @@
       }
     },
     {
-      "rank": 126,
-      "week": 17,
-      "player_id": "00-0034383",
-      "name": "Dalton Schultz",
-      "position": "TE",
-      "team": "HOU",
-      "opponent": "@ GB",
-      "game_status": "Upcoming",
-      "game_score": null,
-      "actual_tds": 0,
-      "scored_td": false,
-      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/hikxxqqislrmtqirbua5",
-      "implied_team_pts": 18.5,
-      "expected_tds": 0.23,
-      "attd_probability": 20.4,
-      "fair_odds": "+390",
-      "metrics": {
-        "inside_5_opps": 1,
-        "inside_5_share_pct": 9.1,
-        "rz_opps": 3,
-        "rz_share_pct": 7.7,
-        "ez_targets": 2,
-        "ez_share_pct": 11.1,
-        "matchup_mult": 1.05,
-        "recent_tds": 1,
-        "games_sampled": 5
-      }
-    },
-    {
       "rank": 127,
       "week": 17,
       "player_id": "00-0039065",
@@ -5713,8 +5713,8 @@
       "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/wxlk7ysg2nfq6h6ntdcu",
       "implied_team_pts": 21.8,
       "expected_tds": 0.23,
-      "attd_probability": 20.3,
-      "fair_odds": "+392",
+      "attd_probability": 20.4,
+      "fair_odds": "+391",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -5743,7 +5743,7 @@
       "implied_team_pts": 25.0,
       "expected_tds": 0.23,
       "attd_probability": 20.3,
-      "fair_odds": "+393",
+      "fair_odds": "+394",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -5887,8 +5887,8 @@
       "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/lxnxhlxnolrx7ybhu5ug",
       "implied_team_pts": 24.0,
       "expected_tds": 0.22,
-      "attd_probability": 19.7,
-      "fair_odds": "+407",
+      "attd_probability": 19.8,
+      "fair_odds": "+406",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -5945,8 +5945,8 @@
       "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/sko2pmuqociwa92ep1ad",
       "implied_team_pts": 28.2,
       "expected_tds": 0.22,
-      "attd_probability": 19.4,
-      "fair_odds": "+417",
+      "attd_probability": 19.6,
+      "fair_odds": "+410",
       "metrics": {
         "inside_5_opps": 2,
         "inside_5_share_pct": 7.4,
@@ -5975,7 +5975,7 @@
       "implied_team_pts": 18.0,
       "expected_tds": 0.21,
       "attd_probability": 19.1,
-      "fair_odds": "+424",
+      "fair_odds": "+423",
       "metrics": {
         "inside_5_opps": 1,
         "inside_5_share_pct": 5.6,
@@ -6004,7 +6004,7 @@
       "implied_team_pts": 18.0,
       "expected_tds": 0.21,
       "attd_probability": 18.9,
-      "fair_odds": "+429",
+      "fair_odds": "+430",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -6033,7 +6033,7 @@
       "implied_team_pts": 24.0,
       "expected_tds": 0.21,
       "attd_probability": 18.8,
-      "fair_odds": "+431",
+      "fair_odds": "+432",
       "metrics": {
         "inside_5_opps": 1,
         "inside_5_share_pct": 6.7,
@@ -6118,9 +6118,9 @@
       "scored_td": false,
       "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/dykckg6we3cnw9yhpggi",
       "implied_team_pts": 31.5,
-      "expected_tds": 0.2,
+      "expected_tds": 0.21,
       "attd_probability": 18.5,
-      "fair_odds": "+440",
+      "fair_odds": "+439",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -6149,7 +6149,7 @@
       "implied_team_pts": 21.0,
       "expected_tds": 0.2,
       "attd_probability": 18.3,
-      "fair_odds": "+446",
+      "fair_odds": "+445",
       "metrics": {
         "inside_5_opps": 1,
         "inside_5_share_pct": 4.0,
@@ -6164,6 +6164,35 @@
     },
     {
       "rank": 143,
+      "week": 17,
+      "player_id": "00-0041558",
+      "name": "Sam Roush",
+      "position": "TE",
+      "team": "CHI",
+      "opponent": "vs DET",
+      "game_status": "Upcoming",
+      "game_score": null,
+      "actual_tds": 0,
+      "scored_td": false,
+      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/gjz1in0tnn9vjssgs762",
+      "implied_team_pts": 27.8,
+      "expected_tds": 0.2,
+      "attd_probability": 18.3,
+      "fair_odds": "+446",
+      "metrics": {
+        "inside_5_opps": 0,
+        "inside_5_share_pct": 0.0,
+        "rz_opps": 0,
+        "rz_share_pct": 0.0,
+        "ez_targets": 0,
+        "ez_share_pct": 0.0,
+        "matchup_mult": 1.1,
+        "recent_tds": 0,
+        "games_sampled": 5
+      }
+    },
+    {
+      "rank": 144,
       "week": 17,
       "player_id": "00-0037157",
       "name": "Bam Knight",
@@ -6184,35 +6213,6 @@
         "inside_5_share_pct": 16.7,
         "rz_opps": 4,
         "rz_share_pct": 8.7,
-        "ez_targets": 0,
-        "ez_share_pct": 0.0,
-        "matchup_mult": 1.1,
-        "recent_tds": 0,
-        "games_sampled": 5
-      }
-    },
-    {
-      "rank": 144,
-      "week": 17,
-      "player_id": "00-0041558",
-      "name": "Sam Roush",
-      "position": "TE",
-      "team": "CHI",
-      "opponent": "vs DET",
-      "game_status": "Upcoming",
-      "game_score": null,
-      "actual_tds": 0,
-      "scored_td": false,
-      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/gjz1in0tnn9vjssgs762",
-      "implied_team_pts": 27.8,
-      "expected_tds": 0.2,
-      "attd_probability": 18.3,
-      "fair_odds": "+448",
-      "metrics": {
-        "inside_5_opps": 0,
-        "inside_5_share_pct": 0.0,
-        "rz_opps": 0,
-        "rz_share_pct": 0.0,
         "ez_targets": 0,
         "ez_share_pct": 0.0,
         "matchup_mult": 1.1,
@@ -6264,8 +6264,8 @@
       "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/pzcez6pi9tpdqkmjjnzk",
       "implied_team_pts": 18.5,
       "expected_tds": 0.2,
-      "attd_probability": 18.1,
-      "fair_odds": "+452",
+      "attd_probability": 18.2,
+      "fair_odds": "+451",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -6323,7 +6323,7 @@
       "implied_team_pts": 18.0,
       "expected_tds": 0.2,
       "attd_probability": 17.8,
-      "fair_odds": "+461",
+      "fair_odds": "+462",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -6339,6 +6339,35 @@
     {
       "rank": 149,
       "week": 17,
+      "player_id": "00-0038977",
+      "name": "Tank Dell",
+      "position": "WR",
+      "team": "HOU",
+      "opponent": "@ GB",
+      "game_status": "Upcoming",
+      "game_score": null,
+      "actual_tds": 0,
+      "scored_td": false,
+      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/nwfuoyhr6o2urgwox2nb",
+      "implied_team_pts": 19.0,
+      "expected_tds": 0.2,
+      "attd_probability": 17.7,
+      "fair_odds": "+464",
+      "metrics": {
+        "inside_5_opps": 0,
+        "inside_5_share_pct": 0.0,
+        "rz_opps": 1,
+        "rz_share_pct": 2.6,
+        "ez_targets": 1,
+        "ez_share_pct": 5.6,
+        "matchup_mult": 1.05,
+        "recent_tds": 0,
+        "games_sampled": 5
+      }
+    },
+    {
+      "rank": 150,
+      "week": 17,
       "player_id": "00-0031588",
       "name": "Stefon Diggs",
       "position": "WR",
@@ -6352,7 +6381,7 @@
       "implied_team_pts": 18.5,
       "expected_tds": 0.19,
       "attd_probability": 17.6,
-      "fair_odds": "+468",
+      "fair_odds": "+469",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -6366,7 +6395,7 @@
       }
     },
     {
-      "rank": 150,
+      "rank": 151,
       "week": 17,
       "player_id": "00-0035021",
       "name": "Ashton Dulin",
@@ -6395,7 +6424,7 @@
       }
     },
     {
-      "rank": 151,
+      "rank": 152,
       "week": 17,
       "player_id": "00-0033873",
       "name": "Patrick Mahomes",
@@ -6424,35 +6453,6 @@
       }
     },
     {
-      "rank": 152,
-      "week": 17,
-      "player_id": "00-0038977",
-      "name": "Tank Dell",
-      "position": "WR",
-      "team": "HOU",
-      "opponent": "@ GB",
-      "game_status": "Upcoming",
-      "game_score": null,
-      "actual_tds": 0,
-      "scored_td": false,
-      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/nwfuoyhr6o2urgwox2nb",
-      "implied_team_pts": 18.5,
-      "expected_tds": 0.19,
-      "attd_probability": 17.4,
-      "fair_odds": "+475",
-      "metrics": {
-        "inside_5_opps": 0,
-        "inside_5_share_pct": 0.0,
-        "rz_opps": 1,
-        "rz_share_pct": 2.6,
-        "ez_targets": 1,
-        "ez_share_pct": 5.6,
-        "matchup_mult": 1.05,
-        "recent_tds": 0,
-        "games_sampled": 5
-      }
-    },
-    {
       "rank": 153,
       "week": 17,
       "player_id": "00-0033110",
@@ -6468,7 +6468,7 @@
       "implied_team_pts": 22.0,
       "expected_tds": 0.19,
       "attd_probability": 17.3,
-      "fair_odds": "+477",
+      "fair_odds": "+476",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -6629,6 +6629,35 @@
     {
       "rank": 159,
       "week": 17,
+      "player_id": "00-0039410",
+      "name": "Ryan Flournoy",
+      "position": "WR",
+      "team": "DAL",
+      "opponent": "vs NYG",
+      "game_status": "Upcoming",
+      "game_score": null,
+      "actual_tds": 0,
+      "scored_td": false,
+      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/tqwq3cgpqu7j9hzoyicx",
+      "implied_team_pts": 28.2,
+      "expected_tds": 0.18,
+      "attd_probability": 16.5,
+      "fair_odds": "+505",
+      "metrics": {
+        "inside_5_opps": 0,
+        "inside_5_share_pct": 0.0,
+        "rz_opps": 3,
+        "rz_share_pct": 4.2,
+        "ez_targets": 1,
+        "ez_share_pct": 4.3,
+        "matchup_mult": 1.1,
+        "recent_tds": 0,
+        "games_sampled": 5
+      }
+    },
+    {
+      "rank": 160,
+      "week": 17,
       "player_id": "00-0033699",
       "name": "Austin Ekeler",
       "position": "RB",
@@ -6656,35 +6685,6 @@
       }
     },
     {
-      "rank": 160,
-      "week": 17,
-      "player_id": "00-0039410",
-      "name": "Ryan Flournoy",
-      "position": "WR",
-      "team": "DAL",
-      "opponent": "vs NYG",
-      "game_status": "Upcoming",
-      "game_score": null,
-      "actual_tds": 0,
-      "scored_td": false,
-      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/tqwq3cgpqu7j9hzoyicx",
-      "implied_team_pts": 28.2,
-      "expected_tds": 0.18,
-      "attd_probability": 16.3,
-      "fair_odds": "+512",
-      "metrics": {
-        "inside_5_opps": 0,
-        "inside_5_share_pct": 0.0,
-        "rz_opps": 3,
-        "rz_share_pct": 4.2,
-        "ez_targets": 1,
-        "ez_share_pct": 4.3,
-        "matchup_mult": 1.1,
-        "recent_tds": 0,
-        "games_sampled": 5
-      }
-    },
-    {
       "rank": 161,
       "week": 17,
       "player_id": "00-0038935",
@@ -6700,7 +6700,7 @@
       "implied_team_pts": 25.0,
       "expected_tds": 0.18,
       "attd_probability": 16.2,
-      "fair_odds": "+519",
+      "fair_odds": "+517",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -6729,7 +6729,7 @@
       "implied_team_pts": 18.0,
       "expected_tds": 0.18,
       "attd_probability": 16.1,
-      "fair_odds": "+521",
+      "fair_odds": "+520",
       "metrics": {
         "inside_5_opps": 1,
         "inside_5_share_pct": 5.9,
@@ -6803,6 +6803,35 @@
     {
       "rank": 165,
       "week": 17,
+      "player_id": "00-0034365",
+      "name": "Ian Thomas",
+      "position": "TE",
+      "team": "LV",
+      "opponent": "@ ARI",
+      "game_status": "Upcoming",
+      "game_score": null,
+      "actual_tds": 0,
+      "scored_td": false,
+      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/gvpwnq0mjefjlekgzxro",
+      "implied_team_pts": 25.5,
+      "expected_tds": 0.17,
+      "attd_probability": 15.9,
+      "fair_odds": "+531",
+      "metrics": {
+        "inside_5_opps": 0,
+        "inside_5_share_pct": 0.0,
+        "rz_opps": 2,
+        "rz_share_pct": 4.3,
+        "ez_targets": 0,
+        "ez_share_pct": 0.0,
+        "matchup_mult": 1.1,
+        "recent_tds": 1,
+        "games_sampled": 5
+      }
+    },
+    {
+      "rank": 166,
+      "week": 17,
       "player_id": "00-0040890",
       "name": "Cyrus Allen",
       "position": "WR",
@@ -6825,35 +6854,6 @@
         "ez_targets": 1,
         "ez_share_pct": 5.9,
         "matchup_mult": 1.02,
-        "recent_tds": 1,
-        "games_sampled": 5
-      }
-    },
-    {
-      "rank": 166,
-      "week": 17,
-      "player_id": "00-0034365",
-      "name": "Ian Thomas",
-      "position": "TE",
-      "team": "LV",
-      "opponent": "@ ARI",
-      "game_status": "Upcoming",
-      "game_score": null,
-      "actual_tds": 0,
-      "scored_td": false,
-      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/gvpwnq0mjefjlekgzxro",
-      "implied_team_pts": 25.5,
-      "expected_tds": 0.17,
-      "attd_probability": 15.8,
-      "fair_odds": "+532",
-      "metrics": {
-        "inside_5_opps": 0,
-        "inside_5_share_pct": 0.0,
-        "rz_opps": 2,
-        "rz_share_pct": 4.3,
-        "ez_targets": 0,
-        "ez_share_pct": 0.0,
-        "matchup_mult": 1.1,
         "recent_tds": 1,
         "games_sampled": 5
       }
@@ -6948,6 +6948,35 @@
     {
       "rank": 170,
       "week": 17,
+      "player_id": "00-0039163",
+      "name": "C.J. Stroud",
+      "position": "QB",
+      "team": "HOU",
+      "opponent": "@ GB",
+      "game_status": "Upcoming",
+      "game_score": null,
+      "actual_tds": 0,
+      "scored_td": false,
+      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/tt4zrtxlhifaljhj0rn7",
+      "implied_team_pts": 19.0,
+      "expected_tds": 0.17,
+      "attd_probability": 15.4,
+      "fair_odds": "+547",
+      "metrics": {
+        "inside_5_opps": 0,
+        "inside_5_share_pct": 0.0,
+        "rz_opps": 0,
+        "rz_share_pct": 0.0,
+        "ez_targets": 0,
+        "ez_share_pct": 0.0,
+        "matchup_mult": 1.1,
+        "recent_tds": 0,
+        "games_sampled": 5
+      }
+    },
+    {
+      "rank": 171,
+      "week": 17,
       "player_id": "00-0034753",
       "name": "Mark Andrews",
       "position": "TE",
@@ -6961,7 +6990,7 @@
       "implied_team_pts": 21.0,
       "expected_tds": 0.17,
       "attd_probability": 15.3,
-      "fair_odds": "+553",
+      "fair_odds": "+552",
       "metrics": {
         "inside_5_opps": 1,
         "inside_5_share_pct": 6.7,
@@ -6975,7 +7004,36 @@
       }
     },
     {
-      "rank": 171,
+      "rank": 172,
+      "week": 17,
+      "player_id": "00-0036264",
+      "name": "Jordan Love",
+      "position": "QB",
+      "team": "GB",
+      "opponent": "vs HOU",
+      "game_status": "Upcoming",
+      "game_score": null,
+      "actual_tds": 0,
+      "scored_td": false,
+      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/thz8stjkbjwddxqnozi5",
+      "implied_team_pts": 22.5,
+      "expected_tds": 0.17,
+      "attd_probability": 15.3,
+      "fair_odds": "+554",
+      "metrics": {
+        "inside_5_opps": 2,
+        "inside_5_share_pct": 15.4,
+        "rz_opps": 4,
+        "rz_share_pct": 7.4,
+        "ez_targets": 0,
+        "ez_share_pct": 0.0,
+        "matchup_mult": 1.04,
+        "recent_tds": 2,
+        "games_sampled": 5
+      }
+    },
+    {
+      "rank": 173,
       "week": 17,
       "player_id": "00-0038129",
       "name": "Cade Otton",
@@ -6989,8 +7047,8 @@
       "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/yanr6h9aplae3jyzimf7",
       "implied_team_pts": 18.5,
       "expected_tds": 0.16,
-      "attd_probability": 15.1,
-      "fair_odds": "+560",
+      "attd_probability": 15.2,
+      "fair_odds": "+559",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -7004,7 +7062,7 @@
       }
     },
     {
-      "rank": 172,
+      "rank": 174,
       "week": 17,
       "player_id": "00-0040676",
       "name": "Cam Ward",
@@ -7019,7 +7077,7 @@
       "implied_team_pts": 18.0,
       "expected_tds": 0.16,
       "attd_probability": 15.1,
-      "fair_odds": "+560",
+      "fair_odds": "+561",
       "metrics": {
         "inside_5_opps": 1,
         "inside_5_share_pct": 5.6,
@@ -7033,36 +7091,36 @@
       }
     },
     {
-      "rank": 173,
+      "rank": 175,
       "week": 17,
-      "player_id": "00-0039163",
-      "name": "C.J. Stroud",
-      "position": "QB",
-      "team": "HOU",
-      "opponent": "@ GB",
+      "player_id": "00-0037801",
+      "name": "KaVontae Turpin",
+      "position": "WR",
+      "team": "DAL",
+      "opponent": "vs NYG",
       "game_status": "Upcoming",
       "game_score": null,
       "actual_tds": 0,
       "scored_td": false,
-      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/tt4zrtxlhifaljhj0rn7",
-      "implied_team_pts": 18.5,
+      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/tayjlp1hgmm6rewgl1k4",
+      "implied_team_pts": 28.2,
       "expected_tds": 0.16,
-      "attd_probability": 15.1,
-      "fair_odds": "+564",
+      "attd_probability": 15.0,
+      "fair_odds": "+568",
       "metrics": {
-        "inside_5_opps": 0,
-        "inside_5_share_pct": 0.0,
-        "rz_opps": 0,
-        "rz_share_pct": 0.0,
+        "inside_5_opps": 1,
+        "inside_5_share_pct": 3.7,
+        "rz_opps": 3,
+        "rz_share_pct": 4.2,
         "ez_targets": 0,
         "ez_share_pct": 0.0,
         "matchup_mult": 1.1,
-        "recent_tds": 0,
+        "recent_tds": 2,
         "games_sampled": 5
       }
     },
     {
-      "rank": 174,
+      "rank": 176,
       "week": 17,
       "player_id": "00-0039910",
       "name": "Jayden Daniels",
@@ -7091,36 +7149,7 @@
       }
     },
     {
-      "rank": 175,
-      "week": 17,
-      "player_id": "00-0036264",
-      "name": "Jordan Love",
-      "position": "QB",
-      "team": "GB",
-      "opponent": "vs HOU",
-      "game_status": "Upcoming",
-      "game_score": null,
-      "actual_tds": 0,
-      "scored_td": false,
-      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/thz8stjkbjwddxqnozi5",
-      "implied_team_pts": 22.0,
-      "expected_tds": 0.16,
-      "attd_probability": 15.0,
-      "fair_odds": "+569",
-      "metrics": {
-        "inside_5_opps": 2,
-        "inside_5_share_pct": 15.4,
-        "rz_opps": 4,
-        "rz_share_pct": 7.4,
-        "ez_targets": 0,
-        "ez_share_pct": 0.0,
-        "matchup_mult": 1.04,
-        "recent_tds": 2,
-        "games_sampled": 5
-      }
-    },
-    {
-      "rank": 176,
+      "rank": 177,
       "week": 17,
       "player_id": "00-0040556",
       "name": "Corey Kiner",
@@ -7149,35 +7178,6 @@
       }
     },
     {
-      "rank": 177,
-      "week": 17,
-      "player_id": "00-0037801",
-      "name": "KaVontae Turpin",
-      "position": "WR",
-      "team": "DAL",
-      "opponent": "vs NYG",
-      "game_status": "Upcoming",
-      "game_score": null,
-      "actual_tds": 0,
-      "scored_td": false,
-      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/tayjlp1hgmm6rewgl1k4",
-      "implied_team_pts": 28.2,
-      "expected_tds": 0.16,
-      "attd_probability": 14.8,
-      "fair_odds": "+575",
-      "metrics": {
-        "inside_5_opps": 1,
-        "inside_5_share_pct": 3.7,
-        "rz_opps": 3,
-        "rz_share_pct": 4.2,
-        "ez_targets": 0,
-        "ez_share_pct": 0.0,
-        "matchup_mult": 1.1,
-        "recent_tds": 2,
-        "games_sampled": 5
-      }
-    },
-    {
       "rank": 178,
       "week": 17,
       "player_id": "00-0033881",
@@ -7193,7 +7193,7 @@
       "implied_team_pts": 20.5,
       "expected_tds": 0.16,
       "attd_probability": 14.7,
-      "fair_odds": "+579",
+      "fair_odds": "+578",
       "metrics": {
         "inside_5_opps": 3,
         "inside_5_share_pct": 15.8,
@@ -7280,7 +7280,7 @@
       "implied_team_pts": 27.0,
       "expected_tds": 0.15,
       "attd_probability": 14.3,
-      "fair_odds": "+598",
+      "fair_odds": "+599",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -7309,7 +7309,7 @@
       "implied_team_pts": 25.5,
       "expected_tds": 0.15,
       "attd_probability": 14.3,
-      "fair_odds": "+600",
+      "fair_odds": "+599",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -7396,7 +7396,7 @@
       "implied_team_pts": 25.2,
       "expected_tds": 0.15,
       "attd_probability": 14.0,
-      "fair_odds": "+615",
+      "fair_odds": "+616",
       "metrics": {
         "inside_5_opps": 1,
         "inside_5_share_pct": 7.1,
@@ -7424,7 +7424,7 @@
       "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/waqz5otrugqhpriy0tdm",
       "implied_team_pts": 14.0,
       "expected_tds": 0.15,
-      "attd_probability": 14.0,
+      "attd_probability": 13.9,
       "fair_odds": "+617",
       "metrics": {
         "inside_5_opps": 0,
@@ -7440,6 +7440,64 @@
     },
     {
       "rank": 187,
+      "week": 17,
+      "player_id": "00-0038685",
+      "name": "Chris Brooks",
+      "position": "RB",
+      "team": "GB",
+      "opponent": "vs HOU",
+      "game_status": "Upcoming",
+      "game_score": null,
+      "actual_tds": 0,
+      "scored_td": false,
+      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ityat7ltppdxe9t0imjd",
+      "implied_team_pts": 22.5,
+      "expected_tds": 0.15,
+      "attd_probability": 13.9,
+      "fair_odds": "+618",
+      "metrics": {
+        "inside_5_opps": 0,
+        "inside_5_share_pct": 0.0,
+        "rz_opps": 3,
+        "rz_share_pct": 5.6,
+        "ez_targets": 0,
+        "ez_share_pct": 0.0,
+        "matchup_mult": 1.04,
+        "recent_tds": 1,
+        "games_sampled": 5
+      }
+    },
+    {
+      "rank": 188,
+      "week": 17,
+      "player_id": "00-0037091",
+      "name": "Bo Melton",
+      "position": "WR",
+      "team": "GB",
+      "opponent": "vs HOU",
+      "game_status": "Upcoming",
+      "game_score": null,
+      "actual_tds": 0,
+      "scored_td": false,
+      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/d7hxvsyeufobjykcxhls",
+      "implied_team_pts": 22.5,
+      "expected_tds": 0.15,
+      "attd_probability": 13.9,
+      "fair_odds": "+622",
+      "metrics": {
+        "inside_5_opps": 1,
+        "inside_5_share_pct": 7.7,
+        "rz_opps": 3,
+        "rz_share_pct": 5.6,
+        "ez_targets": 2,
+        "ez_share_pct": 11.1,
+        "matchup_mult": 0.9,
+        "recent_tds": 1,
+        "games_sampled": 5
+      }
+    },
+    {
+      "rank": 189,
       "week": 17,
       "player_id": "00-0033921",
       "name": "Chris Godwin Jr.",
@@ -7468,7 +7526,7 @@
       }
     },
     {
-      "rank": 188,
+      "rank": 190,
       "week": 17,
       "player_id": "00-0035537",
       "name": "Ty Johnson",
@@ -7497,65 +7555,36 @@
       }
     },
     {
-      "rank": 189,
+      "rank": 191,
       "week": 17,
-      "player_id": "00-0038685",
-      "name": "Chris Brooks",
-      "position": "RB",
-      "team": "GB",
-      "opponent": "vs HOU",
+      "player_id": "00-0041395",
+      "name": "Eli Raridon",
+      "position": "TE",
+      "team": "NE",
+      "opponent": "vs DEN",
       "game_status": "Upcoming",
       "game_score": null,
       "actual_tds": 0,
       "scored_td": false,
-      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ityat7ltppdxe9t0imjd",
-      "implied_team_pts": 22.0,
-      "expected_tds": 0.15,
-      "attd_probability": 13.6,
-      "fair_odds": "+633",
-      "metrics": {
-        "inside_5_opps": 0,
-        "inside_5_share_pct": 0.0,
-        "rz_opps": 3,
-        "rz_share_pct": 5.6,
-        "ez_targets": 0,
-        "ez_share_pct": 0.0,
-        "matchup_mult": 1.04,
-        "recent_tds": 1,
-        "games_sampled": 5
-      }
-    },
-    {
-      "rank": 190,
-      "week": 17,
-      "player_id": "00-0037091",
-      "name": "Bo Melton",
-      "position": "WR",
-      "team": "GB",
-      "opponent": "vs HOU",
-      "game_status": "Upcoming",
-      "game_score": null,
-      "actual_tds": 0,
-      "scored_td": false,
-      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/d7hxvsyeufobjykcxhls",
-      "implied_team_pts": 22.0,
+      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/flj53cmijulfjxegejyc",
+      "implied_team_pts": 18.0,
       "expected_tds": 0.15,
       "attd_probability": 13.6,
       "fair_odds": "+634",
       "metrics": {
         "inside_5_opps": 1,
-        "inside_5_share_pct": 7.7,
-        "rz_opps": 3,
-        "rz_share_pct": 5.6,
-        "ez_targets": 2,
-        "ez_share_pct": 11.1,
-        "matchup_mult": 0.9,
-        "recent_tds": 1,
+        "inside_5_share_pct": 9.1,
+        "rz_opps": 1,
+        "rz_share_pct": 2.6,
+        "ez_targets": 1,
+        "ez_share_pct": 6.2,
+        "matchup_mult": 1.05,
+        "recent_tds": 2,
         "games_sampled": 5
       }
     },
     {
-      "rank": 191,
+      "rank": 192,
       "week": 17,
       "player_id": "00-0038619",
       "name": "Andrei Iosivas",
@@ -7580,35 +7609,6 @@
         "ez_share_pct": 0.0,
         "matchup_mult": 1.0,
         "recent_tds": 0,
-        "games_sampled": 5
-      }
-    },
-    {
-      "rank": 192,
-      "week": 17,
-      "player_id": "00-0041395",
-      "name": "Eli Raridon",
-      "position": "TE",
-      "team": "NE",
-      "opponent": "vs DEN",
-      "game_status": "Upcoming",
-      "game_score": null,
-      "actual_tds": 0,
-      "scored_td": false,
-      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/flj53cmijulfjxegejyc",
-      "implied_team_pts": 18.0,
-      "expected_tds": 0.15,
-      "attd_probability": 13.6,
-      "fair_odds": "+636",
-      "metrics": {
-        "inside_5_opps": 1,
-        "inside_5_share_pct": 9.1,
-        "rz_opps": 1,
-        "rz_share_pct": 2.6,
-        "ez_targets": 1,
-        "ez_share_pct": 6.2,
-        "matchup_mult": 1.05,
-        "recent_tds": 2,
         "games_sampled": 5
       }
     },
@@ -7702,6 +7702,35 @@
     {
       "rank": 196,
       "week": 17,
+      "player_id": "00-0040142",
+      "name": "Kaleb Johnson",
+      "position": "RB",
+      "team": "GB",
+      "opponent": "vs HOU",
+      "game_status": "Upcoming",
+      "game_score": null,
+      "actual_tds": 0,
+      "scored_td": false,
+      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/vmfywjn8szdf8m3aqnkf",
+      "implied_team_pts": 22.5,
+      "expected_tds": 0.14,
+      "attd_probability": 13.3,
+      "fair_odds": "+654",
+      "metrics": {
+        "inside_5_opps": 0,
+        "inside_5_share_pct": 0.0,
+        "rz_opps": 6,
+        "rz_share_pct": 11.1,
+        "ez_targets": 0,
+        "ez_share_pct": 0.0,
+        "matchup_mult": 1.04,
+        "recent_tds": 0,
+        "games_sampled": 5
+      }
+    },
+    {
+      "rank": 197,
+      "week": 17,
       "player_id": "00-0039344",
       "name": "Jonathon Brooks",
       "position": "RB",
@@ -7729,35 +7758,6 @@
       }
     },
     {
-      "rank": 197,
-      "week": 17,
-      "player_id": "00-0040142",
-      "name": "Kaleb Johnson",
-      "position": "RB",
-      "team": "GB",
-      "opponent": "vs HOU",
-      "game_status": "Upcoming",
-      "game_score": null,
-      "actual_tds": 0,
-      "scored_td": false,
-      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/vmfywjn8szdf8m3aqnkf",
-      "implied_team_pts": 22.0,
-      "expected_tds": 0.14,
-      "attd_probability": 13.0,
-      "fair_odds": "+670",
-      "metrics": {
-        "inside_5_opps": 0,
-        "inside_5_share_pct": 0.0,
-        "rz_opps": 6,
-        "rz_share_pct": 11.1,
-        "ez_targets": 0,
-        "ez_share_pct": 0.0,
-        "matchup_mult": 1.04,
-        "recent_tds": 0,
-        "games_sampled": 5
-      }
-    },
-    {
       "rank": 198,
       "week": 17,
       "player_id": "00-0035644",
@@ -7772,8 +7772,8 @@
       "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/xajxem9ad7btdgu9d9yk",
       "implied_team_pts": 24.0,
       "expected_tds": 0.14,
-      "attd_probability": 12.9,
-      "fair_odds": "+673",
+      "attd_probability": 13.0,
+      "fair_odds": "+672",
       "metrics": {
         "inside_5_opps": 1,
         "inside_5_share_pct": 3.7,
@@ -7889,7 +7889,7 @@
       "implied_team_pts": 31.5,
       "expected_tds": 0.14,
       "attd_probability": 12.7,
-      "fair_odds": "+689",
+      "fair_odds": "+687",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -7917,8 +7917,8 @@
       "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/inwx7uipfktapaump5pj",
       "implied_team_pts": 20.5,
       "expected_tds": 0.13,
-      "attd_probability": 12.5,
-      "fair_odds": "+697",
+      "attd_probability": 12.6,
+      "fair_odds": "+696",
       "metrics": {
         "inside_5_opps": 1,
         "inside_5_share_pct": 8.3,
@@ -8005,7 +8005,7 @@
       "implied_team_pts": 21.0,
       "expected_tds": 0.13,
       "attd_probability": 12.2,
-      "fair_odds": "+720",
+      "fair_odds": "+719",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -8034,7 +8034,7 @@
       "implied_team_pts": 25.2,
       "expected_tds": 0.13,
       "attd_probability": 12.1,
-      "fair_odds": "+725",
+      "fair_odds": "+726",
       "metrics": {
         "inside_5_opps": 2,
         "inside_5_share_pct": 14.3,
@@ -8063,7 +8063,7 @@
       "implied_team_pts": 31.5,
       "expected_tds": 0.13,
       "attd_probability": 12.0,
-      "fair_odds": "+735",
+      "fair_odds": "+733",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -8121,7 +8121,7 @@
       "implied_team_pts": 31.5,
       "expected_tds": 0.13,
       "attd_probability": 11.9,
-      "fair_odds": "+739",
+      "fair_odds": "+740",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -8150,7 +8150,7 @@
       "implied_team_pts": 30.5,
       "expected_tds": 0.12,
       "attd_probability": 11.7,
-      "fair_odds": "+757",
+      "fair_odds": "+756",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -8208,7 +8208,7 @@
       "implied_team_pts": 17.5,
       "expected_tds": 0.12,
       "attd_probability": 11.5,
-      "fair_odds": "+770",
+      "fair_odds": "+769",
       "metrics": {
         "inside_5_opps": 1,
         "inside_5_share_pct": 4.8,
@@ -8234,10 +8234,10 @@
       "actual_tds": 0,
       "scored_td": false,
       "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/dfmute7vcxghlrgmx9ch",
-      "implied_team_pts": 18.5,
+      "implied_team_pts": 19.0,
       "expected_tds": 0.12,
-      "attd_probability": 11.2,
-      "fair_odds": "+791",
+      "attd_probability": 11.5,
+      "fair_odds": "+769",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -8295,7 +8295,7 @@
       "implied_team_pts": 18.0,
       "expected_tds": 0.12,
       "attd_probability": 11.1,
-      "fair_odds": "+799",
+      "fair_odds": "+797",
       "metrics": {
         "inside_5_opps": 1,
         "inside_5_share_pct": 5.9,
@@ -8324,7 +8324,7 @@
       "implied_team_pts": 20.5,
       "expected_tds": 0.12,
       "attd_probability": 11.1,
-      "fair_odds": "+803",
+      "fair_odds": "+804",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -8382,7 +8382,7 @@
       "implied_team_pts": 21.5,
       "expected_tds": 0.12,
       "attd_probability": 11.0,
-      "fair_odds": "+810",
+      "fair_odds": "+811",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -8410,8 +8410,8 @@
       "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/c9rjqit3q5tm9hzkm5ay",
       "implied_team_pts": 11.5,
       "expected_tds": 0.12,
-      "attd_probability": 10.9,
-      "fair_odds": "+814",
+      "attd_probability": 11.0,
+      "fair_odds": "+813",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -8498,7 +8498,7 @@
       "implied_team_pts": 24.0,
       "expected_tds": 0.11,
       "attd_probability": 10.8,
-      "fair_odds": "+828",
+      "fair_odds": "+829",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -8526,7 +8526,7 @@
       "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/pvpaepncsdfgzdubkuhg",
       "implied_team_pts": 11.5,
       "expected_tds": 0.11,
-      "attd_probability": 10.7,
+      "attd_probability": 10.6,
       "fair_odds": "+839",
       "metrics": {
         "inside_5_opps": 0,
@@ -8556,7 +8556,7 @@
       "implied_team_pts": 24.0,
       "expected_tds": 0.11,
       "attd_probability": 10.6,
-      "fair_odds": "+845",
+      "fair_odds": "+846",
       "metrics": {
         "inside_5_opps": 1,
         "inside_5_share_pct": 3.7,
@@ -8585,7 +8585,7 @@
       "implied_team_pts": 20.5,
       "expected_tds": 0.11,
       "attd_probability": 10.6,
-      "fair_odds": "+846",
+      "fair_odds": "+847",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -8659,6 +8659,35 @@
     {
       "rank": 229,
       "week": 17,
+      "player_id": "00-0033858",
+      "name": "Jonnu Smith",
+      "position": "TE",
+      "team": "GB",
+      "opponent": "vs HOU",
+      "game_status": "Upcoming",
+      "game_score": null,
+      "actual_tds": 0,
+      "scored_td": false,
+      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/xajzhinuboxicxyyk3sa",
+      "implied_team_pts": 22.5,
+      "expected_tds": 0.11,
+      "attd_probability": 10.4,
+      "fair_odds": "+858",
+      "metrics": {
+        "inside_5_opps": 0,
+        "inside_5_share_pct": 0.0,
+        "rz_opps": 0,
+        "rz_share_pct": 0.0,
+        "ez_targets": 0,
+        "ez_share_pct": 0.0,
+        "matchup_mult": 0.9,
+        "recent_tds": 0,
+        "games_sampled": 5
+      }
+    },
+    {
+      "rank": 230,
+      "week": 17,
       "player_id": "00-0030061",
       "name": "Zach Ertz",
       "position": "TE",
@@ -8672,7 +8701,7 @@
       "implied_team_pts": 11.5,
       "expected_tds": 0.11,
       "attd_probability": 10.4,
-      "fair_odds": "+863",
+      "fair_odds": "+862",
       "metrics": {
         "inside_5_opps": 1,
         "inside_5_share_pct": 11.1,
@@ -8686,7 +8715,7 @@
       }
     },
     {
-      "rank": 230,
+      "rank": 231,
       "week": 17,
       "player_id": "00-0041032",
       "name": "Kenyon Sadiq",
@@ -8701,7 +8730,7 @@
       "implied_team_pts": 17.5,
       "expected_tds": 0.11,
       "attd_probability": 10.4,
-      "fair_odds": "+864",
+      "fair_odds": "+862",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -8711,35 +8740,6 @@
         "ez_share_pct": 0.0,
         "matchup_mult": 0.9,
         "recent_tds": 1,
-        "games_sampled": 5
-      }
-    },
-    {
-      "rank": 231,
-      "week": 17,
-      "player_id": "00-0033858",
-      "name": "Jonnu Smith",
-      "position": "TE",
-      "team": "GB",
-      "opponent": "vs HOU",
-      "game_status": "Upcoming",
-      "game_score": null,
-      "actual_tds": 0,
-      "scored_td": false,
-      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/xajzhinuboxicxyyk3sa",
-      "implied_team_pts": 22.0,
-      "expected_tds": 0.11,
-      "attd_probability": 10.2,
-      "fair_odds": "+876",
-      "metrics": {
-        "inside_5_opps": 0,
-        "inside_5_share_pct": 0.0,
-        "rz_opps": 0,
-        "rz_share_pct": 0.0,
-        "ez_targets": 0,
-        "ez_share_pct": 0.0,
-        "matchup_mult": 0.9,
-        "recent_tds": 0,
         "games_sampled": 5
       }
     },
@@ -8875,7 +8875,7 @@
       "implied_team_pts": 20.5,
       "expected_tds": 0.11,
       "attd_probability": 10.0,
-      "fair_odds": "+901",
+      "fair_odds": "+899",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -8904,7 +8904,7 @@
       "implied_team_pts": 25.0,
       "expected_tds": 0.11,
       "attd_probability": 10.0,
-      "fair_odds": "+901",
+      "fair_odds": "+899",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -8931,7 +8931,7 @@
       "scored_td": false,
       "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ajbnpagviw0glrhf5a2e",
       "implied_team_pts": 18.5,
-      "expected_tds": 0.11,
+      "expected_tds": 0.1,
       "attd_probability": 10.0,
       "fair_odds": "+903",
       "metrics": {
@@ -8961,8 +8961,8 @@
       "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/pe71oe4eoyyfnq80fkxc",
       "implied_team_pts": 11.5,
       "expected_tds": 0.1,
-      "attd_probability": 9.9,
-      "fair_odds": "+915",
+      "attd_probability": 9.8,
+      "fair_odds": "+916",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -9078,7 +9078,7 @@
       "implied_team_pts": 21.0,
       "expected_tds": 0.1,
       "attd_probability": 9.6,
-      "fair_odds": "+945",
+      "fair_odds": "+944",
       "metrics": {
         "inside_5_opps": 1,
         "inside_5_share_pct": 6.7,
@@ -9106,8 +9106,8 @@
       "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/tdeidev1typrqjijtb3a",
       "implied_team_pts": 27.8,
       "expected_tds": 0.1,
-      "attd_probability": 9.5,
-      "fair_odds": "+947",
+      "attd_probability": 9.6,
+      "fair_odds": "+945",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -9136,7 +9136,7 @@
       "implied_team_pts": 20.5,
       "expected_tds": 0.1,
       "attd_probability": 9.4,
-      "fair_odds": "+963",
+      "fair_odds": "+964",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -9151,6 +9151,35 @@
     },
     {
       "rank": 246,
+      "week": 17,
+      "player_id": "00-0038705",
+      "name": "Emari Demercado",
+      "position": "RB",
+      "team": "HOU",
+      "opponent": "@ GB",
+      "game_status": "Upcoming",
+      "game_score": null,
+      "actual_tds": 0,
+      "scored_td": false,
+      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/wojuvwuzqhesa93iwlzd",
+      "implied_team_pts": 19.0,
+      "expected_tds": 0.1,
+      "attd_probability": 9.4,
+      "fair_odds": "+964",
+      "metrics": {
+        "inside_5_opps": 0,
+        "inside_5_share_pct": 0.0,
+        "rz_opps": 0,
+        "rz_share_pct": 0.0,
+        "ez_targets": 0,
+        "ez_share_pct": 0.0,
+        "matchup_mult": 1.1,
+        "recent_tds": 0,
+        "games_sampled": 5
+      }
+    },
+    {
+      "rank": 247,
       "week": 17,
       "player_id": "00-0036265",
       "name": "AJ Dillon",
@@ -9174,35 +9203,6 @@
         "ez_targets": 0,
         "ez_share_pct": 0.0,
         "matchup_mult": 0.9,
-        "recent_tds": 0,
-        "games_sampled": 5
-      }
-    },
-    {
-      "rank": 247,
-      "week": 17,
-      "player_id": "00-0038705",
-      "name": "Emari Demercado",
-      "position": "RB",
-      "team": "HOU",
-      "opponent": "@ GB",
-      "game_status": "Upcoming",
-      "game_score": null,
-      "actual_tds": 0,
-      "scored_td": false,
-      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/wojuvwuzqhesa93iwlzd",
-      "implied_team_pts": 18.5,
-      "expected_tds": 0.1,
-      "attd_probability": 9.2,
-      "fair_odds": "+991",
-      "metrics": {
-        "inside_5_opps": 0,
-        "inside_5_share_pct": 0.0,
-        "rz_opps": 0,
-        "rz_share_pct": 0.0,
-        "ez_targets": 0,
-        "ez_share_pct": 0.0,
-        "matchup_mult": 1.1,
         "recent_tds": 0,
         "games_sampled": 5
       }
@@ -9397,7 +9397,7 @@
       "implied_team_pts": 20.5,
       "expected_tds": 0.09,
       "attd_probability": 8.8,
-      "fair_odds": "+1038",
+      "fair_odds": "+1039",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -9426,7 +9426,7 @@
       "implied_team_pts": 18.0,
       "expected_tds": 0.09,
       "attd_probability": 8.7,
-      "fair_odds": "+1051",
+      "fair_odds": "+1052",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -9455,7 +9455,7 @@
       "implied_team_pts": 21.5,
       "expected_tds": 0.09,
       "attd_probability": 8.7,
-      "fair_odds": "+1053",
+      "fair_odds": "+1052",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -9483,8 +9483,8 @@
       "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/r9ra5zgmycey0rsohbmh",
       "implied_team_pts": 18.0,
       "expected_tds": 0.09,
-      "attd_probability": 8.6,
-      "fair_odds": "+1058",
+      "attd_probability": 8.7,
+      "fair_odds": "+1056",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -9513,7 +9513,7 @@
       "implied_team_pts": 21.0,
       "expected_tds": 0.09,
       "attd_probability": 8.6,
-      "fair_odds": "+1062",
+      "fair_odds": "+1060",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -9629,7 +9629,7 @@
       "implied_team_pts": 18.5,
       "expected_tds": 0.08,
       "attd_probability": 7.9,
-      "fair_odds": "+1162",
+      "fair_odds": "+1160",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -9644,6 +9644,35 @@
     },
     {
       "rank": 263,
+      "week": 17,
+      "player_id": "00-0041472",
+      "name": "Marlin Klein",
+      "position": "TE",
+      "team": "HOU",
+      "opponent": "@ GB",
+      "game_status": "Upcoming",
+      "game_score": null,
+      "actual_tds": 0,
+      "scored_td": false,
+      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/bbmetjgefc5y3xo4f7pc",
+      "implied_team_pts": 19.0,
+      "expected_tds": 0.08,
+      "attd_probability": 7.9,
+      "fair_odds": "+1163",
+      "metrics": {
+        "inside_5_opps": 1,
+        "inside_5_share_pct": 9.1,
+        "rz_opps": 1,
+        "rz_share_pct": 2.6,
+        "ez_targets": 0,
+        "ez_share_pct": 0.0,
+        "matchup_mult": 1.05,
+        "recent_tds": 1,
+        "games_sampled": 5
+      }
+    },
+    {
+      "rank": 264,
       "week": 17,
       "player_id": "00-0041511",
       "name": "Omar Cooper Jr.",
@@ -9667,35 +9696,6 @@
         "ez_targets": 1,
         "ez_share_pct": 5.0,
         "matchup_mult": 0.9,
-        "recent_tds": 1,
-        "games_sampled": 5
-      }
-    },
-    {
-      "rank": 264,
-      "week": 17,
-      "player_id": "00-0041472",
-      "name": "Marlin Klein",
-      "position": "TE",
-      "team": "HOU",
-      "opponent": "@ GB",
-      "game_status": "Upcoming",
-      "game_score": null,
-      "actual_tds": 0,
-      "scored_td": false,
-      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/bbmetjgefc5y3xo4f7pc",
-      "implied_team_pts": 18.5,
-      "expected_tds": 0.08,
-      "attd_probability": 7.7,
-      "fair_odds": "+1191",
-      "metrics": {
-        "inside_5_opps": 1,
-        "inside_5_share_pct": 9.1,
-        "rz_opps": 1,
-        "rz_share_pct": 2.6,
-        "ez_targets": 0,
-        "ez_share_pct": 0.0,
-        "matchup_mult": 1.05,
         "recent_tds": 1,
         "games_sampled": 5
       }
@@ -9774,7 +9774,7 @@
       "implied_team_pts": 18.5,
       "expected_tds": 0.08,
       "attd_probability": 7.7,
-      "fair_odds": "+1201",
+      "fair_odds": "+1202",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -9848,6 +9848,35 @@
     {
       "rank": 270,
       "week": 17,
+      "player_id": "00-0037410",
+      "name": "Jashaun Corbin",
+      "position": "RB",
+      "team": "DAL",
+      "opponent": "vs NYG",
+      "game_status": "Upcoming",
+      "game_score": null,
+      "actual_tds": 0,
+      "scored_td": false,
+      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ovzlcbe1osd6ugfxu55d",
+      "implied_team_pts": 28.2,
+      "expected_tds": 0.08,
+      "attd_probability": 7.5,
+      "fair_odds": "+1227",
+      "metrics": {
+        "inside_5_opps": 0,
+        "inside_5_share_pct": 0.0,
+        "rz_opps": 1,
+        "rz_share_pct": 1.4,
+        "ez_targets": 0,
+        "ez_share_pct": 0.0,
+        "matchup_mult": 0.9,
+        "recent_tds": 0,
+        "games_sampled": 5
+      }
+    },
+    {
+      "rank": 271,
+      "week": 17,
       "player_id": "00-0038573",
       "name": "Derius Davis",
       "position": "WR",
@@ -9875,7 +9904,7 @@
       }
     },
     {
-      "rank": 271,
+      "rank": 272,
       "week": 17,
       "player_id": "00-0029892",
       "name": "Kyle Juszczyk",
@@ -9904,7 +9933,7 @@
       }
     },
     {
-      "rank": 272,
+      "rank": 273,
       "week": 17,
       "player_id": "00-0039041",
       "name": "Elijah Higgins",
@@ -9919,7 +9948,7 @@
       "implied_team_pts": 21.0,
       "expected_tds": 0.08,
       "attd_probability": 7.4,
-      "fair_odds": "+1246",
+      "fair_odds": "+1244",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -9928,35 +9957,6 @@
         "ez_targets": 1,
         "ez_share_pct": 5.9,
         "matchup_mult": 1.1,
-        "recent_tds": 0,
-        "games_sampled": 5
-      }
-    },
-    {
-      "rank": 273,
-      "week": 17,
-      "player_id": "00-0037410",
-      "name": "Jashaun Corbin",
-      "position": "RB",
-      "team": "DAL",
-      "opponent": "vs NYG",
-      "game_status": "Upcoming",
-      "game_score": null,
-      "actual_tds": 0,
-      "scored_td": false,
-      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ovzlcbe1osd6ugfxu55d",
-      "implied_team_pts": 28.2,
-      "expected_tds": 0.08,
-      "attd_probability": 7.4,
-      "fair_odds": "+1246",
-      "metrics": {
-        "inside_5_opps": 0,
-        "inside_5_share_pct": 0.0,
-        "rz_opps": 1,
-        "rz_share_pct": 1.4,
-        "ez_targets": 0,
-        "ez_share_pct": 0.0,
-        "matchup_mult": 0.9,
         "recent_tds": 0,
         "games_sampled": 5
       }
@@ -9977,7 +9977,7 @@
       "implied_team_pts": 18.0,
       "expected_tds": 0.08,
       "attd_probability": 7.3,
-      "fair_odds": "+1278",
+      "fair_odds": "+1279",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -10006,7 +10006,7 @@
       "implied_team_pts": 24.0,
       "expected_tds": 0.08,
       "attd_probability": 7.2,
-      "fair_odds": "+1281",
+      "fair_odds": "+1280",
       "metrics": {
         "inside_5_opps": 1,
         "inside_5_share_pct": 3.7,
@@ -10035,7 +10035,7 @@
       "implied_team_pts": 18.0,
       "expected_tds": 0.08,
       "attd_probability": 7.2,
-      "fair_odds": "+1283",
+      "fair_odds": "+1281",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -10064,7 +10064,7 @@
       "implied_team_pts": 22.0,
       "expected_tds": 0.07,
       "attd_probability": 7.2,
-      "fair_odds": "+1291",
+      "fair_odds": "+1289",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -10093,7 +10093,7 @@
       "implied_team_pts": 30.5,
       "expected_tds": 0.07,
       "attd_probability": 7.2,
-      "fair_odds": "+1295",
+      "fair_odds": "+1296",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -10151,7 +10151,7 @@
       "implied_team_pts": 21.0,
       "expected_tds": 0.07,
       "attd_probability": 7.1,
-      "fair_odds": "+1314",
+      "fair_odds": "+1315",
       "metrics": {
         "inside_5_opps": 1,
         "inside_5_share_pct": 5.0,
@@ -10209,7 +10209,7 @@
       "implied_team_pts": 27.8,
       "expected_tds": 0.07,
       "attd_probability": 7.0,
-      "fair_odds": "+1333",
+      "fair_odds": "+1334",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -10238,7 +10238,7 @@
       "implied_team_pts": 27.8,
       "expected_tds": 0.07,
       "attd_probability": 7.0,
-      "fair_odds": "+1335",
+      "fair_odds": "+1336",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -10267,7 +10267,7 @@
       "implied_team_pts": 18.5,
       "expected_tds": 0.07,
       "attd_probability": 6.8,
-      "fair_odds": "+1370",
+      "fair_odds": "+1368",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -10324,8 +10324,8 @@
       "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/kdq2zratulrdsv4ykugy",
       "implied_team_pts": 27.0,
       "expected_tds": 0.07,
-      "attd_probability": 6.7,
-      "fair_odds": "+1383",
+      "attd_probability": 6.8,
+      "fair_odds": "+1380",
       "metrics": {
         "inside_5_opps": 1,
         "inside_5_share_pct": 3.8,
@@ -10354,7 +10354,7 @@
       "implied_team_pts": 24.5,
       "expected_tds": 0.07,
       "attd_probability": 6.7,
-      "fair_odds": "+1384",
+      "fair_odds": "+1385",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -10370,35 +10370,6 @@
     {
       "rank": 288,
       "week": 17,
-      "player_id": "00-0038547",
-      "name": "Luke Schoonmaker",
-      "position": "TE",
-      "team": "DAL",
-      "opponent": "vs NYG",
-      "game_status": "Upcoming",
-      "game_score": null,
-      "actual_tds": 0,
-      "scored_td": false,
-      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/g1slhy5joxxfeudlzrh9",
-      "implied_team_pts": 28.2,
-      "expected_tds": 0.07,
-      "attd_probability": 6.7,
-      "fair_odds": "+1390",
-      "metrics": {
-        "inside_5_opps": 0,
-        "inside_5_share_pct": 0.0,
-        "rz_opps": 0,
-        "rz_share_pct": 0.0,
-        "ez_targets": 0,
-        "ez_share_pct": 0.0,
-        "matchup_mult": 1.1,
-        "recent_tds": 0,
-        "games_sampled": 5
-      }
-    },
-    {
-      "rank": 289,
-      "week": 17,
       "player_id": "00-0032392",
       "name": "Austin Hooper",
       "position": "TE",
@@ -10412,7 +10383,7 @@
       "implied_team_pts": 21.5,
       "expected_tds": 0.07,
       "attd_probability": 6.6,
-      "fair_odds": "+1408",
+      "fair_odds": "+1405",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -10426,7 +10397,7 @@
       }
     },
     {
-      "rank": 290,
+      "rank": 289,
       "week": 17,
       "player_id": "00-0040184",
       "name": "KeAndre Lambert-Smith",
@@ -10441,7 +10412,7 @@
       "implied_team_pts": 18.0,
       "expected_tds": 0.07,
       "attd_probability": 6.5,
-      "fair_odds": "+1429",
+      "fair_odds": "+1430",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -10455,7 +10426,7 @@
       }
     },
     {
-      "rank": 291,
+      "rank": 290,
       "week": 17,
       "player_id": "00-0038454",
       "name": "Keaton Mitchell",
@@ -10470,7 +10441,7 @@
       "implied_team_pts": 18.0,
       "expected_tds": 0.07,
       "attd_probability": 6.5,
-      "fair_odds": "+1431",
+      "fair_odds": "+1432",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -10484,7 +10455,7 @@
       }
     },
     {
-      "rank": 292,
+      "rank": 291,
       "week": 17,
       "player_id": "00-0041132",
       "name": "Deion Burks",
@@ -10513,7 +10484,7 @@
       }
     },
     {
-      "rank": 293,
+      "rank": 292,
       "week": 17,
       "player_id": "00-0036906",
       "name": "Khalil Herbert",
@@ -10526,9 +10497,9 @@
       "scored_td": false,
       "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/xtdwbltrbluogsqz98iv",
       "implied_team_pts": 21.5,
-      "expected_tds": 0.07,
+      "expected_tds": 0.06,
       "attd_probability": 6.3,
-      "fair_odds": "+1488",
+      "fair_odds": "+1489",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -10542,7 +10513,7 @@
       }
     },
     {
-      "rank": 294,
+      "rank": 293,
       "week": 17,
       "player_id": "00-0040509",
       "name": "Ben Yurosek",
@@ -10557,7 +10528,7 @@
       "implied_team_pts": 21.0,
       "expected_tds": 0.06,
       "attd_probability": 6.3,
-      "fair_odds": "+1493",
+      "fair_odds": "+1490",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -10571,7 +10542,7 @@
       }
     },
     {
-      "rank": 295,
+      "rank": 294,
       "week": 17,
       "player_id": "00-0035891",
       "name": "Cody White",
@@ -10600,7 +10571,7 @@
       }
     },
     {
-      "rank": 296,
+      "rank": 295,
       "week": 17,
       "player_id": "00-0040021",
       "name": "Phil Mafah",
@@ -10615,7 +10586,7 @@
       "implied_team_pts": 25.2,
       "expected_tds": 0.06,
       "attd_probability": 6.0,
-      "fair_odds": "+1553",
+      "fair_odds": "+1554",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -10629,7 +10600,7 @@
       }
     },
     {
-      "rank": 297,
+      "rank": 296,
       "week": 17,
       "player_id": "00-0031610",
       "name": "Darren Waller",
@@ -10644,7 +10615,7 @@
       "implied_team_pts": 21.0,
       "expected_tds": 0.06,
       "attd_probability": 6.0,
-      "fair_odds": "+1561",
+      "fair_odds": "+1558",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -10658,7 +10629,7 @@
       }
     },
     {
-      "rank": 298,
+      "rank": 297,
       "week": 17,
       "player_id": "00-0034351",
       "name": "Dallas Goedert",
@@ -10673,7 +10644,7 @@
       "implied_team_pts": 11.5,
       "expected_tds": 0.06,
       "attd_probability": 6.0,
-      "fair_odds": "+1574",
+      "fair_odds": "+1571",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -10687,7 +10658,7 @@
       }
     },
     {
-      "rank": 299,
+      "rank": 298,
       "week": 17,
       "player_id": "00-0033757",
       "name": "Robert Tonyan",
@@ -10702,7 +10673,7 @@
       "implied_team_pts": 20.5,
       "expected_tds": 0.06,
       "attd_probability": 5.9,
-      "fair_odds": "+1599",
+      "fair_odds": "+1595",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -10716,7 +10687,7 @@
       }
     },
     {
-      "rank": 300,
+      "rank": 299,
       "week": 17,
       "player_id": "00-0036972",
       "name": "Mac Jones",
@@ -10745,7 +10716,7 @@
       }
     },
     {
-      "rank": 301,
+      "rank": 300,
       "week": 17,
       "player_id": "00-0041125",
       "name": "Seth McGowan",
@@ -10760,7 +10731,7 @@
       "implied_team_pts": 17.5,
       "expected_tds": 0.06,
       "attd_probability": 5.7,
-      "fair_odds": "+1640",
+      "fair_odds": "+1641",
       "metrics": {
         "inside_5_opps": 1,
         "inside_5_share_pct": 4.0,
@@ -10774,7 +10745,7 @@
       }
     },
     {
-      "rank": 302,
+      "rank": 301,
       "week": 17,
       "player_id": "00-0026498",
       "name": "Matthew Stafford",
@@ -10803,7 +10774,7 @@
       }
     },
     {
-      "rank": 303,
+      "rank": 302,
       "week": 17,
       "player_id": "00-0035208",
       "name": "Olamide Zaccheaus",
@@ -10818,7 +10789,7 @@
       "implied_team_pts": 21.5,
       "expected_tds": 0.06,
       "attd_probability": 5.7,
-      "fair_odds": "+1661",
+      "fair_odds": "+1662",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -10832,7 +10803,7 @@
       }
     },
     {
-      "rank": 304,
+      "rank": 303,
       "week": 17,
       "player_id": "00-0040429",
       "name": "Josh Williams",
@@ -10847,7 +10818,7 @@
       "implied_team_pts": 18.5,
       "expected_tds": 0.06,
       "attd_probability": 5.6,
-      "fair_odds": "+1672",
+      "fair_odds": "+1673",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -10861,7 +10832,7 @@
       }
     },
     {
-      "rank": 305,
+      "rank": 304,
       "week": 17,
       "player_id": "00-0034869",
       "name": "Sam Darnold",
@@ -10890,7 +10861,7 @@
       }
     },
     {
-      "rank": 306,
+      "rank": 305,
       "week": 17,
       "player_id": "00-0038783",
       "name": "Nate Adkins",
@@ -10905,7 +10876,7 @@
       "implied_team_pts": 20.5,
       "expected_tds": 0.06,
       "attd_probability": 5.6,
-      "fair_odds": "+1692",
+      "fair_odds": "+1689",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -10919,7 +10890,7 @@
       }
     },
     {
-      "rank": 307,
+      "rank": 306,
       "week": 17,
       "player_id": "00-0041524",
       "name": "Will Kacmarek",
@@ -10934,7 +10905,7 @@
       "implied_team_pts": 14.0,
       "expected_tds": 0.06,
       "attd_probability": 5.5,
-      "fair_odds": "+1722",
+      "fair_odds": "+1718",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -10948,7 +10919,7 @@
       }
     },
     {
-      "rank": 308,
+      "rank": 307,
       "week": 17,
       "player_id": "00-0039577",
       "name": "Kedon Slovis",
@@ -10963,7 +10934,7 @@
       "implied_team_pts": 21.0,
       "expected_tds": 0.05,
       "attd_probability": 5.3,
-      "fair_odds": "+1794",
+      "fair_odds": "+1795",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -10977,7 +10948,7 @@
       }
     },
     {
-      "rank": 309,
+      "rank": 308,
       "week": 17,
       "player_id": "00-0041561",
       "name": "Carson Beck",
@@ -10992,7 +10963,7 @@
       "implied_team_pts": 21.0,
       "expected_tds": 0.05,
       "attd_probability": 5.3,
-      "fair_odds": "+1794",
+      "fair_odds": "+1795",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -11006,7 +10977,7 @@
       }
     },
     {
-      "rank": 310,
+      "rank": 309,
       "week": 17,
       "player_id": "00-0037085",
       "name": "Tyler Badie",
@@ -11035,6 +11006,35 @@
       }
     },
     {
+      "rank": 310,
+      "week": 17,
+      "player_id": "00-0037120",
+      "name": "Tyler Goodson",
+      "position": "RB",
+      "team": "DAL",
+      "opponent": "vs NYG",
+      "game_status": "Upcoming",
+      "game_score": null,
+      "actual_tds": 0,
+      "scored_td": false,
+      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/gqgrmbnzyqu4vynmovxl",
+      "implied_team_pts": 28.2,
+      "expected_tds": 0.05,
+      "attd_probability": 5.2,
+      "fair_odds": "+1836",
+      "metrics": {
+        "inside_5_opps": 0,
+        "inside_5_share_pct": 0.0,
+        "rz_opps": 2,
+        "rz_share_pct": 2.8,
+        "ez_targets": 0,
+        "ez_share_pct": 0.0,
+        "matchup_mult": 0.9,
+        "recent_tds": 0,
+        "games_sampled": 5
+      }
+    },
+    {
       "rank": 311,
       "week": 17,
       "player_id": "00-0037132",
@@ -11050,7 +11050,7 @@
       "implied_team_pts": 11.5,
       "expected_tds": 0.05,
       "attd_probability": 5.2,
-      "fair_odds": "+1836",
+      "fair_odds": "+1837",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -11079,7 +11079,7 @@
       "implied_team_pts": 21.0,
       "expected_tds": 0.05,
       "attd_probability": 5.2,
-      "fair_odds": "+1838",
+      "fair_odds": "+1839",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -11095,35 +11095,6 @@
     {
       "rank": 313,
       "week": 17,
-      "player_id": "00-0037120",
-      "name": "Tyler Goodson",
-      "position": "RB",
-      "team": "DAL",
-      "opponent": "vs NYG",
-      "game_status": "Upcoming",
-      "game_score": null,
-      "actual_tds": 0,
-      "scored_td": false,
-      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/gqgrmbnzyqu4vynmovxl",
-      "implied_team_pts": 28.2,
-      "expected_tds": 0.05,
-      "attd_probability": 5.1,
-      "fair_odds": "+1862",
-      "metrics": {
-        "inside_5_opps": 0,
-        "inside_5_share_pct": 0.0,
-        "rz_opps": 2,
-        "rz_share_pct": 2.8,
-        "ez_targets": 0,
-        "ez_share_pct": 0.0,
-        "matchup_mult": 0.9,
-        "recent_tds": 0,
-        "games_sampled": 5
-      }
-    },
-    {
-      "rank": 314,
-      "week": 17,
       "player_id": "00-0040014",
       "name": "Kyle McCord",
       "position": "QB",
@@ -11137,7 +11108,7 @@
       "implied_team_pts": 14.0,
       "expected_tds": 0.05,
       "attd_probability": 4.8,
-      "fair_odds": "+1969",
+      "fair_odds": "+1970",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -11146,6 +11117,35 @@
         "ez_targets": 0,
         "ez_share_pct": 0.0,
         "matchup_mult": 0.98,
+        "recent_tds": 0,
+        "games_sampled": 5
+      }
+    },
+    {
+      "rank": 314,
+      "week": 17,
+      "player_id": "00-0038551",
+      "name": "Kendre Miller",
+      "position": "RB",
+      "team": "DAL",
+      "opponent": "vs NYG",
+      "game_status": "Upcoming",
+      "game_score": null,
+      "actual_tds": 0,
+      "scored_td": false,
+      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ugutum81zflympu9jlv1",
+      "implied_team_pts": 28.2,
+      "expected_tds": 0.05,
+      "attd_probability": 4.8,
+      "fair_odds": "+1975",
+      "metrics": {
+        "inside_5_opps": 0,
+        "inside_5_share_pct": 0.0,
+        "rz_opps": 0,
+        "rz_share_pct": 0.0,
+        "ez_targets": 0,
+        "ez_share_pct": 0.0,
+        "matchup_mult": 0.9,
         "recent_tds": 0,
         "games_sampled": 5
       }
@@ -11166,7 +11166,7 @@
       "implied_team_pts": 21.5,
       "expected_tds": 0.05,
       "attd_probability": 4.8,
-      "fair_odds": "+1983",
+      "fair_odds": "+1984",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -11181,35 +11181,6 @@
     },
     {
       "rank": 316,
-      "week": 17,
-      "player_id": "00-0038551",
-      "name": "Kendre Miller",
-      "position": "RB",
-      "team": "DAL",
-      "opponent": "vs NYG",
-      "game_status": "Upcoming",
-      "game_score": null,
-      "actual_tds": 0,
-      "scored_td": false,
-      "headshot": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ugutum81zflympu9jlv1",
-      "implied_team_pts": 28.2,
-      "expected_tds": 0.05,
-      "attd_probability": 4.8,
-      "fair_odds": "+2003",
-      "metrics": {
-        "inside_5_opps": 0,
-        "inside_5_share_pct": 0.0,
-        "rz_opps": 0,
-        "rz_share_pct": 0.0,
-        "ez_targets": 0,
-        "ez_share_pct": 0.0,
-        "matchup_mult": 0.9,
-        "recent_tds": 0,
-        "games_sampled": 5
-      }
-    },
-    {
-      "rank": 317,
       "week": 17,
       "player_id": "00-0027973",
       "name": "Andy Dalton",
@@ -11238,7 +11209,7 @@
       }
     },
     {
-      "rank": 318,
+      "rank": 317,
       "week": 17,
       "player_id": "00-0038840",
       "name": "Brycen Tremayne",
@@ -11267,7 +11238,7 @@
       }
     },
     {
-      "rank": 319,
+      "rank": 318,
       "week": 17,
       "player_id": "00-0039266",
       "name": "Kendall Milton",
@@ -11296,7 +11267,7 @@
       }
     },
     {
-      "rank": 320,
+      "rank": 319,
       "week": 17,
       "player_id": "00-0037304",
       "name": "Connor Heyward",
@@ -11311,7 +11282,7 @@
       "implied_team_pts": 25.5,
       "expected_tds": 0.05,
       "attd_probability": 4.6,
-      "fair_odds": "+2059",
+      "fair_odds": "+2060",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -11325,7 +11296,7 @@
       }
     },
     {
-      "rank": 321,
+      "rank": 320,
       "week": 17,
       "player_id": "00-0026300",
       "name": "Josh Johnson",
@@ -11340,7 +11311,7 @@
       "implied_team_pts": 21.0,
       "expected_tds": 0.05,
       "attd_probability": 4.5,
-      "fair_odds": "+2139",
+      "fair_odds": "+2140",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -11354,7 +11325,7 @@
       }
     },
     {
-      "rank": 322,
+      "rank": 321,
       "week": 17,
       "player_id": "00-0039451",
       "name": "Isaiah Williams",
@@ -11383,7 +11354,7 @@
       }
     },
     {
-      "rank": 323,
+      "rank": 322,
       "week": 17,
       "player_id": "00-0039703",
       "name": "Cody Schrader",
@@ -11412,7 +11383,7 @@
       }
     },
     {
-      "rank": 324,
+      "rank": 323,
       "week": 17,
       "player_id": "00-0039391",
       "name": "Kimani Vidal",
@@ -11427,7 +11398,7 @@
       "implied_team_pts": 18.0,
       "expected_tds": 0.04,
       "attd_probability": 4.2,
-      "fair_odds": "+2286",
+      "fair_odds": "+2287",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -11441,7 +11412,7 @@
       }
     },
     {
-      "rank": 325,
+      "rank": 324,
       "week": 17,
       "player_id": "00-0032268",
       "name": "Marcus Mariota",
@@ -11456,7 +11427,7 @@
       "implied_team_pts": 18.5,
       "expected_tds": 0.04,
       "attd_probability": 4.2,
-      "fair_odds": "+2293",
+      "fair_odds": "+2294",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -11470,7 +11441,7 @@
       }
     },
     {
-      "rank": 326,
+      "rank": 325,
       "week": 17,
       "player_id": "00-0037805",
       "name": "Jeremy Ruckert",
@@ -11485,7 +11456,7 @@
       "implied_team_pts": 17.5,
       "expected_tds": 0.04,
       "attd_probability": 4.1,
-      "fair_odds": "+2320",
+      "fair_odds": "+2316",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -11499,7 +11470,7 @@
       }
     },
     {
-      "rank": 327,
+      "rank": 326,
       "week": 17,
       "player_id": "00-0040464",
       "name": "DJ Uiagalelei",
@@ -11514,7 +11485,7 @@
       "implied_team_pts": 18.0,
       "expected_tds": 0.04,
       "attd_probability": 4.1,
-      "fair_odds": "+2349",
+      "fair_odds": "+2350",
       "metrics": {
         "inside_5_opps": 1,
         "inside_5_share_pct": 5.9,
@@ -11528,7 +11499,7 @@
       }
     },
     {
-      "rank": 328,
+      "rank": 327,
       "week": 17,
       "player_id": "00-0039150",
       "name": "Bryce Young",
@@ -11543,7 +11514,7 @@
       "implied_team_pts": 21.0,
       "expected_tds": 0.04,
       "attd_probability": 3.9,
-      "fair_odds": "+2442",
+      "fair_odds": "+2443",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -11557,7 +11528,7 @@
       }
     },
     {
-      "rank": 329,
+      "rank": 328,
       "week": 17,
       "player_id": "00-0040177",
       "name": "Jordan James",
@@ -11572,7 +11543,7 @@
       "implied_team_pts": 27.0,
       "expected_tds": 0.04,
       "attd_probability": 3.9,
-      "fair_odds": "+2475",
+      "fair_odds": "+2476",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -11586,7 +11557,7 @@
       }
     },
     {
-      "rank": 330,
+      "rank": 329,
       "week": 17,
       "player_id": "00-0040568",
       "name": "Lan Larison",
@@ -11615,7 +11586,7 @@
       }
     },
     {
-      "rank": 331,
+      "rank": 330,
       "week": 17,
       "player_id": "00-0037745",
       "name": "Velus Jones Jr.",
@@ -11644,7 +11615,7 @@
       }
     },
     {
-      "rank": 332,
+      "rank": 331,
       "week": 17,
       "player_id": "00-0030565",
       "name": "Geno Smith",
@@ -11673,7 +11644,7 @@
       }
     },
     {
-      "rank": 333,
+      "rank": 332,
       "week": 17,
       "player_id": "00-0038896",
       "name": "Jacob Saylors",
@@ -11702,7 +11673,7 @@
       }
     },
     {
-      "rank": 334,
+      "rank": 333,
       "week": 17,
       "player_id": "00-0036727",
       "name": "Adam Prentice",
@@ -11731,7 +11702,7 @@
       }
     },
     {
-      "rank": 335,
+      "rank": 334,
       "week": 17,
       "player_id": "00-0040179",
       "name": "DJ Giddens",
@@ -11746,7 +11717,7 @@
       "implied_team_pts": 17.5,
       "expected_tds": 0.03,
       "attd_probability": 3.1,
-      "fair_odds": "+3139",
+      "fair_odds": "+3140",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -11760,7 +11731,7 @@
       }
     },
     {
-      "rank": 336,
+      "rank": 335,
       "week": 17,
       "player_id": "00-0040238",
       "name": "LeQuint Allen Jr.",
@@ -11775,7 +11746,7 @@
       "implied_team_pts": 25.0,
       "expected_tds": 0.03,
       "attd_probability": 3.0,
-      "fair_odds": "+3227",
+      "fair_odds": "+3228",
       "metrics": {
         "inside_5_opps": 0,
         "inside_5_share_pct": 0.0,
@@ -11789,7 +11760,7 @@
       }
     },
     {
-      "rank": 337,
+      "rank": 336,
       "week": 17,
       "player_id": "00-0034959",
       "name": "Andrew Beck",
@@ -11804,7 +11775,7 @@
       "implied_team_pts": 17.5,
       "expected_tds": 0.03,
       "attd_probability": 3.0,
-      "fair_odds": "+3269",
+      "fair_odds": "+3270",
       "metrics": {
         "inside_5_opps": 1,
         "inside_5_share_pct": 4.8,
