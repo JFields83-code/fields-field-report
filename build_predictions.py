@@ -6,12 +6,14 @@ import polars as pl
 import nflreadpy as nfl
 
 # ==========================================
-# FIELDS' FIELD REPORT - V6 ENGINE
+# FIELDS' FIELD REPORT - V7 ENGINE
 # ==========================================
-SEASON = 2026
+SEASON = 2026            # Change this to 2027 before the new season starts
 ROLLING_GAMES = 5        # Lookback window for recent usage
 MIN_OPPS_FILTER = 4      # Minimum recent opportunities to qualify
-BACKTEST_START_WEEK = 6  # Start evaluating once 5 rolling games exist
+BACKTEST_START_WEEK = 1  # Grade the whole season
+ROLLING_START_WEEK = 6   # From here the 5-game rolling engine takes over from the early-season engine
+ARCHIVE_BASE_SEASON = 2026  # picks_archive.json keys for this season are bare week numbers; later ones are "2027-1"
 
 # V5 noise controls (see README): matchup is shrunk + dampened, thin samples lean on a position prior
 DEF_PRIOR_GAMES = 8.0        # Pseudo-games of league-average defense blended into each defense's TD rate
@@ -124,6 +126,44 @@ POSITION_CALIBRATION = {
     "QB": (0.5495, 1.2032),
 }
 
+# ---- V7 early-season engine (Weeks 1-5) ----
+# Each player's usage share = this season so far, leaning on last season, leaning on his depth-chart slot.
+# Blend strengths were tuned on 2022-2024 and checked on 2025; the tables below are then fitted on
+# 2022-2025 Weeks 1-5. 2026 was not used for any of it.
+EARLY_LAST_SEASON_GAMES = 4.0   # Last season counts as this many games of evidence
+EARLY_DEPTH_CHART_GAMES = 8.0   # The depth-chart slot counts as this many games when judging last season
+EARLY_MIN_OPP_SHARE = 0.02      # Blended share of team opportunities needed to make the board
+EARLY_TEAM_VOLUME = (3.025, 8.25, 3.025, 55.0)   # Per-game inside-5, red-zone, end-zone-target, total (this-season blend)
+EARLY_DEPTH_VOLUME = (4.4, 11.0, 5.5, 55.0)      # Same, for the depth-chart blend
+
+# (position, depth tier) -> typical share of team (inside-5, red zone, end-zone targets, total opportunities)
+DEPTH_SHARE_PRIOR = {
+    ("RB", 1): (0.3362, 0.3032, 0.0233, 0.2841),
+    ("RB", 2): (0.1125, 0.1214, 0.0118, 0.1147),
+    ("RB", 3): (0.0387, 0.0353, 0.0049, 0.0373),
+    ("RB", 4): (0.0371, 0.0269, 0.0054, 0.0243),
+    ("WR", 1): (0.0807, 0.0890, 0.2147, 0.1026),
+    ("WR", 2): (0.0178, 0.0247, 0.0604, 0.0279),
+    ("WR", 3): (0.0031, 0.0099, 0.0358, 0.0118),
+    ("WR", 4): (0.0169, 0.0159, 0.0375, 0.0122),
+    ("TE", 1): (0.0650, 0.0689, 0.1138, 0.0689),
+    ("TE", 2): (0.0174, 0.0270, 0.0418, 0.0249),
+    ("TE", 3): (0.0165, 0.0127, 0.0260, 0.0096),
+    ("TE", 4): (0.0134, 0.0065, 0.0172, 0.0069),
+    ("QB", 1): (0.1019, 0.0842, 0.0011, 0.0576),
+    ("QB", 2): (0.0086, 0.0052, 0.0000, 0.0040),
+    ("QB", 3): (0.0061, 0.0035, 0.0027, 0.0029),
+    ("QB", 4): (0.0089, 0.0042, 0.0000, 0.0037),
+}
+
+# Same form as POSITION_CALIBRATION, for the early-season engine
+EARLY_CALIBRATION = {
+    "RB": (0.1392, 1.2947),
+    "WR": (0.4435, 1.1916),
+    "TE": (-0.1834, 0.9600),
+    "QB": (0.4428, 1.3547),
+}
+
 # Weekly roster statuses that mean "could not have played", known before kickoff.
 # INA (gameday inactive) is deliberately not here: it isn't known in advance, so it is voided when grading.
 OFF_ROSTER_STATUSES = {"RES", "PUP", "NFI", "SUS", "CUT", "DEV", "RET", "EXE"}
@@ -143,8 +183,8 @@ WEIGHTS = {
 }
 
 
-def calibrate_prob(expected_tds: float, position: str) -> float:
-    a, b = POSITION_CALIBRATION[position]
+def calibrate_prob(expected_tds: float, position: str, table: dict | None = None) -> float:
+    a, b = (table or POSITION_CALIBRATION)[position]
     return 1.0 / (1.0 + math.exp(-(a + b * math.log(expected_tds + 0.01))))
 
 
@@ -154,6 +194,14 @@ def get_week_statuses(weekly_rosters: pl.DataFrame | None, week: int) -> dict[st
         return {}
     wk = weekly_rosters.filter((pl.col("week") == week) & pl.col("gsis_id").is_not_null())
     return dict(zip(wk["gsis_id"].to_list(), wk["status"].to_list()))
+
+
+def early_roster(roster_info: pl.DataFrame, weekly_rosters: pl.DataFrame | None, week: int, as_of: bool) -> pl.DataFrame:
+    """Roster for the early engine: that week's own team and status when grading, today's when projecting live."""
+    if not as_of:
+        return roster_info
+    wk = weekly_rosters.filter((pl.col("week") == week) & pl.col("gsis_id").is_not_null()).unique(subset=["gsis_id"])
+    return wk.select(["gsis_id", "full_name", "position", "headshot_url", "status", "team"]).rename({"gsis_id": "player_id"})
 
 
 def roster_as_of_week(roster_info: pl.DataFrame, statuses: dict[str, str]) -> pl.DataFrame:
@@ -213,17 +261,8 @@ def get_actual_week_tds(pbp: pl.DataFrame, target_week: int) -> dict[str, int]:
     return counts
 
 
-def project_single_week(
-    reg_sched: pl.DataFrame,
-    pbp: pl.DataFrame,
-    roster_info: pl.DataFrame,
-    injuries_df: pl.DataFrame | None,
-    target_week: int,
-) -> tuple[list[dict], int, int]:
-    """Generate leak-free projections for target_week + attach actual results if played."""
-    inactive_ids = get_inactive_player_ids(injuries_df, target_week)
-    actual_td_map = get_actual_week_tds(pbp, target_week)
-
+def build_matchup_rows(reg_sched: pl.DataFrame, target_week: int) -> tuple[list[dict], int, int]:
+    """One row per team playing that week, plus (games final, games total)."""
     week_games = reg_sched.filter(pl.col("week") == target_week)
     matchup_rows = []
     final_games_count = 0
@@ -265,6 +304,186 @@ def project_single_week(
             "game_score": score_str,
         })
 
+    return matchup_rows, final_games_count, int(week_games.height)
+
+
+def count_opportunities(pbp: pl.DataFrame) -> list[tuple]:
+    """(player, team, week, inside-5, red-zone, end-zone targets, total, TDs) for carries and targets."""
+    plays = pbp.filter(
+        (pl.col("season_type") == "REG")
+        & (pl.col("play_type").is_in(["run", "pass"]))
+        & (pl.col("two_point_attempt") == 0)
+    ).with_columns(
+        pl.when(pl.col("play_type") == "run")
+          .then(pl.col("rusher_player_id"))
+          .otherwise(pl.col("receiver_player_id"))
+          .alias("player_id")
+    ).filter(pl.col("player_id").is_not_null())
+    return plays.group_by(["player_id", "posteam", "week"]).agg([
+        (pl.col("yardline_100") <= 5).sum().alias("i5"),
+        (pl.col("yardline_100") <= 20).sum().alias("rz"),
+        (
+            (pl.col("play_type") == "pass")
+            & pl.col("air_yards").is_not_null()
+            & (pl.col("yardline_100") - pl.col("air_yards") <= 0)
+        ).sum().alias("ez"),
+        pl.len().alias("opps"),
+        ((pl.col("rush_touchdown") == 1) | (pl.col("pass_touchdown") == 1)).sum().alias("tds"),
+    ]).rows()
+
+
+def summarize_last_season(prev_pbp: pl.DataFrame | None) -> dict[str, tuple[list, list]]:
+    """player_id -> (his counts, his teams' counts in the games he had a carry or target)."""
+    if prev_pbp is None:
+        return {}
+    rows = count_opportunities(prev_pbp)
+    team_week: dict[tuple, list] = {}
+    for _, team, week, *v in rows:
+        tot = team_week.setdefault((team, week), [0, 0, 0, 0])
+        for j in range(4):
+            tot[j] += v[j]
+    out: dict[str, tuple[list, list]] = {}
+    for pid, team, week, *v in rows:
+        own, tm = out.setdefault(pid, ([0, 0, 0, 0], [0, 0, 0, 0]))
+        for j in range(4):
+            own[j] += v[j]
+            tm[j] += team_week[(team, week)][j]
+    return out
+
+
+def get_depth_tiers(depth_charts: pl.DataFrame | None, before_date: str) -> dict[str, int]:
+    """player_id -> depth tier (1 = starter) from the last depth chart published before the week's first game day."""
+    if depth_charts is None:
+        return {}
+    dc = depth_charts.filter(
+        (pl.col("dt") < before_date)
+        & pl.col("pos_abb").is_in(["RB", "WR", "TE", "QB"])
+        & pl.col("gsis_id").is_not_null()
+    )
+    if dc.height == 0:
+        return {}
+    dc = dc.filter(pl.col("dt") == dc["dt"].max())
+    tiers: dict[str, int] = {}
+    for pid, pos, rank in dc.select(["gsis_id", "pos_abb", "pos_rank"]).rows():
+        # Three receivers start, so WR ranks 1-3 are tier 1 and 4-5 are tier 2
+        tier = (1 if rank <= 3 else 2 if rank <= 5 else 3) if pos == "WR" else min(int(rank), 4)
+        tiers[pid] = min(tiers.get(pid, 4), tier)
+    return tiers
+
+
+def project_early_week(
+    reg_sched: pl.DataFrame,
+    pbp: pl.DataFrame,
+    week_roster: pl.DataFrame,
+    injuries_df: pl.DataFrame | None,
+    target_week: int,
+    last_season: dict,
+    depth_charts: pl.DataFrame | None,
+) -> tuple[list[dict], int, int]:
+    """Weeks 1-5 projections, before five games of usage exist. Uses only information from before the week."""
+    out_ids = get_inactive_player_ids(injuries_df, target_week)
+    actual_td_map = get_actual_week_tds(pbp, target_week)
+    matchup_rows, games_final, games_total = build_matchup_rows(reg_sched, target_week)
+    games = {m["team"]: m for m in matchup_rows}
+    first_day = str(reg_sched.filter(pl.col("week") == target_week)["gameday"].min())
+    tiers = get_depth_tiers(depth_charts, first_day)
+    if not tiers:
+        print(f"WARNING: no depth chart found for Week {target_week}; everyone is treated as a deep reserve.")
+
+    team_now: dict[str, list] = {}
+    player_now: dict[tuple, list] = {}
+    team_games: dict[str, set] = {}
+    for pid, team, week, *v in count_opportunities(pbp.filter(pl.col("week") < target_week)):
+        tot = team_now.setdefault(team, [0, 0, 0, 0])
+        own = player_now.setdefault((pid, team), [0, 0, 0, 0, 0])
+        team_games.setdefault(team, set()).add(week)
+        for j in range(4):
+            tot[j] += v[j]
+        for j in range(5):
+            own[j] += v[j]
+
+    weights = (WEIGHTS["inside_5_share"], WEIGHTS["rz_opp_share"], WEIGHTS["ez_target_share"], WEIGHTS["total_opp_share"])
+    pool = []
+    share_sum: dict[str, float] = {}
+    for row in week_roster.iter_rows(named=True):
+        pid, team, pos = row["player_id"], row["team"], row["position"]
+        if pos not in EARLY_CALIBRATION or team not in games or pid in out_ids or row["status"] in OFF_ROSTER_STATUSES:
+            continue
+        own_prev, team_prev = last_season.get(pid, ([0] * 4, [0] * 4))
+        depth_share = DEPTH_SHARE_PRIOR[(pos, tiers.get(pid, 4))]
+        own, tot = player_now.get((pid, team), [0] * 5), team_now.get(team, [0] * 4)
+        shares = []
+        for j in range(4):
+            kd = EARLY_DEPTH_CHART_GAMES * EARLY_DEPTH_VOLUME[j]
+            base = (own_prev[j] + kd * depth_share[j]) / (team_prev[j] + kd)
+            kl = EARLY_LAST_SEASON_GAMES * EARLY_TEAM_VOLUME[j]
+            shares.append((own[j] + kl * base) / (tot[j] + kl))
+        weighted = sum(w * s for w, s in zip(weights, shares))
+        share_sum[team] = share_sum.get(team, 0.0) + weighted
+        pool.append((row, shares, weighted, own))
+
+    records = []
+    for row, shares, weighted, own in pool:
+        if shares[3] < EARLY_MIN_OPP_SHARE:
+            continue
+        team, pid = row["team"], row["player_id"]
+        game = games[team]
+        raw = (
+            game["implied_pts"] / 7.0
+            * weighted / max(share_sum[team], MIN_ACTIVE_SHARE_SUM)
+            * SKILL_TD_ALLOCATION
+        )
+        prob = calibrate_prob(raw, row["position"], EARLY_CALIBRATION)
+        is_final = game["game_status"] == "Final"
+        actual_tds = int(actual_td_map.get(pid, 0)) if is_final else 0
+        records.append({
+            "rank": 0,
+            "week": target_week,
+            "player_id": pid,
+            "name": row["full_name"],
+            "position": row["position"],
+            "team": team,
+            "opponent": game["opponent"],
+            "game_status": game["game_status"],
+            "game_score": game["game_score"],
+            "actual_tds": actual_tds,
+            "scored_td": is_final and actual_tds > 0,
+            "headshot": row["headshot_url"] or "",
+            "implied_team_pts": game["implied_pts"],
+            "expected_tds": round(-math.log(1.0 - prob), 2),
+            "attd_probability": round(prob * 100, 1),
+            "prob_raw": prob,
+            "fair_odds": prob_to_american_odds(prob),
+            "metrics": {
+                "inside_5_opps": own[0],
+                "inside_5_share_pct": round(shares[0] * 100, 1),
+                "rz_opps": own[1],
+                "rz_share_pct": round(shares[1] * 100, 1),
+                "ez_targets": own[2],
+                "ez_share_pct": round(shares[2] * 100, 1),
+                "matchup_mult": 1.0,  # Too few games to rate defenses; the Vegas line already covers it
+                "recent_tds": own[4],
+                "games_sampled": len(team_games.get(team, ())),
+            },
+        })
+    records.sort(key=lambda r: (-r["prob_raw"], r["name"] or ""))
+    for i, r in enumerate(records, start=1):
+        r["rank"] = i
+    return records, games_final, games_total
+
+
+def project_single_week(
+    reg_sched: pl.DataFrame,
+    pbp: pl.DataFrame,
+    roster_info: pl.DataFrame,
+    injuries_df: pl.DataFrame | None,
+    target_week: int,
+) -> tuple[list[dict], int, int]:
+    """Generate leak-free projections for target_week + attach actual results if played."""
+    inactive_ids = get_inactive_player_ids(injuries_df, target_week)
+    actual_td_map = get_actual_week_tds(pbp, target_week)
+
+    matchup_rows, final_games_count, total_games = build_matchup_rows(reg_sched, target_week)
     matchups_df = pl.DataFrame(matchup_rows)
 
     hist_pbp = pbp.filter(
@@ -476,7 +695,7 @@ def project_single_week(
             },
         })
 
-    return records, final_games_count, int(week_games.height)
+    return records, final_games_count, total_games
 
 
 def _norm_name(name: str) -> str:
@@ -495,6 +714,11 @@ def load_picks_archive(path: str = PICKS_ARCHIVE_PATH) -> dict:
     return archive
 
 
+def archive_key(week: int) -> str:
+    """Week numbers repeat every year, so seasons after the first get their own keys ("2027-1")."""
+    return str(week) if SEASON == ARCHIVE_BASE_SEASON else f"{SEASON}-{week}"
+
+
 def update_picks_archive(archive: dict, target_week: int, top10: list[dict], games_final: int,
                          model_version: str, path: str = PICKS_ARCHIVE_PATH) -> dict:
     """Keep a permanent record of the Top 10 the site published for each week.
@@ -503,7 +727,7 @@ def update_picks_archive(archive: dict, target_week: int, top10: list[dict], gam
     final (line moves, injury reports) is leak-free. Once the first game of the week is final the
     entry is locked and never touched again.
     """
-    key = str(target_week)
+    key = archive_key(target_week)
     entry = archive.get(key)
     if entry and entry.get("locked"):
         return archive
@@ -554,6 +778,8 @@ def compute_accuracy_tracker(
     current_week: int,
     archive: dict | None = None,
     weekly_rosters: pl.DataFrame | None = None,
+    last_season: dict | None = None,
+    depth_charts: pl.DataFrame | None = None,
 ) -> dict:
     """Walk-forward backtest across completed weeks to measure calibration and Top 10 hit rate."""
     eval_weeks = list(range(BACKTEST_START_WEEK, current_week + 1))
@@ -569,10 +795,18 @@ def compute_accuracy_tracker(
         week_done = wk_games["result"].null_count() == 0
         statuses = get_week_statuses(weekly_rosters, w)
         as_of = week_done and bool(statuses)
-        week_roster = roster_as_of_week(roster_info, statuses) if as_of else roster_info
         if week_done and not as_of:
             fallback_weeks.append(w)
-        recs, n_final, n_total = project_single_week(reg_sched, pbp, week_roster, injuries_df, w)
+        if w < ROLLING_START_WEEK:
+            recs, n_final, n_total = project_early_week(
+                reg_sched, pbp, early_roster(roster_info, weekly_rosters, w, as_of), injuries_df, w,
+                last_season or {}, depth_charts,
+            )
+        else:
+            week_roster = roster_as_of_week(roster_info, statuses) if as_of else roster_info
+            recs, n_final, n_total = project_single_week(
+                reg_sched, pbp, week_roster.drop("team"), injuries_df, w
+            )
         if n_final == 0:
             continue
         # A week still in progress is shown in the weekly log but kept OUT of every aggregate stat,
@@ -600,7 +834,7 @@ def compute_accuracy_tracker(
 
         # If this week's Top 10 was published (archived), show THOSE picks with their real outcomes.
         # Otherwise fall back to what today's model would have picked, and label it as a re-run.
-        published = (archive or {}).get(str(w))
+        published = (archive or {}).get(archive_key(w))
         shown_players, source = rerun_players, "rerun"
         if published:
             by_name = {(_norm_name(r["name"]), r["team"]): r for r in recs}
@@ -745,7 +979,18 @@ def compute_accuracy_tracker(
 def build_report(season: int = SEASON, target_week: int | None = None):
     print(f"Loading {season} schedules, play-by-play, rosters, and injuries via nflreadpy...")
     schedules = nfl.load_schedules(seasons=[season])
-    pbp = nfl.load_pbp(seasons=[season])
+    prev_pbp = nfl.load_pbp(seasons=[season - 1])
+    try:
+        pbp = nfl.load_pbp(seasons=[season])
+    except Exception as e:
+        print(f"Note: No {season} play-by-play yet ({e}); treating the season as not started.")
+        pbp = prev_pbp.clear()
+    try:
+        depth_charts = nfl.load_depth_charts(seasons=[season])
+    except Exception as e:
+        print(f"Note: Depth charts unavailable ({e}).")
+        depth_charts = None
+    last_season = summarize_last_season(prev_pbp)
     rosters = nfl.load_rosters(seasons=[season])
 
     try:
@@ -766,21 +1011,26 @@ def build_report(season: int = SEASON, target_week: int | None = None):
         target_week = int(unplayed["week"].min()) if unplayed.height > 0 else int(reg_sched["week"].max())
 
     roster_info = (
-        rosters.select(["gsis_id", "full_name", "position", "headshot_url", "status"])
+        rosters.select(["gsis_id", "full_name", "position", "headshot_url", "status", "team"])
         .unique(subset=["gsis_id"])
         .rename({"gsis_id": "player_id"})
     )
 
     print(f"Generating Week {target_week} projections + running walk-forward accuracy tracker (Weeks {BACKTEST_START_WEEK}-{target_week})...")
-    records, final_games_count, total_games_count = project_single_week(
-        reg_sched, pbp, roster_info, injuries_df, target_week
-    )
-    model_version = "V6 (Position-calibrated probabilities + as-of-week rosters + inactives voided)"
+    if target_week < ROLLING_START_WEEK:
+        records, final_games_count, total_games_count = project_early_week(
+            reg_sched, pbp, roster_info, injuries_df, target_week, last_season, depth_charts
+        )
+    else:
+        records, final_games_count, total_games_count = project_single_week(
+            reg_sched, pbp, roster_info.drop("team"), injuries_df, target_week
+        )
+    model_version = "V7 (Early-season engine for Weeks 1-5 + V6 calibration)"
     archive = update_picks_archive(
         load_picks_archive(), target_week, records[:10], final_games_count, model_version
     )
     accuracy_report = compute_accuracy_tracker(
-        reg_sched, pbp, roster_info, injuries_df, target_week, archive, weekly_rosters
+        reg_sched, pbp, roster_info, injuries_df, target_week, archive, weekly_rosters, last_season, depth_charts
     )
 
     for r in records:
