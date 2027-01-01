@@ -1,11 +1,12 @@
 import csv
 import json
+import math
 from datetime import datetime, timezone
 import polars as pl
 import nflreadpy as nfl
 
 # ==========================================
-# FIELDS' FIELD REPORT - V4 CALIBRATED ENGINE
+# FIELDS' FIELD REPORT - V6 ENGINE
 # ==========================================
 SEASON = 2026
 ROLLING_GAMES = 5        # Lookback window for recent usage
@@ -112,6 +113,21 @@ XTD_CALIBRATION_MULT = 0.72   # Dampens top-end xTD over-prediction (~20% gap in
 SKILL_TD_ALLOCATION = 0.85    # Share of offensive TDs going to skill/QB rushers vs non-skill/DST/2pt
 MIN_ACTIVE_SHARE_SUM = 0.45   # Prevents small-roster/bye offenses from inflating individual shares
 
+# V6 position calibration: final prob = sigmoid(a + b * ln(expected_tds + 0.01)).
+# Fitted on 2022-2025 Weeks 6-18 (inactives voided). 2026 was NOT used, so it stays a fair test.
+# The raw model leans on red-zone usage, which under-rates WRs (over a third of their TDs start outside the 20).
+# Refit these if WEIGHTS, SHRINKAGE or XTD_CALIBRATION_MULT change.
+POSITION_CALIBRATION = {
+    "RB": (0.3244, 1.1584),
+    "WR": (0.4275, 0.9759),
+    "TE": (0.2987, 0.9776),
+    "QB": (0.5495, 1.2032),
+}
+
+# Weekly roster statuses that mean "could not have played", known before kickoff.
+# INA (gameday inactive) is deliberately not here: it isn't known in advance, so it is voided when grading.
+OFF_ROSTER_STATUSES = {"RES", "PUP", "NFI", "SUS", "CUT", "DEV", "RET", "EXE"}
+
 SHRINKAGE = {
     "inside_5": 6.0,
     "rz_opp": 12.0,
@@ -125,6 +141,32 @@ WEIGHTS = {
     "ez_target_share": 0.15,
     "total_opp_share": 0.15,
 }
+
+
+def calibrate_prob(expected_tds: float, position: str) -> float:
+    a, b = POSITION_CALIBRATION[position]
+    return 1.0 / (1.0 + math.exp(-(a + b * math.log(expected_tds + 0.01))))
+
+
+def get_week_statuses(weekly_rosters: pl.DataFrame | None, week: int) -> dict[str, str]:
+    """player_id -> roster status as it stood in that week (empty if unavailable)."""
+    if weekly_rosters is None:
+        return {}
+    wk = weekly_rosters.filter((pl.col("week") == week) & pl.col("gsis_id").is_not_null())
+    return dict(zip(wk["gsis_id"].to_list(), wk["status"].to_list()))
+
+
+def roster_as_of_week(roster_info: pl.DataFrame, statuses: dict[str, str]) -> pl.DataFrame:
+    """Replace today's roster status with the status each player had that week.
+
+    Without this, a player on injured reserve today disappears from every past week he played, and a
+    player who has since returned is graded as a miss for weeks he was not on the roster.
+    """
+    status = [
+        "RES" if statuses.get(pid) is None or statuses[pid] in OFF_ROSTER_STATUSES else "ACT"
+        for pid in roster_info["player_id"].to_list()
+    ]
+    return roster_info.with_columns(pl.Series("status", status))
 
 
 def prob_to_american_odds(prob: float) -> str:
@@ -383,9 +425,17 @@ def project_single_week(
             * pl.col("norm_td_share")
             * pl.col("matchup_mult")
             * XTD_CALIBRATION_MULT
-        ).alias("expected_tds")
-    ]).with_columns([
-        (1.0 - (-pl.col("expected_tds")).exp()).alias("attd_prob")
+        ).alias("raw_expected_tds")
+    ])
+    df = df.with_columns(
+        pl.Series(
+            "attd_prob",
+            [calibrate_prob(x, pos) for x, pos in zip(df["raw_expected_tds"].to_list(), df["position"].to_list())],
+            dtype=pl.Float64,
+        )
+    ).with_columns([
+        # Keep the displayed expected TDs consistent with the calibrated probability
+        (-(1.0 - pl.col("attd_prob")).log()).alias("expected_tds")
     ]).sort("attd_prob", descending=True)
 
     records = []
@@ -503,23 +553,37 @@ def compute_accuracy_tracker(
     injuries_df: pl.DataFrame | None,
     current_week: int,
     archive: dict | None = None,
+    weekly_rosters: pl.DataFrame | None = None,
 ) -> dict:
     """Walk-forward backtest across completed weeks to measure calibration and Top 10 hit rate."""
     eval_weeks = list(range(BACKTEST_START_WEEK, current_week + 1))
     all_final_preds = []
     weekly_summary = []
     backtest_rows = []
+    voided_total = 0
+    fallback_weeks = []
 
     for w in eval_weeks:
-        recs, n_final, n_total = project_single_week(reg_sched, pbp, roster_info, injuries_df, w)
+        # Completed weeks use that week's own roster; a week still in progress uses the live roster.
+        wk_games = reg_sched.filter(pl.col("week") == w)
+        week_done = wk_games["result"].null_count() == 0
+        statuses = get_week_statuses(weekly_rosters, w)
+        as_of = week_done and bool(statuses)
+        week_roster = roster_as_of_week(roster_info, statuses) if as_of else roster_info
+        if week_done and not as_of:
+            fallback_weeks.append(w)
+        recs, n_final, n_total = project_single_week(reg_sched, pbp, week_roster, injuries_df, w)
         if n_final == 0:
             continue
         # A week still in progress is shown in the weekly log but kept OUT of every aggregate stat,
         # otherwise early kickoffs (a biased subset) would move the calibration numbers mid-week.
         complete = n_final == n_total
 
-        final_recs = [r for r in recs if r["game_status"] == "Final"]
-        top10_final = [r for r in recs[:10] if r["game_status"] == "Final"]
+        # Gameday inactives never took the field: void them (as sportsbooks do), don't call them misses.
+        for r in recs:
+            r["voided"] = r["game_status"] == "Final" and statuses.get(r["player_id"]) == "INA"
+        final_recs = [r for r in recs if r["game_status"] == "Final" and not r["voided"]]
+        top10_final = [r for r in recs[:10] if r["game_status"] == "Final" and not r["voided"]]
         top10_hits = sum(1 for r in top10_final if r["scored_td"])
         rerun_players = [
             {
@@ -544,7 +608,7 @@ def compute_accuracy_tracker(
             shown_players = []
             for pick in published.get("picks", []):
                 rec = by_name.get((_norm_name(pick["name"]), pick.get("team"))) or by_name_only.get(_norm_name(pick["name"]))
-                if rec is None or rec["game_status"] != "Final":
+                if rec is None or rec["game_status"] != "Final" or rec["voided"]:
                     continue  # game not final yet, or player not in the graded pool: not counted either way
                 shown_players.append({
                     "rank": pick["rank"],
@@ -572,6 +636,7 @@ def compute_accuracy_tracker(
             "rerun_top10_hits": top10_hits,
         })
         if complete:
+            voided_total += sum(1 for r in recs if r["voided"])
             all_final_preds.extend(final_recs)
             for r in final_recs:
                 backtest_rows.append({
@@ -593,6 +658,8 @@ def compute_accuracy_tracker(
                     "scored": 1 if r["scored_td"] else 0,
                 })
 
+    if fallback_weeks:
+        print(f"WARNING: no weekly roster data for Weeks {fallback_weeks}; graded with today's roster status.")
     write_backtest_rows(backtest_rows)
     complete_weeks = [w for w in weekly_summary if w["complete"]]
 
@@ -659,6 +726,8 @@ def compute_accuracy_tracker(
     return {
         "evaluated_weeks": [w["week"] for w in complete_weeks],
         "total_predictions_graded": total_samples,
+        "voided_inactive": voided_total,
+        "roster_fallback_weeks": fallback_weeks,
         "brier_score": round(brier_score, 4),
         "published_record": published_record,
         "base_rate_pct": round(base_rate * 100, 1),
@@ -685,6 +754,12 @@ def build_report(season: int = SEASON, target_week: int | None = None):
         print(f"Note: Injury feed unavailable ({e}); proceeding with active rosters.")
         injuries_df = None
 
+    try:
+        weekly_rosters = nfl.load_rosters_weekly(seasons=[season])
+    except Exception as e:
+        print(f"Note: Weekly rosters unavailable ({e}); past weeks will use today's roster status.")
+        weekly_rosters = None
+
     reg_sched = schedules.filter(pl.col("game_type") == "REG")
     if target_week is None:
         unplayed = reg_sched.filter(pl.col("result").is_null())
@@ -700,12 +775,12 @@ def build_report(season: int = SEASON, target_week: int | None = None):
     records, final_games_count, total_games_count = project_single_week(
         reg_sched, pbp, roster_info, injuries_df, target_week
     )
-    model_version = "V5 (Shrunk matchup + position-prior shares + complete-week tracker)"
+    model_version = "V6 (Position-calibrated probabilities + as-of-week rosters + inactives voided)"
     archive = update_picks_archive(
         load_picks_archive(), target_week, records[:10], final_games_count, model_version
     )
     accuracy_report = compute_accuracy_tracker(
-        reg_sched, pbp, roster_info, injuries_df, target_week, archive
+        reg_sched, pbp, roster_info, injuries_df, target_week, archive, weekly_rosters
     )
 
     for r in records:
